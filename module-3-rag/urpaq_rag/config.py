@@ -68,7 +68,7 @@ def get_settings() -> Settings:
         chunk_size=int(_env("CHUNK_SIZE", "900")),
         chunk_overlap=int(_env("CHUNK_OVERLAP", "150")),
         top_k=int(_env("TOP_K", "5")),
-        min_score=float(_env("MIN_SCORE", "0.75")),
+        min_score=float(_env("MIN_SCORE", "0.81")),
         query_expansion=_env("QUERY_EXPANSION", "true").lower() == "true",
         raw_data_dir=PROJECT_ROOT / "data" / "raw",
         processed_data_dir=PROJECT_ROOT / "data" / "processed",

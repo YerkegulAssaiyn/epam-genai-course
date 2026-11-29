@@ -107,7 +107,7 @@ flowchart LR
 | UI | **Streamlit** chat | Shows the expanded query, retrieved chunks, similarity scores and pages |
 | Language | Python 3.10+ | |
 
-Default retrieval parameters (`.env`): `TOP_K=5`, `MIN_SCORE=0.75`, `CHUNK_SIZE=900`, `CHUNK_OVERLAP=150`, `QUERY_EXPANSION=true`.
+Default retrieval parameters (`.env`): `TOP_K=5`, `MIN_SCORE=0.81` (chosen from the evaluation below), `CHUNK_SIZE=900`, `CHUNK_OVERLAP=150`, `QUERY_EXPANSION=true`.
 
 ## 6. How to run
 
@@ -159,10 +159,27 @@ No Docker? Set `QDRANT_PATH=./qdrant_local` in `.env` and Qdrant runs inside Pyt
 - **Tables lose their structure.** Tables in the PDFs (lesson lists, schedules) become plain lines of text; cells of one row stay on nearby lines but are not marked as a table.
 - **Similar lessons compete.** All lessons share the same section types, so for vague questions the "test" or "homework" chunk of a neighbouring lesson can outrank the right one.
 - **No chat memory.** Each question is answered on its own; follow-up questions like "and the homework?" need the lesson named again.
-- **Threshold needs tuning.** `MIN_SCORE` was set by reasoning, not measured; `evaluate.py` prints the score distribution to tune it.
+- **Threshold alone cannot separate everything.** Similarity scores of relevant and off-topic questions overlap slightly (0.815 vs 0.821), so the grounded prompt is the second line of defence.
 - **Vector search only.** There is no keyword (BM25) search, so exact terms like `h1` or `&&` rely on the embedding model. Hybrid search is a candidate improvement for Module 4.
 
-## 9. Task steps → artifacts
+## 9. Evaluation results (baseline)
+
+`python -m urpaq_rag.evaluate`, retrieval only, top-k = 5, no query expansion, `multilingual-e5-small`:
+
+| Metric | Value |
+|---|---|
+| hit@1 (correct track + lesson is the first chunk) | **0.73** |
+| hit@5 (correct track + lesson is in the top 5) | **0.86** |
+| MRR | **0.79** |
+| Top-1 similarity, answerable questions | min 0.815, mean 0.868 |
+| Top-1 similarity, out-of-scope questions | max 0.821, mean 0.810 |
+
+Observations:
+- Cross-lingual retrieval works: all 5 Kazakh questions and 3 of 4 English questions find the right lesson in the top 5.
+- 2 of the 3 misses are certificate questions (q06, q21). The certificate rule appears both in the track overview and in the final lesson ("Защита проекта и сертификат"), but the test set labels only the overview as correct. The single-label evaluation is too strict here, and multi-label relevance is a Module 4 improvement.
+- Relevant and off-topic scores overlap slightly, so `MIN_SCORE=0.81` filters 2 of 3 off-topic questions before the LLM is called. The third one (the weather) is refused by the grounded prompt.
+
+## 10. Task steps → artifacts
 
 | # | Step | Artifact in this repository |
 |---|---|---|
@@ -176,6 +193,6 @@ No Docker? Set `QDRANT_PATH=./qdrant_local` in `.env` and Qdrant runs inside Pyt
 | 8 | Joined RAG system | `urpaq_rag/rag.py` |
 | 9 | Video | link at the top of this file |
 
-## 10. Next steps (Module 4)
+## 11. Next steps (Module 4)
 
 Baseline metrics from `evaluate.py` (hit@1, hit@5, MRR, similarity distribution) → candidate improvements: hybrid BM25 + vector search, re-ranking, using the lesson number from the question as a metadata filter, a stronger embedding model (e.g. `bge-m3`), and an LLM-judged answer-quality metric. The fourth track guide will be added when it is ready.

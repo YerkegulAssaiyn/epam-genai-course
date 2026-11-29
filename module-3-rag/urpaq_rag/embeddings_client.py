@@ -31,7 +31,8 @@ class LocalSentenceTransformerEmbeddings:
 
         self.model_name = model_name
         self.model = SentenceTransformer(model_name)
-        self.dim = self.model.get_sentence_embedding_dimension()
+        get_dim = getattr(self.model, "get_embedding_dimension", None) or self.model.get_sentence_embedding_dimension
+        self.dim = get_dim()
         self.batch_size = batch_size
         # E5 models were trained with these prefixes; using them improves search quality.
         self._is_e5 = "e5" in model_name.lower()
