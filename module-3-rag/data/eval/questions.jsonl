@@ -1,0 +1,25 @@
+{"id": "q01", "lang": "ru", "question": "Как посмотреть код любого сайта в интернете?", "expected_track": "web", "expected_lesson": 1, "answerable": true}
+{"id": "q02", "lang": "ru", "question": "Сколько заголовков h1 может быть на одной странице?", "expected_track": "web", "expected_lesson": 2, "answerable": true}
+{"id": "q03", "lang": "ru", "question": "Что такое flexbox и зачем он нужен?", "expected_track": "web", "expected_lesson": 8, "answerable": true}
+{"id": "q04", "lang": "ru", "question": "Как сделать, чтобы сайт нормально выглядел на телефоне?", "expected_track": "web", "expected_lesson": 9, "answerable": true}
+{"id": "q05", "lang": "ru", "question": "Почему if (x = 5) в JavaScript — это ошибка?", "expected_track": "web", "expected_lesson": 14, "answerable": true}
+{"id": "q06", "lang": "ru", "question": "Что нужно, чтобы получить сертификат по веб-разработке?", "expected_track": "web", "expected_lesson": 0, "answerable": true}
+{"id": "q07", "lang": "ru", "question": "Почему в треке Game Dev используют Scratch, а не обычный код?", "expected_track": "gamedev", "expected_lesson": 0, "answerable": true}
+{"id": "q08", "lang": "ru", "question": "Как в Scratch проверить, что персонаж коснулся врага?", "expected_track": "gamedev", "expected_lesson": 4, "answerable": true}
+{"id": "q09", "lang": "ru", "question": "Как добавить в игру жизни и экран проигрыша?", "expected_track": "gamedev", "expected_lesson": 8, "answerable": true}
+{"id": "q10", "lang": "ru", "question": "Как искать и исправлять баги в своей игре?", "expected_track": "gamedev", "expected_lesson": 16, "answerable": true}
+{"id": "q11", "lang": "ru", "question": "Как отличить сгенерированную картинку от настоящей фотографии?", "expected_track": "ai-creativity", "expected_lesson": 13, "answerable": true}
+{"id": "q12", "lang": "ru", "question": "Из каких частей состоит хороший запрос к ИИ?", "expected_track": "ai-creativity", "expected_lesson": 2, "answerable": true}
+{"id": "q13", "lang": "ru", "question": "Как сделать, чтобы мой персонаж был узнаваемым на разных картинках?", "expected_track": "ai-creativity", "expected_lesson": 6, "answerable": true}
+{"id": "q14", "lang": "kk", "question": "Сайтымды интернетте қалай жариялаймын?", "expected_track": "web", "expected_lesson": 6, "answerable": true}
+{"id": "q15", "lang": "kk", "question": "Массив деген не?", "expected_track": "web", "expected_lesson": 15, "answerable": true}
+{"id": "q16", "lang": "kk", "question": "ЖИ неге кейде қате жауап береді?", "expected_track": "ai-creativity", "expected_lesson": 14, "answerable": true}
+{"id": "q17", "lang": "kk", "question": "ЖИ көмегімен кейіпкердің дауысын қалай жасауға болады?", "expected_track": "ai-creativity", "expected_lesson": 9, "answerable": true}
+{"id": "q18", "lang": "kk", "question": "Бетті тізімдер мен кестелермен қалай құрылымдаймын?", "expected_track": "web", "expected_lesson": 7, "answerable": true}
+{"id": "q19", "lang": "en", "question": "What does a student build in the very first web development lesson?", "expected_track": "web", "expected_lesson": 1, "answerable": true}
+{"id": "q20", "lang": "en", "question": "How do I add sound and music to a Scratch game?", "expected_track": "gamedev", "expected_lesson": 9, "answerable": true}
+{"id": "q21", "lang": "en", "question": "How many lessons must be completed to get the AI creativity certificate?", "expected_track": "ai-creativity", "expected_lesson": 0, "answerable": true}
+{"id": "q22", "lang": "en", "question": "How does the final project defense work in the web development track?", "expected_track": "web", "expected_lesson": 18, "answerable": true}
+{"id": "q23", "lang": "ru", "question": "Как приготовить бешбармак?", "expected_track": null, "expected_lesson": null, "answerable": false}
+{"id": "q24", "lang": "en", "question": "What is the price of a new iPhone in Kazakhstan?", "expected_track": null, "expected_lesson": null, "answerable": false}
+{"id": "q25", "lang": "kk", "question": "Ертең Астанада ауа райы қандай болады?", "expected_track": null, "expected_lesson": null, "answerable": false}

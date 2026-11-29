@@ -1,0 +1,93 @@
+"""LLM client for any OpenAI-compatible chat/completions API.
+
+Works with Google Gemini (OpenAI-compatible endpoint), the CodeMie proxy, Groq, OpenRouter or a local Ollama server — only
+LLM_BASE_URL, LLM_API_KEY and LLM_MODEL change.
+"""
+from __future__ import annotations
+
+from collections.abc import Iterator
+
+from .config import Settings
+
+Message = dict[str, str]
+
+
+class OpenAICompatibleLLM:
+    def __init__(self, base_url: str | None, api_key: str | None, model: str,
+                 temperature: float = 0.2, max_tokens: int = 4000, timeout: float = 60.0):
+        from openai import OpenAI
+
+        self.client = OpenAI(base_url=base_url, api_key=api_key or "not-needed", timeout=timeout)
+        self.model = model
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+
+    def chat(self, messages: list[Message]) -> str:
+        """Simple request -> response."""
+        resp = self.client.chat.completions.create(
+            model=self.model,
+            messages=messages,
+            temperature=self.temperature,
+            max_tokens=self.max_tokens,
+        )
+        if isinstance(resp, str):
+            # The server answered with something that is not JSON (wrong URL, proxy page, HTML error).
+            raise RuntimeError(f"LLM API returned a non-JSON response. Check LLM_BASE_URL / LLM_API_KEY. "
+                               f"First 300 characters: {resp[:300]!r}")
+        return (resp.choices[0].message.content or "").strip()
+
+    def stream(self, messages: list[Message]) -> Iterator[str]:
+        """Streaming response: yields text pieces as they arrive."""
+        stream = self.client.chat.completions.create(
+            model=self.model,
+            messages=messages,
+            temperature=self.temperature,
+            max_tokens=self.max_tokens,
+            stream=True,
+        )
+        for chunk in stream:
+            if chunk.choices and chunk.choices[0].delta.content:
+                yield chunk.choices[0].delta.content
+
+    def ask(self, prompt: str, system: str | None = None) -> str:
+        messages: list[Message] = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+        return self.chat(messages)
+
+
+class FakeLLM:
+    """Offline stand-in for automated tests only: echoes what it received."""
+
+    model = "fake"
+
+    def chat(self, messages: list[Message]) -> str:
+        user = messages[-1]["content"]
+        if "Rewrite" in messages[0]["content"]:
+            return user.split("Question:")[-1].strip()
+        return "[fake LLM answer] context received, " + str(user.count("[source ")) + " sources"
+
+    def stream(self, messages: list[Message]) -> Iterator[str]:
+        yield self.chat(messages)
+
+    def ask(self, prompt: str, system: str | None = None) -> str:
+        return self.chat([{"role": "system", "content": system or ""},
+                          {"role": "user", "content": prompt}])
+
+
+def create_llm_client(settings: Settings):
+    if settings.llm_provider.lower() == "fake":
+        return FakeLLM()
+    return OpenAICompatibleLLM(
+        settings.llm_base_url, settings.llm_api_key, settings.llm_model,
+        temperature=settings.llm_temperature,
+    )
+
+
+if __name__ == "__main__":
+    # Quick check that the provider works: python -m urpaq_rag.llm_client
+    from .config import get_settings
+
+    llm = create_llm_client(get_settings())
+    print(llm.ask("Say hello in Kazakh, Russian and English in one line."))

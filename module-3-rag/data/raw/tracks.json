@@ -1,0 +1,7 @@
+[
+  {"file": "pdf/web_development_ru.pdf", "track": "web", "lang": "ru", "track_name": "Веб-разработка"},
+  {"file": "pdf/web_development_kk.pdf", "track": "web", "lang": "kk", "track_name": "Веб-әзірлеу"},
+  {"file": "pdf/game_dev_ru.pdf", "track": "gamedev", "lang": "ru", "track_name": "Game Dev (Scratch)"},
+  {"file": "pdf/ai_creativity_ru.pdf", "track": "ai-creativity", "lang": "ru", "track_name": "AI-творчество"},
+  {"file": "pdf/ai_creativity_kk.pdf", "track": "ai-creativity", "lang": "kk", "track_name": "ЖИ-шығармашылық"}
+]
