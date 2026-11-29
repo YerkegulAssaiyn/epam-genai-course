@@ -38,6 +38,7 @@ class Settings:
     llm_temperature: float
     llm_timeout: float
     llm_reasoning_effort: str | None  # e.g. "low" for Gemini: less thinking -> faster answers
+    llm_fallback_models: list[str]  # tried in order if the main model is overloaded (HTTP 5xx / timeout)
 
     # Retrieval
     chunk_size: int
@@ -69,6 +70,7 @@ def get_settings() -> Settings:
         llm_temperature=float(_env("LLM_TEMPERATURE", "0.2")),
         llm_timeout=float(_env("LLM_TIMEOUT", "120")),
         llm_reasoning_effort=_env("LLM_REASONING_EFFORT"),
+        llm_fallback_models=[m.strip() for m in (_env("LLM_FALLBACK_MODELS", "") or "").split(",") if m.strip()],
         chunk_size=int(_env("CHUNK_SIZE", "900")),
         chunk_overlap=int(_env("CHUNK_OVERLAP", "150")),
         top_k=int(_env("TOP_K", "5")),

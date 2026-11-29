@@ -15,21 +15,37 @@ Message = dict[str, str]
 class OpenAICompatibleLLM:
     def __init__(self, base_url: str | None, api_key: str | None, model: str,
                  temperature: float = 0.2, max_tokens: int = 4000, timeout: float = 120.0,
-                 reasoning_effort: str | None = None):
+                 reasoning_effort: str | None = None, fallback_models: list[str] | None = None):
         from openai import OpenAI
 
         self.client = OpenAI(base_url=base_url, api_key=api_key or "not-needed",
-                             timeout=timeout, max_retries=1)
+                             timeout=timeout, max_retries=2)  # the SDK retries 429/5xx with backoff
         self.model = model
+        self.fallback_models = [m for m in (fallback_models or []) if m != model]
         self.temperature = temperature
         self.max_tokens = max_tokens
         # Thinking models (Gemini 3) spend time "thinking" before answering; "low" keeps answers fast.
         self.extra = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
 
     def chat(self, messages: list[Message]) -> str:
-        """Simple request -> response."""
+        """Simple request -> response. If the provider is overloaded (5xx, timeout, rate limit),
+        the same request is sent to the fallback models one by one."""
+        import openai
+
+        retryable = (openai.InternalServerError, openai.APITimeoutError, openai.RateLimitError,
+                     openai.APIConnectionError)
+        last_error: Exception | None = None
+        for model in [self.model] + self.fallback_models:
+            try:
+                return self._chat_once(messages, model)
+            except retryable as e:
+                last_error = e
+                print(f"[llm] {model} failed with {type(e).__name__}, trying the next model...")
+        raise last_error
+
+    def _chat_once(self, messages: list[Message], model: str) -> str:
         resp = self.client.chat.completions.create(
-            model=self.model,
+            model=model,
             messages=messages,
             temperature=self.temperature,
             max_tokens=self.max_tokens,
@@ -85,15 +101,19 @@ class FakeLLM:
 def create_llm_client(settings: Settings):
     if settings.llm_provider.lower() == "fake":
         return FakeLLM()
+    is_gemini = "generativelanguage.googleapis.com" in (settings.llm_base_url or "")
     reasoning = settings.llm_reasoning_effort
-    if reasoning is None and "generativelanguage.googleapis.com" in (settings.llm_base_url or ""):
+    if reasoning is None and is_gemini:
         reasoning = "low"  # sensible default for Gemini
+    fallbacks = settings.llm_fallback_models
+    if not fallbacks and is_gemini:
+        fallbacks = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash"]
     if reasoning and reasoning.lower() in ("off", "none", "default"):
         reasoning = None  # LLM_REASONING_EFFORT=off -> do not send the parameter at all
     return OpenAICompatibleLLM(
         settings.llm_base_url, settings.llm_api_key, settings.llm_model,
         temperature=settings.llm_temperature, timeout=settings.llm_timeout,
-        reasoning_effort=reasoning,
+        reasoning_effort=reasoning, fallback_models=fallbacks,
     )
 
 
