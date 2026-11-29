@@ -36,6 +36,8 @@ class Settings:
     llm_api_key: str | None
     llm_model: str
     llm_temperature: float
+    llm_timeout: float
+    llm_reasoning_effort: str | None  # e.g. "low" for Gemini: less thinking -> faster answers
 
     # Retrieval
     chunk_size: int
@@ -65,6 +67,8 @@ def get_settings() -> Settings:
         llm_api_key=_env("LLM_API_KEY"),
         llm_model=_env("LLM_MODEL", "gemini-3.8-flash"),
         llm_temperature=float(_env("LLM_TEMPERATURE", "0.2")),
+        llm_timeout=float(_env("LLM_TIMEOUT", "120")),
+        llm_reasoning_effort=_env("LLM_REASONING_EFFORT"),
         chunk_size=int(_env("CHUNK_SIZE", "900")),
         chunk_overlap=int(_env("CHUNK_OVERLAP", "150")),
         top_k=int(_env("TOP_K", "5")),

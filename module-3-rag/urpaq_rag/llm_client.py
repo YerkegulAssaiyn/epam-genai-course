@@ -14,13 +14,17 @@ Message = dict[str, str]
 
 class OpenAICompatibleLLM:
     def __init__(self, base_url: str | None, api_key: str | None, model: str,
-                 temperature: float = 0.2, max_tokens: int = 4000, timeout: float = 60.0):
+                 temperature: float = 0.2, max_tokens: int = 4000, timeout: float = 120.0,
+                 reasoning_effort: str | None = None):
         from openai import OpenAI
 
-        self.client = OpenAI(base_url=base_url, api_key=api_key or "not-needed", timeout=timeout)
+        self.client = OpenAI(base_url=base_url, api_key=api_key or "not-needed",
+                             timeout=timeout, max_retries=1)
         self.model = model
         self.temperature = temperature
         self.max_tokens = max_tokens
+        # Thinking models (Gemini 3) spend time "thinking" before answering; "low" keeps answers fast.
+        self.extra = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
 
     def chat(self, messages: list[Message]) -> str:
         """Simple request -> response."""
@@ -29,6 +33,7 @@ class OpenAICompatibleLLM:
             messages=messages,
             temperature=self.temperature,
             max_tokens=self.max_tokens,
+            **self.extra,
         )
         if isinstance(resp, str):
             # The server answered with something that is not JSON (wrong URL, proxy page, HTML error).
@@ -44,6 +49,7 @@ class OpenAICompatibleLLM:
             temperature=self.temperature,
             max_tokens=self.max_tokens,
             stream=True,
+            **self.extra,
         )
         for chunk in stream:
             if chunk.choices and chunk.choices[0].delta.content:
@@ -79,9 +85,13 @@ class FakeLLM:
 def create_llm_client(settings: Settings):
     if settings.llm_provider.lower() == "fake":
         return FakeLLM()
+    reasoning = settings.llm_reasoning_effort
+    if reasoning is None and "generativelanguage.googleapis.com" in (settings.llm_base_url or ""):
+        reasoning = "low"  # sensible default for Gemini
     return OpenAICompatibleLLM(
         settings.llm_base_url, settings.llm_api_key, settings.llm_model,
-        temperature=settings.llm_temperature,
+        temperature=settings.llm_temperature, timeout=settings.llm_timeout,
+        reasoning_effort=reasoning,
     )
 
 

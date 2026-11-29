@@ -65,9 +65,14 @@ if question:
         st.markdown(question)
 
     with st.chat_message("assistant"):
-        with st.spinner("Searching the track guides..."):
-            result = rag.answer(question, top_k=top_k, min_score=min_score, langs=langs,
-                                tracks=tracks, expand=expand)
+        try:
+            with st.spinner("Searching the track guides..."):
+                result = rag.answer(question, top_k=top_k, min_score=min_score, langs=langs,
+                                    tracks=tracks, expand=expand)
+        except Exception as e:  # network problems, rate limits, timeouts of the LLM provider
+            st.error(f"The LLM did not answer ({type(e).__name__}). Try again in a moment, "
+                     "or switch off query expansion to make one LLM call instead of two.")
+            st.stop()
         st.markdown(result.answer)
 
         if show_debug:
