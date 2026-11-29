@@ -1,0 +1,8 @@
+[server]
+headless = true
+# Needed when the app is opened through a forwarded port (GitHub Codespaces)
+enableCORS = false
+enableXsrfProtection = false
+
+[browser]
+gatherUsageStats = false

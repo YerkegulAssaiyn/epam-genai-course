@@ -143,6 +143,8 @@ python -m urpaq_rag.evaluate
 
 No Docker? Set `QDRANT_PATH=./qdrant_local` in `.env` and Qdrant runs inside Python with the same code.
 
+**From a tablet or any browser:** open the repository in **GitHub Codespaces** (Code → Codespaces → Create codespace). The `.devcontainer` setup installs everything, runs `ingest` with Qdrant in embedded mode, and forwards the Streamlit port. Set the Gemini key as a Codespaces secret named `LLM_API_KEY`. The guide in Russian is in `docs/IPAD_RU.md`.
+
 ## 7. Requirements (functional)
 
 1. Answer questions about the Urpaq tracks and lessons in Russian, Kazakh and English.

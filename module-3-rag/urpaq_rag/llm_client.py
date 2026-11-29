@@ -88,6 +88,8 @@ def create_llm_client(settings: Settings):
     reasoning = settings.llm_reasoning_effort
     if reasoning is None and "generativelanguage.googleapis.com" in (settings.llm_base_url or ""):
         reasoning = "low"  # sensible default for Gemini
+    if reasoning and reasoning.lower() in ("off", "none", "default"):
+        reasoning = None  # LLM_REASONING_EFFORT=off -> do not send the parameter at all
     return OpenAICompatibleLLM(
         settings.llm_base_url, settings.llm_api_key, settings.llm_model,
         temperature=settings.llm_temperature, timeout=settings.llm_timeout,
