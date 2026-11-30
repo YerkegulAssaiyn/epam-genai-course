@@ -14,11 +14,22 @@ KAZAKH_LETTERS = re.compile(r"[әғқңөұүһіӘҒҚҢӨҰҮҺІ]")
 CYRILLIC = re.compile(r"[а-яА-ЯёЁ]")
 
 
+# Kazakh is often typed without its special letters (ә, қ, ө...), e.g. "Тег деген не?",
+# so frequent Kazakh words are checked too.
+KAZAKH_WORDS = {
+    "деген", "қалай", "калай", "неге", "қандай", "кандай", "керек", "болады", "үшін", "ушин",
+    "және", "жане", "бұл", "бул", "жоқ", "жок", "бар", "сабақ", "сабак", "сабақта", "сабакта",
+    "ма", "ме", "ба", "бе", "па", "пе", "мен", "сен", "біз", "биз", "қайда", "кайда", "нешінші",
+    "бағыт", "багыт", "жасау", "жасауға", "жасауга", "үй", "тапсырма", "тапсырмасы",
+}
+
+
 def detect_language(text: str) -> str:
     if KAZAKH_LETTERS.search(text):
         return "kk"
     if CYRILLIC.search(text):
-        return "ru"
+        words = set(re.findall(r"[а-яёәғқңөұүһі]+", text.lower()))
+        return "kk" if words & KAZAKH_WORDS else "ru"
     return "en"
 
 
@@ -43,7 +54,7 @@ ANSWER_SYSTEM = """You are Urpaq Assistant, a helper for the Urpaq online school
 Rules:
 1. Answer ONLY using the lesson guides in the CONTEXT. Do not use outside knowledge.
 2. If the CONTEXT does not contain the answer, reply exactly with: "{not_found}"
-3. Answer in {language} — the language of the question — even if the context is in another language.
+3. Answer in {language} — the language of the question — even if the context is in another language. (Kazakh questions are sometimes typed without the letters ә, ғ, қ, ө, ұ, ү, і; they are still Kazakh.)
 4. Be clear and friendly; if the question comes from a child, explain simply. Keep answers short.
 5. Name the track and the lesson number when it helps, and cite the source number like [1] or [2] after facts you used.
 """
