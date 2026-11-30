@@ -2,7 +2,7 @@
 
 Codespaces — это облачный компьютер, который открывается в браузере. На iPad ничего устанавливать не нужно.
 
-## 1. Один раз: сохрани ключ Gemini в GitHub
+## 1. Один раз: сохрани ключ LLM в GitHub (или просто впиши его в `.env`)
 1. В Safari открой **github.com/settings/codespaces**.
 2. В разделе **Codespaces secrets** нажми **New secret**.
 3. **Name:** `LLM_API_KEY`. **Value:** твой ключ Gemini (начинается с `AIza`).

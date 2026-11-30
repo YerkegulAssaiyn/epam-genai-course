@@ -103,7 +103,7 @@ flowchart LR
 | PDF parsing | **pypdfium2** | Clean text with correct spaces and page numbers, pip-installable on Windows/Mac/Linux |
 | Vector DB | **Qdrant** in Docker (`qdrant/qdrant`), cosine distance | Free, runs locally, web dashboard to inspect vectors, payload filters and indexes |
 | Embeddings | **intfloat/multilingual-e5-small**, 384 dims, normalized | Free and local, supports Kazakh, fast on a CPU. Uses the `query:` / `passage:` prefixes the model was trained with |
-| LLM | **Google Gemini** (`gemini-3.8-flash`) through its OpenAI-compatible endpoint; any other OpenAI-compatible API (EPAM CodeMie proxy, Ollama...) works too | The provider is changed in `.env` without code changes |
+| LLM | **Groq** (`openai/gpt-oss-120b`, free tier) through its OpenAI-compatible endpoint. Gemini, the EPAM CodeMie proxy or Ollama work with a `.env` change only. Built-in retries and model fallback handle overloaded providers | The provider is changed in `.env` without code changes |
 | UI | **Streamlit** chat | Shows the expanded query, retrieved chunks, similarity scores and pages |
 | Language | Python 3.10+ | |
 
@@ -143,7 +143,7 @@ python -m urpaq_rag.evaluate
 
 No Docker? Set `QDRANT_PATH=./qdrant_local` in `.env` and Qdrant runs inside Python with the same code.
 
-**From a tablet or any browser:** open the repository in **GitHub Codespaces** (Code → Codespaces → Create codespace). The `.devcontainer` setup installs everything, runs `ingest` with Qdrant in embedded mode, and forwards the Streamlit port. Set the Gemini key as a Codespaces secret named `LLM_API_KEY`. The guide in Russian is in `docs/IPAD_RU.md`.
+**From a tablet or any browser:** open the repository in **GitHub Codespaces** (Code → Codespaces → Create codespace). The `.devcontainer` setup installs everything, runs `ingest` with Qdrant in embedded mode, and forwards the Streamlit port. Put the LLM key into `.env` (or a Codespaces secret named `LLM_API_KEY`). The guide in Russian is in `docs/IPAD_RU.md`.
 
 ## 7. Requirements (functional)
 

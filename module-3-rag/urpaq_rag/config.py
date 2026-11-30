@@ -5,10 +5,15 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from dotenv import load_dotenv
+from dotenv import dotenv_values, load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_ROOT / ".env")
+# Values written in .env win over environment variables (e.g. a Codespaces secret),
+# but empty lines in .env (like "LLM_API_KEY=") do not erase them.
+for _key, _value in dotenv_values(PROJECT_ROOT / ".env").items():
+    if _value:
+        os.environ[_key] = _value
 
 
 def _env(name: str, default: str | None = None) -> str | None:
@@ -66,7 +71,7 @@ def get_settings() -> Settings:
         llm_provider=_env("LLM_PROVIDER", "openai"),
         llm_base_url=_env("LLM_BASE_URL"),
         llm_api_key=_env("LLM_API_KEY"),
-        llm_model=_env("LLM_MODEL", "gemini-3.8-flash"),
+        llm_model=_env("LLM_MODEL", "openai/gpt-oss-120b"),
         llm_temperature=float(_env("LLM_TEMPERATURE", "0.2")),
         llm_timeout=float(_env("LLM_TIMEOUT", "120")),
         llm_reasoning_effort=_env("LLM_REASONING_EFFORT"),
