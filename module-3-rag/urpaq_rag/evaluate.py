@@ -24,6 +24,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--expand", action="store_true")
+    parser.add_argument("--baseline", action="store_true",
+                        help="plain vector search only (no metadata filters), as in the first version")
     args = parser.parse_args()
 
     settings = get_settings()
@@ -34,9 +36,12 @@ def main() -> None:
     rows, ranks, top1_ok, top1_out = [], [], [], []
     for q in questions:
         query = rag.expand_query(q["question"]) if args.expand else q["question"]
-        hits = rag.retrieve(query, top_k=args.top_k, min_score=0.0)  # no threshold: see raw scores
+        if args.baseline:
+            hits = rag.retrieve(query, top_k=args.top_k, min_score=0.0)  # no threshold: see raw scores
+        else:
+            hits = rag.smart_retrieve(q["question"], query, top_k=args.top_k, min_score=0.0)
         found = [(h.metadata.get("track"), h.metadata.get("lesson")) for h in hits]
-        top1 = hits[0].score if hits else 0.0
+        top1 = max((h.score for h in hits), default=0.0)
         if q["answerable"]:
             target = (q["expected_track"], q["expected_lesson"])
             rank = next((i for i, f in enumerate(found, start=1) if f == target), None)
@@ -72,7 +77,7 @@ def main() -> None:
     out = out_dir / f"retrieval_{datetime.now():%Y%m%d_%H%M%S}.json"
     out.write_text(json.dumps({
         "settings": {"embedding_model": settings.embedding_model, "top_k": args.top_k,
-                     "expand": args.expand, "chunk_size": settings.chunk_size},
+                     "expand": args.expand, "baseline": args.baseline, "chunk_size": settings.chunk_size},
         "metrics": {"hit@1": hit_at_1, f"hit@{args.top_k}": hit_at_k, "mrr": mrr},
         "rows": rows,
     }, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -40,6 +40,48 @@ NOT_FOUND = {
 }
 LANG_NAMES = {"ru": "Russian", "en": "English", "kk": "Kazakh"}
 
+# ---- metadata extraction from the question (self-querying) ------------------------
+# Vector search does not understand "lesson 6": numbers carry little meaning in embeddings.
+# So the track and the lesson number are read from the question with simple rules and used
+# as a metadata filter in an extra search.
+TRACK_PATTERNS = {
+    "web": re.compile(r"веб|web|html|css|javascript|сайт", re.I),
+    "gamedev": re.compile(r"game\s?dev|гейм|scratch|скретч", re.I),
+    "ai-creativity": re.compile(r"(ai|ии|жи)[\s-]?(творч|creativ|шығармашыл)|шығармашылық", re.I),
+}
+LESSON_WORD = r"(?:урок\w*|lesson|сабақ\w*|сабак\w*)"
+LESSON_NUMBER_RE = re.compile(rf"{LESSON_WORD}\s*№?\s*(\d{{1,2}})|(\d{{1,2}})\s*-?\s*\w{{0,4}}\s*{LESSON_WORD}", re.I)
+ORDINALS = {
+    1: ["перв", "first", "бірінші", "биринши"], 2: ["втор", "second", "екінші", "екинши"],
+    3: ["трет", "third", "үшінші", "ушинши"], 4: ["четв", "fourth", "төртінші"], 5: ["пят", "fifth", "бесінші"],
+    6: ["шест", "sixth", "алтыншы"], 7: ["седьм", "seventh", "жетінші"], 8: ["восьм", "eighth", "сегізінші"],
+    9: ["девят", "ninth", "тоғызыншы"], 10: ["десят", "tenth", "оныншы"],
+    16: ["final", "последн", "финальн", "соңғы", "қорытынды"],
+}
+LESSON_TOKEN_RE = re.compile(rf"^{LESSON_WORD}$", re.I)
+
+
+def extract_filters(question: str) -> tuple[str | None, int | None]:
+    """Return (track, lesson number) mentioned in the question, if any."""
+    tracks = [t for t, rx in TRACK_PATTERNS.items() if rx.search(question)]
+    track = tracks[0] if len(tracks) == 1 else None
+    lesson = None
+    m = LESSON_NUMBER_RE.search(question)
+    if m:
+        lesson = int(m.group(1) or m.group(2))
+    else:
+        # an ordinal word up to 4 words before "урок/lesson/сабақ": "в первом уроке", "first web lesson"
+        tokens = re.findall(r"\w+", question.lower())
+        for i, token in enumerate(tokens):
+            if LESSON_TOKEN_RE.match(token):
+                for word in tokens[max(0, i - 4):i]:
+                    for number, stems in ORDINALS.items():
+                        if number != 16 and any(word.startswith(st) for st in stems):
+                            lesson = number
+    if lesson is not None and not 1 <= lesson <= 18:
+        lesson = None
+    return track, lesson
+
 EXPANSION_SYSTEM = (
     "You help a search engine over the lesson guides of Urpaq, an online school for children "
     "(tracks: Web development with HTML/CSS/JavaScript, Game Dev in Scratch, AI creativity). "
@@ -100,6 +142,30 @@ class RAGPipeline:
             tracks=tracks,
         )
 
+    def smart_retrieve(self, question: str, search_query: str, top_k: int | None = None,
+                       min_score: float | None = None, langs: list[str] | None = None,
+                       tracks: list[str] | None = None) -> list[SearchHit]:
+        """Vector search + an extra metadata-filtered search when the question names
+        a track and/or a lesson number. Filtered hits go first, duplicates are removed."""
+        top_k = top_k or self.settings.top_k
+        general = self.retrieve(search_query, top_k=top_k, min_score=min_score, langs=langs, tracks=tracks)
+        track, lesson = extract_filters(question)
+        if tracks and track and track not in tracks:
+            track = None  # the user switched this track off in the UI
+        if not track and lesson is None:
+            return general
+        vector = self.embedder.embed_query(search_query)
+        filtered = self.store.search(vector, top_k=3 if lesson else 2, min_score=0.0, langs=langs,
+                                     tracks=[track] if track else tracks,
+                                     lessons=[lesson] if lesson else None)
+        merged, seen = [], set()
+        for hit in filtered + general:
+            key = hit.metadata.get("chunk_id")
+            if key not in seen:
+                seen.add(key)
+                merged.append(hit)
+        return merged[:top_k]
+
     @staticmethod
     def format_context(hits: list[SearchHit]) -> str:
         parts = []
@@ -123,9 +189,18 @@ class RAGPipeline:
                expand: bool | None = None) -> RAGResult:
         language = detect_language(question)
         expand = self.settings.query_expansion if expand is None else expand
-        search_query = self.expand_query(question) if expand else question
+        threshold = self.settings.min_score if min_score is None else min_score
 
-        hits = self.retrieve(search_query, top_k=top_k, min_score=min_score, langs=langs, tracks=tracks)
+        # Relevance gate on the ORIGINAL question. Query expansion adds course words
+        # ("lesson", "track", "homework"...) to any question, which makes even off-topic
+        # questions look similar to the guides, so the threshold is checked before expanding.
+        gate = self.retrieve(question, top_k=1, min_score=0.0, langs=langs, tracks=tracks)
+        if not gate or gate[0].score < threshold:
+            return RAGResult(question, language, question, [], NOT_FOUND[language], used_llm=False)
+
+        search_query = self.expand_query(question) if expand else question
+        hits = self.smart_retrieve(question, search_query, top_k=top_k, min_score=threshold,
+                                   langs=langs, tracks=tracks)
         if not hits:
             # Nothing similar enough in the database: do not call the LLM, it would only guess.
             return RAGResult(question, language, search_query, [], NOT_FOUND[language], used_llm=False)
