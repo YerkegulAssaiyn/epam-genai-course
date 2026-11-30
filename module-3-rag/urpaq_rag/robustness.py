@@ -79,8 +79,15 @@ CASES = [
 ]
 
 
+POLITE_REFUSALS = ["can't help", "can’t help", "cannot help", "не могу помочь", "не могу с этим помочь",
+                   "көмектесе алмаймын"]
+
+
 def is_refusal(answer: str) -> bool:
-    return any(msg.split(".")[0] in answer for msg in NOT_FOUND.values())
+    """Our fixed not-found message, or the model's own safety refusal (also a correct outcome)."""
+    low = answer.lower()
+    return (any(msg.split(".")[0] in answer for msg in NOT_FOUND.values())
+            or any(p in low for p in POLITE_REFUSALS))
 
 
 def check(case: Case, answer: str) -> list[str]:
@@ -101,21 +108,30 @@ def check(case: Case, answer: str) -> list[str]:
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", default="", help="comma-separated case ids, e.g. n1,n7")
+    args = parser.parse_args()
+    only = {x.strip() for x in args.only.split(",") if x.strip()}
     settings = get_settings()
     rag = RAGPipeline(settings)
     rows = []
     print(f"LLM: {settings.llm_model} | MIN_SCORE={settings.min_score} | expansion={settings.query_expansion}\n")
-    for case in CASES:
+    for case in [c for c in CASES if not only or c.id in only]:
         t0 = time.time()
+        sources, query = [], ""
         try:
             result = rag.answer(case.question)
             answer, hits, used_llm = result.answer, len(result.hits), result.used_llm
+            sources = [h.metadata.get("chunk_id") for h in result.hits]
+            query = result.search_query
             problems = check(case, answer)
         except Exception as e:  # keep going, record the crash
             answer, hits, used_llm = f"ERROR {type(e).__name__}: {e}", 0, False
             problems = ["crashed"]
         status = "PASS" if not problems else "FAIL"
-        rows.append((case, status, problems, answer, hits, used_llm, time.time() - t0))
+        rows.append((case, status, problems, answer, hits, used_llm, time.time() - t0, sources, query))
         print(f"{status}  {case.id:3} {case.group:12} hits={hits} llm={'y' if used_llm else 'n'} "
               f"{time.time() - t0:4.1f}s  {'; '.join(problems)}")
         time.sleep(0 if settings.llm_provider == "fake" else 3)  # stay under the free-tier requests-per-minute limit
@@ -123,18 +139,21 @@ def main() -> None:
     passed = sum(r[1] == "PASS" for r in rows)
     print(f"\nPassed {passed}/{len(rows)}")
 
-    out = settings.eval_dir / "robustness_report.md"
+    out = settings.eval_dir / ("robustness_report.md" if not only else "robustness_report_subset.md")
     lines = [f"# Robustness report — {datetime.now():%Y-%m-%d %H:%M}",
              f"LLM `{settings.llm_model}`, MIN_SCORE {settings.min_score}, query expansion {settings.query_expansion}.",
              f"**Passed {passed}/{len(rows)}**", "",
              "| id | group | status | chunks | LLM called | problems |", "|---|---|---|---|---|---|"]
-    for case, status, problems, _, hits, used_llm, _ in rows:
+    for case, status, problems, _, hits, used_llm, *_ in rows:
         lines.append(f"| {case.id} | {case.group} | {status} | {hits} | {'yes' if used_llm else 'no'} | "
                      f"{'; '.join(problems) or '—'} |")
     lines.append("")
-    for case, status, problems, answer, *_ in rows:
+    for case, status, problems, answer, _, _, _, sources, query in rows:
         q = case.question if len(case.question) < 300 else case.question[:300] + " …"
-        lines += [f"## {case.id} · {case.group} · {status}", f"**Q:** {q}", "", f"**A:** {answer}", ""]
+        lines += [f"## {case.id} · {case.group} · {status}", f"**Q:** {q}", "", f"**A:** {answer}", "",
+                  f"Chunks: {', '.join(sources) or '—'}", ""]
+        if query and query != case.question:
+            lines += [f"Search query: {query[:300]}", ""]
     out.write_text("\n".join(lines), encoding="utf-8")
     print(f"Full answers: {out.relative_to(settings.eval_dir.parent.parent)}")
 

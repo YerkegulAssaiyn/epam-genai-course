@@ -41,7 +41,9 @@ def main() -> None:
         else:
             hits = rag.smart_retrieve(q["question"], query, top_k=args.top_k, min_score=0.0)
         found = [(h.metadata.get("track"), h.metadata.get("lesson")) for h in hits]
-        top1 = max((h.score for h in hits), default=0.0)
+        # similarity of the best plain vector match (metadata-picked chunks have a fake score 1.0)
+        plain = hits if args.baseline else rag.retrieve(query, top_k=1, min_score=0.0)
+        top1 = max((h.score for h in plain), default=0.0)
         if q["answerable"]:
             target = (q["expected_track"], q["expected_lesson"])
             rank = next((i for i, f in enumerate(found, start=1) if f == target), None)

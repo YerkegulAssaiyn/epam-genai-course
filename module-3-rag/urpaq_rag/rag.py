@@ -61,10 +61,9 @@ ORDINALS = {
 LESSON_TOKEN_RE = re.compile(rf"^{LESSON_WORD}$", re.I)
 
 
-def extract_filters(question: str) -> tuple[str | None, int | None]:
-    """Return (track, lesson number) mentioned in the question, if any."""
+def extract_filters(question: str) -> tuple[list[str], int | None]:
+    """Return (tracks, lesson number) mentioned in the question."""
     tracks = [t for t, rx in TRACK_PATTERNS.items() if rx.search(question)]
-    track = tracks[0] if len(tracks) == 1 else None
     lesson = None
     m = LESSON_NUMBER_RE.search(question)
     if m:
@@ -80,7 +79,7 @@ def extract_filters(question: str) -> tuple[str | None, int | None]:
                             lesson = number
     if lesson is not None and not 1 <= lesson <= 18:
         lesson = None
-    return track, lesson
+    return tracks, lesson
 
 EXPANSION_SYSTEM = (
     "You help a search engine over the lesson guides of Urpaq, an online school for children "
@@ -146,18 +145,30 @@ class RAGPipeline:
                        min_score: float | None = None, langs: list[str] | None = None,
                        tracks: list[str] | None = None) -> list[SearchHit]:
         """Vector search + an extra metadata-filtered search when the question names
-        a track and/or a lesson number. Filtered hits go first, duplicates are removed."""
+        a track and/or a lesson number. Filtered hits go first, duplicates are removed.
+
+        - lesson named ("урок 6", "в первом уроке")  -> best chunks of that lesson;
+        - only track(s) named ("возраст Game Dev")   -> the track overview (age, format,
+          lesson list, certificate rules), which plain vector search often misses."""
         top_k = top_k or self.settings.top_k
         general = self.retrieve(search_query, top_k=top_k, min_score=min_score, langs=langs, tracks=tracks)
-        track, lesson = extract_filters(question)
-        if tracks and track and track not in tracks:
-            track = None  # the user switched this track off in the UI
-        if not track and lesson is None:
+        named_tracks, lesson = extract_filters(question)
+        if tracks:
+            named_tracks = [t for t in named_tracks if t in tracks]  # respect the UI filter
+        if not named_tracks and lesson is None:
             return general
         vector = self.embedder.embed_query(search_query)
-        filtered = self.store.search(vector, top_k=3 if lesson else 2, min_score=0.0, langs=langs,
-                                     tracks=[track] if track else tracks,
-                                     lessons=[lesson] if lesson else None)
+        if lesson is not None:
+            filtered = self.store.search(vector, top_k=3, min_score=0.0, langs=langs,
+                                         tracks=named_tracks or tracks, lessons=[lesson])
+        else:
+            filtered = []
+            for track in named_tracks[:2]:
+                # The first overview chunk always holds the track header: age, format, lesson list.
+                header_ids = [f"{track}-{lang}-overview-00" for lang in (langs or ["ru", "kk"])]
+                filtered += self.store.get_by_chunk_ids(header_ids)[:1]
+                filtered += self.store.search(vector, top_k=1, min_score=0.0, langs=langs,
+                                              tracks=[track], lessons=[0])
         merged, seen = [], set()
         for hit in filtered + general:
             key = hit.metadata.get("chunk_id")

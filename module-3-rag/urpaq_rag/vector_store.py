@@ -83,6 +83,17 @@ class QdrantStore:
             hits.append(SearchHit(score=float(p.score), text=text, metadata=payload))
         return hits
 
+    def get_by_chunk_ids(self, chunk_ids: list[str]) -> list[SearchHit]:
+        """Fetch chunks directly by id (score 1.0 marks them as picked by metadata, not similarity)."""
+        ids = [str(uuid.uuid5(uuid.NAMESPACE_URL, cid)) for cid in chunk_ids]
+        hits = []
+        for p in self.client.retrieve(self.collection, ids=ids, with_payload=True):
+            payload = dict(p.payload or {})
+            text = payload.pop("text", "")
+            hits.append(SearchHit(score=1.0, text=text, metadata=payload))
+        order = {cid: i for i, cid in enumerate(chunk_ids)}
+        return sorted(hits, key=lambda h: order.get(h.metadata.get("chunk_id"), 99))
+
     def count(self) -> int:
         if not self.client.collection_exists(self.collection):
             return 0
