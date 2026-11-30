@@ -3,7 +3,7 @@
 Module 3 practical task: development of a RAG-based AI system
 (TechOrda · Generative AI for Software Development).
 
-**Video demo:** _add link here_
+**Video demo:** https://youtu.be/nOBZ74iIiZM
 
 ---
 
