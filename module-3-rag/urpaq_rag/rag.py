@@ -59,6 +59,18 @@ ORDINALS = {
     16: ["final", "последн", "финальн", "соңғы", "қорытынды"],
 }
 LESSON_TOKEN_RE = re.compile(rf"^{LESSON_WORD}$", re.I)
+SECTION_PATTERNS = {
+    "homework": re.compile(r"домашн|\bдз\b|домашк|үй тапсырма|уй тапсырма|homework", re.I),
+    "test": re.compile(r"\bтест|\btest|quiz", re.I),
+    "summary": re.compile(r"конспект|түйіндеме|summary", re.I),
+    "class_task": re.compile(r"задач\w* на урок|задани\w* на урок|сабақ тапсырма|in-class|class task", re.I),
+    "video_script": re.compile(r"видео|бейне|video", re.I),
+    "goal": re.compile(r"\bцель|мақсат|\bgoal", re.I),
+}
+
+
+def extract_sections(question: str) -> list[str]:
+    return [kind for kind, rx in SECTION_PATTERNS.items() if rx.search(question)]
 
 
 def extract_filters(question: str) -> tuple[list[str], int | None]:
@@ -159,8 +171,14 @@ class RAGPipeline:
             return general
         vector = self.embedder.embed_query(search_query)
         if lesson is not None:
-            filtered = self.store.search(vector, top_k=3, min_score=0.0, langs=langs,
-                                         tracks=named_tracks or tracks, lessons=[lesson])
+            sections = extract_sections(question)  # "домашняя работа", "тест", "конспект"...
+            filtered = []
+            if sections:
+                filtered += self.store.search(vector, top_k=2, min_score=0.0, langs=langs,
+                                              tracks=named_tracks or tracks, lessons=[lesson],
+                                              section_types=sections)
+            filtered += self.store.search(vector, top_k=3, min_score=0.0, langs=langs,
+                                          tracks=named_tracks or tracks, lessons=[lesson])
         else:
             filtered = []
             for track in named_tracks[:2]:
@@ -169,13 +187,17 @@ class RAGPipeline:
                 filtered += self.store.get_by_chunk_ids(header_ids)[:1]
                 filtered += self.store.search(vector, top_k=1, min_score=0.0, langs=langs,
                                               tracks=[track], lessons=[0])
-        merged, seen = [], set()
-        for hit in filtered + general:
+        # Keep the best vector matches on top and use the tail slots for metadata-picked
+        # chunks that vector search missed (the LLM sees all top-k chunks anyway).
+        general_ids = {h.metadata.get("chunk_id") for h in general}
+        extra, seen = [], set()
+        for hit in filtered:
             key = hit.metadata.get("chunk_id")
-            if key not in seen:
+            if key not in general_ids and key not in seen:
                 seen.add(key)
-                merged.append(hit)
-        return merged[:top_k]
+                extra.append(hit)
+        extra = extra[:max(1, top_k - 2)]  # always keep at least the 2 best vector matches
+        return general[:top_k - len(extra)] + extra
 
     @staticmethod
     def format_context(hits: list[SearchHit]) -> str:

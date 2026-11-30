@@ -60,7 +60,8 @@ class QdrantStore:
 
     def search(self, vector: list[float], top_k: int = 5, min_score: float | None = None,
                langs: list[str] | None = None, tracks: list[str] | None = None,
-               lessons: list[int] | None = None) -> list[SearchHit]:
+               lessons: list[int] | None = None,
+               section_types: list[str] | None = None) -> list[SearchHit]:
         conditions = []
         if langs:
             conditions.append(models.FieldCondition(key="lang", match=models.MatchAny(any=list(langs))))
@@ -68,6 +69,9 @@ class QdrantStore:
             conditions.append(models.FieldCondition(key="track", match=models.MatchAny(any=list(tracks))))
         if lessons:
             conditions.append(models.FieldCondition(key="lesson", match=models.MatchAny(any=list(lessons))))
+        if section_types:
+            conditions.append(models.FieldCondition(key="section_type",
+                                                    match=models.MatchAny(any=list(section_types))))
         result = self.client.query_points(
             collection_name=self.collection,
             query=vector,
