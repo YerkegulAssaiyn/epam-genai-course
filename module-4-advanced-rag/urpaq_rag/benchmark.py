@@ -130,6 +130,8 @@ def paired_bootstrap(base: list[float], new: list[float], n: int = 2000, seed: i
         x = sum(new[i] for i in sample)
         if b > 0:
             rel.append(x / b - 1)
+    if not rel:
+        return float("nan"), float("nan")
     rel.sort()
     return rel[int(0.025 * len(rel))], rel[int(0.975 * len(rel)) - 1]
 

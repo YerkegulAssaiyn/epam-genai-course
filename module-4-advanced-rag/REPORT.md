@@ -3,170 +3,230 @@
 **Author:** Yerkegul Assaiyn · **System:** Urpaq Assistant from [Module 3](../module-3-rag/README.md), a
 multilingual (RU / KK / EN) RAG assistant over the real track guides of the Urpaq online school.
 
-This file is the research report. Sections 1–6 are the kick-off: they were written **before** any
-enhancement was measured. Section 7 is the iteration log. The **measurement log** at the end is appended
-automatically by `python -m urpaq_rag.benchmark` after every run.
+How this report is organised:
+- **Sections 1–5** are the kick-off. They go from the product's value to requirements, metrics and the
+  research setup, and were written **before** any enhancement was measured.
+- **Section 6** is the enhancement plan, **section 7** the iteration log, **section 8** the conclusions.
+- The **measurement log** at the end is appended automatically by the two evaluation scripts after
+  every run.
 
 ---
 
-## 1. The system and its users
+## 1. Vision: what value the system gives
 
-Urpaq is a free online AI and programming school for children from rural Kazakhstan. Urpaq Assistant
-answers questions about the school's three track guides: Web development (RU + KK), Game Dev in Scratch
-(RU only) and AI creativity (RU + KK). That is 5 PDFs, 86 lessons and 659 chunks.
+Urpaq is a free online AI and programming school for children from rural Kazakhstan. Every track has a
+detailed methodology guide, 26–31 pages long. For each lesson the guide gives:
+- the video script;
+- the in-class task;
+- the test with answers;
+- the summary;
+- the homework;
+- the rules for passing lessons and getting the certificate.
 
-| Who asks | Typical question | What a good answer needs |
-|---|---|---|
-| Mentor preparing a lesson | "What is the in-class task in lesson 9 of Game Dev?" | the right lesson, its task, test and homework |
-| Student (9–16 years old) | "сайт на телефоне вылазит за край экрана что делать" | the lesson that teaches it, explained simply |
-| Parent | "Обучение в Urpaq платное?", "Сколько уроков нужно для сертификата?" | track rules from the overview |
-| English-speaking reviewer, partner, volunteer | "How do I add sound to a Scratch game?" | a Russian-only guide found from an English question |
+There are 5 guides (Web development RU + KK, Game Dev RU, AI creativity RU + KK) with 86 lessons, cut
+into 659 chunks.
 
-Module 3 pipeline: LLM query rewrite → `multilingual-e5-small` vector search in Qdrant + metadata
-filters (named track or lesson) → 5 chunks → `gpt-oss-120b` on Groq answers with citations `[1]…[5]`.
+**Value:** anyone in the school gets a correct, short answer from the right lesson in their own
+language, without scrolling a 30-page PDF.
 
-## 2. Choosing the metrics
+| Use case | Who | Example | A good answer needs |
+|---|---|---|---|
+| UC1. Prepare or check a lesson | mentor | "Что задают на дом в 9 уроке гейм дева?" | the right lesson and its section (task, test, homework) |
+| UC2. "How do I…" during homework | student 8–16 y.o., often typing with mistakes, in Kazakh without special letters | "сайт на телефоне вылазит за край экрана что делать", "Ойынга бастапкы мазир калай жасаймын?" | the lesson that teaches it, explained simply, in the student's language |
+| UC3. Rules of the school | parent | "Обучение в Urpaq платное?", "Со скольки лет можно на веб?" | the track overview: age, price, group size, certificate rules |
+| UC4. Understand the programme | English-speaking partner, volunteer, grant reviewer | "Why does the game track use Scratch instead of real code?" | a Russian-only guide found from an English question, answered in English |
 
-### 2.1 Candidates
+The Module 3 pipeline: LLM query rewrite → `multilingual-e5-small` vector search in Qdrant + metadata
+filters (a named track or lesson) → 5 chunks → `gpt-oss-120b` on Groq writes the answer with citations
+`[1]…[5]` → the UI shows track, lesson and page for every source.
 
-| Metric | What it tells | Value for Urpaq | Can it grow by 30%? | Cost to measure |
-|---|---|---|---|---|
-| Recall@5 (hit@5) | the right lesson is somewhere in the 5 chunks | needed, but the LLM may still use the wrong chunk | no: 0.95 on the Module 3 set | free |
-| **Lesson Accuracy@1** | the **first** chunk is from the right lesson | high: source `[1]` is what the answer leans on and cites first | yes: 0.73 in Module 3, lower on harder questions | free |
-| MRR@10 | how high the first right chunk is | high, but it mixes Acc@1 and recall | partly | free |
-| **Context Precision@5** | share of the 5 chunks that come from the right lesson | high: chunks from other lessons make the model mix lessons; every chunk costs tokens on a free 8K-tokens-per-minute plan | yes | free |
-| Faithfulness / answer correctness (LLM judge, Ragas) | is the final answer right and grounded | the final goal | unclear, noisy | 1–2 LLM calls per question; the Groq free daily limit allows about 100–200 per day |
-| Latency | speed | matters on slow rural internet | — | free |
-| Out-of-scope refusal | refuses "how to cook beshbarmak" | safety for children | already 3/3 in Module 3 | free |
+## 2. Requirements analysis
 
-### 2.2 Decision
+I went through every category of the EPAM checklist "Functional and non-functional requirements for
+GenAI projects" and asked what it means for Urpaq Assistant and where Module 3 stands.
 
-**Target metrics**
+| Category | What it means for Urpaq Assistant | State after Module 3 | Priority |
+|---|---|---|---|
+| **Quality & Accuracy** | Answers only from the guide and from the **right lesson**. A wrong homework, age or score is worse than "not found": a child or parent acts on it. | Prompt: "answer only from the context". On the 25-question Module 3 set: hit@5 0.95 but hit@1 only 0.73. One real wrong-lesson answer: Game Dev age answered "13" from a sentence about online editors. | **High: target** |
+| **User experience: multilanguage** | Kazakh-speaking rural children, Russian-speaking parents, English-speaking partners. Game Dev exists **only in Russian**. | Works in 3 languages in the 24 robustness tests, but cross-lingual retrieval was never measured at scale. | **High: target** (every metric is reported per language) |
+| User experience: tone, persona | Children 8–16: simple and friendly. | Prompt rule 4. | Medium: keep |
+| Explainability & Traceability | Every fact cites `[n]`; the UI shows track, lesson and page so a mentor can check it. | Done. | Medium: covered by Acc@1 (is source [1] right?) |
+| Robustness & Reliability | Typos, Kazakh without special letters, off-topic questions, LLM outages. | Similarity gate `MIN_SCORE`, retries, fallback models; 24/24 robustness tests. | High: covered by the typo and kk_plain types and the out-of-scope guard |
+| Security & Privacy | Prompt injection (children paste anything). No personal data is stored; the guides are public. | Injection rules; 5/5 injection tests. | Medium: guard |
+| Performance & Latency | Slow rural internet; the LLM call takes most of the time. | About 1–2 s with Groq. | Medium: guard, retrieval ≤ 300 ms |
+| Scalability: token limits | Groq free plan: 30 requests/min, **8K tokens/min**, 200K tokens/day. Every useless chunk in the prompt means fewer students served per minute. | 5 chunks ≈ 2K tokens per answer. | Medium: covered by CP@5 |
+| **Cost** | A free school must stay on free tiers: exactly 1 rewrite call + 1 answer call per question. | Free. | **High: constraint.** Enhancements must not add LLM calls. |
+| Data readiness | 3 of the 4 Urpaq tracks have guides. Game Dev is only in Russian. Overviews repeat lesson facts in tables of contents. | Known. | Medium: shapes the design (cross-lingual queries, TOC links); the 4th track is out of scope |
+| Ethical & social responsibility | Users are children; the assistant must not invent rules; the mentor stays responsible. | Refuses off-topic questions. | Medium: guard |
+| Regulatory compliance | Kazakhstan's personal data law: the assistant stores no user data. | No user logging. | Low: out of scope |
+| Feedback & Monitoring | Detect degradation when guides, the model or the provider change. | None. | Medium: the automated benchmark is the regression test |
+| Versioning & change management | Model names, prompts and settings in Git. | In Git. | Medium: each run records commit, model and prompt hash |
+| Portability (vendor lock) | Already changed provider three times: GitHub Models was retired, then Gemini was overloaded, then Groq. Needs a golden dataset to re-check quality after each change. | No golden set. | Medium: the verification sets of section 4 are that golden set |
 
-1. **Lesson Accuracy@1 (Acc@1)**: primary.
-2. **Context Precision@5 (CP@5)**: secondary.
+**Ranking.**
+1. **Quality & Accuracy:** the right lesson and correct facts.
+2. **Multilanguage:** equal quality for RU, KK and EN.
+3. **Cost and token limits:** a hard constraint.
 
-Why these two:
+Everything else is either already in place from Module 3 or is checked as a guard metric.
 
-- **Wrong lesson first means a wrong answer.** The answer model trusts the first source most. In
-  Module 3 the age question for Game Dev was answered with "13". That number came from a sentence about
-  online editors in another chunk, while the age row of the overview was ranked lower.
-- **Noise in the context.** With 5 chunks from 4 different lessons, the model mixes up homework
-  assignments of neighbouring lessons. CP@5 measures exactly this noise. It also measures wasted tokens.
-- **Both are cheap and deterministic.** They need no LLM judge, so they can be re-measured after every
-  change in about a minute on a 2-CPU Codespace.
+## 3. Metrics
 
-**Guard metrics.** These must not get worse:
+### 3.1 From requirements to metrics
 
-- **Recall@5:** it must not drop by more than 0.03. A precise but narrow context is useless if the
-  answer is not in it.
-- **MRR@10 and Recall@10.**
-- **Out-of-scope refusals:** 10/10.
-- **Retrieval latency:** under 300 ms per question, without the LLM call.
-- **LLM calls per question:** stays at 1 rewrite + 1 answer, so the improvement must not cost extra calls.
+Evaluating free-text answers is hard: similarity is not enough, extra information may be right or
+wrong, and human review is limited. The course material (slide "RAG Evaluation") suggests an
+assumption: **"if the required chunks are at the top position and there are no noise chunks, we will
+have a good answer"**. With that assumption we can compare references (chunk, lesson, page) instead of
+text. This gives two cheap, deterministic metrics that map directly onto the top requirements. A
+separate answer-level evaluation then checks that the assumption really holds.
 
-**Success criterion** (from the task):
+| Requirement | Metric | Definition | Role |
+|---|---|---|---|
+| Quality & Accuracy + Traceability | **Lesson Accuracy@1 (Acc@1)** | the first chunk comes from a correct `(track, lesson)`, i.e. source `[1]` is right | **primary target** |
+| Quality & Accuracy (minimal noise) + Token limits | **Context Precision@5 (CP@5)** | share of the 5 context chunks from a correct lesson | **second target** |
+| Quality: the needed information is present at all | Recall@5, MRR@10, Recall@10 | the right lesson is anywhere in the top 5 / top 10 | guard: Recall@5 may not drop by more than 0.03 |
+| Quality, end to end (validation) | **Key-fact recall** and **SME score 0–5** | an LLM judge checks each expert key fact in the final answer and scores it 0–5 (0 = fully wrong … 4 = acceptable … 5 = fully correct) | integral check of the assumption |
+| Multilanguage | all of the above by language and question type | RU / KK / KK without special letters / EN | reported in every run |
+| Robustness, Security | out-of-scope refusals; wrong-language answers | 10 out-of-scope questions must be refused | guard |
+| Cost, Latency | LLM calls per question; retrieval ms per question | 2 calls; ≤ 300 ms | guard |
 
-- at least one target metric grows by **≥ 30% (relative)** over the baseline on the **test** split;
-- the **95% paired-bootstrap confidence interval** of the change lies above 0. This shows the gain is
-  larger than the normal fluctuation caused by which questions happen to be in the set.
+Why not just Recall@5? It is already 0.95, and the LLM sees all 5 chunks. A wrong chunk on top or
+four noise chunks are what made the Module 3 answers wrong, and Recall@5 does not see either.
 
-## 3. Research setup
+### 3.2 Success criterion (from the task)
 
-### 3.1 A harder, frozen test set
+- At least one target metric (Acc@1 or CP@5) grows by **≥ 30% relative** over the baseline on the
+  **test split**.
+- The **95% paired-bootstrap confidence interval** of the change lies above zero: the gain is larger
+  than the normal fluctuation caused by which questions are in the set. Retrieval is deterministic, and
+  the only random part, the LLM rewrite, is cached, so the remaining noise is question sampling.
+- Guard metrics do not get worse, and the answer-level metrics confirm the direction.
 
-The Module 3 set (25 questions, mostly Russian, close to the guides' wording) is saturated: hit@5 is
-already 0.95. For Module 4 I wrote a new set, `data/eval/benchmark.jsonl`, generated by
-`data/eval/build_benchmark.py`. It has 132 questions:
+## 4. Research setup: data and verification sets
 
-| Type | Count | Example |
-|---|---|---|
-| direct (RU, guide wording) | 24 | Чем отличаются padding и margin? |
-| paraphrase (RU, everyday words) | 25 | Почему на моей странице вместо картинки пустой значок? |
-| typo (RU, typos, no punctuation) | 9 | счет не обнуляется при новой игре продолжаеться со старого |
-| kk (Kazakh) | 15 | Ойындағы қатені қалай тауып, түзетемін? |
-| kk_plain (Kazakh typed without ә, қ, і…) | 10 | Веб багытында бiрiншi сабактын уй тапсырмасы кандай? |
-| en (English; the guides are RU / KK) | 33 | Why does my sprite walk upside down when it turns left? |
-| lesson_ref (names the lesson number) | 6 | Что задают на дом в 9 уроке гейм дева? |
-| oos (out of scope, must be refused) | 10 | How do I make a 3D game in Unity? |
+The task's materials describe a process for working with an SME:
+1. Build a verification dataset of queries with expected pages and expected answers.
+2. Score the answers.
+3. Find the reasons for wrong answers: wrong chunking, wrong similarity, hidden knowledge.
+4. Change parameters, re-index, re-run.
 
-- **Ground truth** is the place in the guides that holds the answer: one or more `(track, lesson)` pairs,
-  where lesson 0 is the track overview.
-  - The RU and KK versions of a lesson count as the same place.
-  - Where a track overview repeats the fact (for example "final project: a site of 3 pages"), the
-    overview is also correct.
-  - Labels were checked against the chunk texts. A BM25-only run, with no embeddings and no tuning, was
-    used to find wrong or missing labels.
-- **Split.** Every 4th question goes to **dev** (30 answerable), the rest to **test** (92 answerable).
-  Parameters may only be tuned on dev. The success criterion is checked on test.
-- **Frozen.** The set was committed before the first measurement of any enhancement. The Git history
-  proves this.
+Here **the SME is me**: Urpaq is my school, and I know what is in its guides.
 
-### 3.2 Operating conditions measured in every run
+### 4.1 Retrieval verification set, 132 questions (`data/eval/benchmark.jsonl`)
 
-- **Question type and language** (the table above). These show *where* a change helps or hurts.
-- **LLM rewrite on / off.** The deployed system rewrites the query with the LLM, but it must also work
-  when the LLM is slow or rate-limited.
-- **Depth:** Recall@5 and Recall@10.
+The Module 3 set (25 questions, mostly Russian and close to the guides' wording) was a proof-of-concept
+check: too easy and saturated. The new set is generated by `data/eval/build_benchmark.py` and covers the
+four use cases in realistic proportions:
+
+| Type | Use case | Count | Example |
+|---|---|---|---|
+| direct (RU, guide wording) | UC1 | 24 | Чем отличаются padding и margin? |
+| paraphrase (RU, everyday words) | UC2, UC3 | 25 | Почему на моей странице вместо картинки пустой значок? |
+| typo (RU, typos, no punctuation) | UC2 | 9 | счет не обнуляется при новой игре продолжаеться со старого |
+| kk (Kazakh) | UC2 | 15 | Ойындағы қатені қалай тауып, түзетемін? |
+| kk_plain (Kazakh typed without ә, қ, і…) | UC2 | 10 | Веб багытында бiрiншi сабактын уй тапсырмасы кандай? |
+| en (English; the guides are RU / KK) | UC4 | 33 | Why does my sprite walk upside down when it turns left? |
+| lesson_ref (names the lesson number) | UC1 | 6 | Что задают на дом в 9 уроке гейм дева? |
+| oos (out of scope, must be refused) | robustness | 10 | How do I make a 3D game in Unity? |
+
+- **By language** (answerable questions): RU 61, EN 35, KK 26.
+- **By track:** Web 46, Game Dev 38, AI creativity 35, cross-track 3.
+- **Overview questions:** 16 questions ask about overview facts (UC3).
+
+**Ground truth.** Each question is labelled with the place in the guides that holds the answer: one or
+more `(track, lesson)` pairs, where lesson 0 is the track overview.
+- The RU and KK versions of a lesson count as the same place.
+- Where an overview repeats a fact ("final project: a site of 3 pages"), the overview counts as well.
+- Labels were checked against the chunk texts. A BM25-only run, with no embeddings and no tuning, was
+  used to find wrong or missing labels.
+
+**Split.** Every 4th question goes to **dev** (30 answerable); the rest is **test** (92 answerable).
+Parameters may be tuned only on dev. The success criterion is checked on test. The set was committed
+before the first measurement (commit `9c76e57`).
+
+### 4.2 Answer verification set, 32 questions (`data/eval/answer_set.jsonl`)
+
+- **Selection:** 32 test questions, stratified by type: direct 5, paraphrase 5, typo 4, kk 5,
+  kk_plain 3, en 8, lesson_ref 2.
+- **Expected answers:** each question has the expected answer written as 1–5 atomic **key facts**, with
+  the guide page they come from (`data/eval/build_answer_set.py`).
+- **Judging:** the judge is a *different* model from the one that writes the answers
+  (`openai/gpt-oss-20b` judges, `openai/gpt-oss-120b` answers). It returns JSON: one true/false per key
+  fact, a 0–5 score and a noise flag.
+- **Size:** it is small because of the free-tier budget. One run of 2 systems costs about 64 answers ×
+  2.5K tokens ≈ 160K tokens, against a 200K-token daily limit.
+
+### 4.3 Operating conditions, measured in every run
+
+- **Question type and language:** shows *where* a change helps or hurts.
+- **LLM rewrite on / off:** the deployed system rewrites the query, but it must also work when the LLM
+  is slow or rate-limited.
+- **Depth:** Recall@5 vs Recall@10.
 - **Out-of-scope gate:** the same similarity threshold, `MIN_SCORE = 0.81`, for all systems.
 
-### 3.3 Tooling
+### 4.4 Tooling and environment
 
 ```bash
-python -m urpaq_rag.ingest                     # once: PDFs -> chunks -> Qdrant
-python -m urpaq_rag.benchmark --label "..."    # measure all systems, append results to REPORT.md
+python -m urpaq_rag.ingest                                           # once: PDFs -> chunks -> Qdrant
+python -m urpaq_rag.benchmark --label "..."                          # retrieval metrics, all systems
+python -m urpaq_rag.answer_eval --systems baseline,v3_lesson_graph   # end-to-end answer metrics
 ```
 
-- Each retrieval strategy is a named system in `urpaq_rag/retrieval.py`. The app and the benchmark use
-  the same code, and `RETRIEVAL_MODE` in `.env` chooses the system the app uses.
-- LLM rewrites are cached in `data/eval/cache/`. Every system sees the same rewrite for the same
-  question, and a second run makes no LLM calls.
-- Per-question results, including the lessons of the top-5 chunks, are saved to `data/eval/results/`.
-
-### 3.4 Environment
+- Both evaluation scripts **append their results to this file** and save per-question JSON to
+  `data/eval/results/`.
+- LLM rewrites, answers and judgements are cached in `data/eval/cache/`, keyed by model and prompt.
+  Every system sees the same rewrite, and an interrupted run continues where it stopped.
+- Each retrieval strategy is a named system in `urpaq_rag/retrieval.py`. The app uses the same code,
+  and `RETRIEVAL_MODE` in `.env` chooses the system.
 
 | | |
 |---|---|
 | Machine | GitHub Codespaces, 2 CPUs, 8 GB RAM, no GPU |
-| Vector DB | Qdrant in embedded mode |
-| Embeddings | `intfloat/multilingual-e5-small` (unchanged in all iterations) |
+| Vector DB | Qdrant, embedded mode |
+| Embeddings | `intfloat/multilingual-e5-small`, unchanged in all iterations |
 | LLM | Groq `openai/gpt-oss-120b`, temperature 0.2, `reasoning_effort=low` |
-
-## 4. Baseline
-
-The baseline is the Module 3 system exactly as submitted: system `baseline` in `retrieval.py`. Its
-numbers are in **Run 1** of the measurement log. Section 7 summarises them.
+| Judge | Groq `openai/gpt-oss-20b`, temperature 0 |
 
 ## 5. Hypotheses: where the baseline should fail
 
-These come from the Module 3 robustness tests and the label-checking BM25 probe:
+These come from the Module 3 robustness tests and the label-checking BM25 probe. The baseline is the
+Module 3 system exactly as submitted: system `baseline` in `retrieval.py`.
 
-1. **Cross-lingual questions.** An English question must find a Russian or Kazakh chunk, and Game Dev
-   exists only in Russian. The small embedding model is weakest here. Keyword search cannot help
-   either: in the BM25 probe English questions reached only 0.24 Acc@1, against 0.92 for direct
+1. **Wrong similarity across languages.** An English question must find a Russian or Kazakh chunk, and
+   Game Dev exists only in Russian; the small embedding model is weakest here. Keyword search cannot
+   help either: in the BM25 probe English questions reached only 0.24 Acc@1, against 0.92 for direct
    Russian questions.
-2. **Tables of contents beat lessons.** Every overview lists all lessons with one-line descriptions, so
-   for many topic questions an overview chunk ranks above the lesson itself.
-3. **Exact terms.** Words such as `padding`, `flexbox`, «всегда» and «Угадай число» are matched better by
-   keywords than by a small embedding model.
-4. **Kazakh without special letters.** «сабак» vs «сабақ», or Latin «i» instead of «і», break both
-   keyword and vector matching. In the BM25 probe, normalising these letters raised Kazakh Acc@1 from
-   0.30 to 0.50 for kk_plain and from 0.40 to 0.53 for kk.
+2. **Data structure: tables of contents beat lessons.** Every overview lists all lessons with one-line
+   descriptions, so for many topic questions an overview chunk ranks above the lesson itself.
+3. **Exact terms.** Words such as `padding`, `flexbox`, «всегда» and «Угадай число» are matched better
+   by keywords than by a small embedding model.
+4. **Kazakh without special letters.** «сабак» vs «сабақ», or Latin «i» instead of «і», break keyword
+   and vector matching. In the BM25 probe, normalising these letters raised Acc@1 from 0.30 to 0.50 for
+   kk_plain and from 0.40 to 0.53 for kk.
 5. **One chunk is weak evidence.** A lesson's evidence is spread over its sections (goal, task, test,
    homework) and over two languages. Ranking single chunks ignores that several chunks of one lesson
-   matched.
+   matched, and it fills the context with neighbours from other lessons, which is noise.
 
 ## 6. Enhancement plan
 
 Each step is a separate named system, so its effect can be measured separately. The steps are
-cumulative.
+cumulative. None of them adds an LLM call; that is the cost constraint.
 
 | Step | System | Technique | Addresses | Course material |
 |---|---|---|---|---|
 | 1 | `v1_hybrid` | **Hybrid search:** BM25 (Kazakh-letter normalisation, light stemming) + vector, fused with Reciprocal Rank Fusion | hypotheses 3, 4 | *How to Improve RAG Performance: 5 Key Techniques*, *Better RAG 1* |
-| 2 | `v2_crosslingual` | **Cross-lingual query rewriting:** the single LLM rewrite call also returns the query in Russian, the language of all guides; both queries are searched | hypothesis 1 | query transformations; *Better RAG 3: the text is your friend*, which says to reduce the distance between question and answer |
-| 3 | `v3_lesson_graph` | **Lesson graph:** chunk → lesson node (RU + KK merged), overview table row → lesson edge. Lessons collect evidence `s1 + 0.5·s2 + 0.25·s3`, a named track or lesson adds a prior, and the context is taken from the best lessons, with neighbour chunks fetched through the lesson relation | hypotheses 2, 5 | *GraphRAG*, *Graph-based metadata filtering*, *Knowledge Graphs for RAG*; the task text suggests fetching documents by relations with the top findings |
-| 4 (optional) | `v4_rerank` | multilingual cross-encoder re-scores the top 20 before the graph step | ranking errors that remain | *A Hands-on Guide to Enhance RAG with Re-Ranking* |
+| 2 | `v2_crosslingual` | **Cross-lingual query rewriting:** the one rewrite call also returns the query in Russian, the language all guides exist in; both queries are searched | hypothesis 1 | lecture: a query in another language "should be transferred to a format acceptable for your documents"; *Better RAG 3: the text is your friend* |
+| 3 | `v3_lesson_graph` | **Lesson graph** (details below) | hypotheses 2, 5 | *GraphRAG*, *Graph-based metadata filtering*, *Knowledge Graphs for RAG*; the task text: "fetch documents by relations with top findings" |
+| 4 (optional) | `v4_rerank` | a multilingual cross-encoder re-scores the top 20 before the graph step | ranking errors that remain | *A Hands-on Guide to Enhance RAG with Re-Ranking* |
+
+How the lesson graph in step 3 works:
+- **Nodes and edges:** each chunk links to its lesson node, and the RU and KK versions of a lesson are
+  one node. Each overview table-of-contents row links to its lesson.
+- **Scoring:** lessons collect evidence `s1 + 0.5·s2 + 0.25·s3`, and a named track or lesson adds a
+  prior.
+- **Context:** the context is filled from the best lessons, and the lesson relation fetches the missing
+  neighbour chunks.
 
 Rules:
 - Parameters (RRF weights, lesson slots, TOC weight) may be changed only after looking at the **dev**
@@ -175,7 +235,8 @@ Rules:
 
 ## 7. Iteration log
 
-_Filled in after each measurement: what changed, the numbers on dev and test, and the conclusion._
+_Filled in after each measurement: what changed, the numbers on dev and test, the error analysis and the
+conclusion._
 
 ## 8. Conclusions
 
@@ -185,4 +246,4 @@ _Written after the last iteration._
 
 ## Measurement log (auto-generated)
 
-<!-- New runs are appended below by `python -m urpaq_rag.benchmark`. Do not edit by hand. -->
+<!-- New runs are appended below by `python -m urpaq_rag.benchmark` and `python -m urpaq_rag.answer_eval`. Do not edit by hand. -->
