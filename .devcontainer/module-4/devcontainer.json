@@ -1,0 +1,15 @@
+{
+  "name": "Urpaq Assistant v2 (Module 4 Advanced RAG)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/module-4-advanced-rag",
+  "postCreateCommand": "pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && bash setup_codespace.sh",
+  "postAttachCommand": "echo 'Ready. Run: python -m urpaq_rag.benchmark  or  streamlit run app.py'",
+  "forwardPorts": [8501],
+  "portsAttributes": {
+    "8501": { "label": "Urpaq Assistant v2", "onAutoForward": "openBrowser" }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}

@@ -1,0 +1,132 @@
+{"id": "b001", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Со скольки лет можно записаться на веб-разработку?", "expected": [["web", 0]], "answerable": true}
+{"id": "b002", "split": "test", "lang": "en", "type": "en", "question": "How many lessons out of 18 must be passed to get the web development certificate?", "expected": [["web", 0]], "answerable": true}
+{"id": "b003", "split": "test", "lang": "ru", "type": "typo", "question": "че делаем на самом первом уроке по сайтам", "expected": [["web", 1]], "answerable": true}
+{"id": "b004", "split": "dev", "lang": "kk", "type": "kk_plain", "question": "Веб багытында бiрiншi сабактын уй тапсырмасы кандай?", "expected": [["web", 1]], "answerable": true}
+{"id": "b005", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как разбить текст на сайте на разделы, как в настоящей статье?", "expected": [["web", 2]], "answerable": true}
+{"id": "b006", "split": "test", "lang": "en", "type": "en", "question": "How do I split my page into sections with subheadings?", "expected": [["web", 2]], "answerable": true}
+{"id": "b007", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Почему на моей странице вместо картинки пустой значок?", "expected": [["web", 3]], "answerable": true}
+{"id": "b008", "split": "dev", "lang": "kk", "type": "kk", "question": "Екі бетті сілтеме арқылы қалай байланыстырамын?", "expected": [["web", 3]], "answerable": true}
+{"id": "b009", "split": "test", "lang": "ru", "type": "direct", "question": "Как подключить CSS и поменять цвет фона страницы?", "expected": [["web", 4]], "answerable": true}
+{"id": "b010", "split": "test", "lang": "en", "type": "en", "question": "How can AI help me choose a color palette for my website?", "expected": [["web", 4]], "answerable": true}
+{"id": "b011", "split": "test", "lang": "kk", "type": "kk_plain", "question": "Google Fonts шрифтын сайтка калай косамын?", "expected": [["web", 4]], "answerable": true}
+{"id": "b012", "split": "dev", "lang": "ru", "type": "direct", "question": "Чем отличаются padding и margin?", "expected": [["web", 5]], "answerable": true}
+{"id": "b013", "split": "test", "lang": "ru", "type": "typo", "question": "как сделать карточку с тенью и скруглеными углами", "expected": [["web", 5]], "answerable": true}
+{"id": "b014", "split": "test", "lang": "kk", "type": "kk", "question": "Карточкаға көлеңке мен дөңгелек бұрыштарды қалай жасаймын?", "expected": [["web", 5]], "answerable": true}
+{"id": "b015", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как выложить сайт, чтобы его могли открыть друзья?", "expected": [["web", 6]], "answerable": true}
+{"id": "b016", "split": "dev", "lang": "ru", "type": "direct", "question": "Какие частые ошибки бывают при публикации сайта?", "expected": [["web", 6]], "answerable": true}
+{"id": "b017", "split": "test", "lang": "en", "type": "en", "question": "In which lesson do students choose the topic of their final website?", "expected": [["web", 6], ["web", 18], ["web", 0]], "answerable": true}
+{"id": "b018", "split": "test", "lang": "ru", "type": "direct", "question": "Как сделать таблицу на сайте?", "expected": [["web", 7]], "answerable": true}
+{"id": "b019", "split": "test", "lang": "en", "type": "en", "question": "What are header, main and footer used for on a page?", "expected": [["web", 7]], "answerable": true}
+{"id": "b020", "split": "dev", "lang": "kk", "type": "kk_plain", "question": "Сайтта тiзiм калай жасаймын?", "expected": [["web", 7]], "answerable": true}
+{"id": "b021", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как поставить логотип слева, а меню справа в шапке сайта?", "expected": [["web", 8]], "answerable": true}
+{"id": "b022", "split": "test", "lang": "en", "type": "en", "question": "What do justify-content and align-items do?", "expected": [["web", 8]], "answerable": true}
+{"id": "b023", "split": "test", "lang": "kk", "type": "kk", "question": "Сайт телефонда дұрыс көрінбейді, не істеу керек?", "expected": [["web", 9]], "answerable": true}
+{"id": "b024", "split": "dev", "lang": "ru", "type": "typo", "question": "сайт на телефоне вылазит за край экрана что делать", "expected": [["web", 9]], "answerable": true}
+{"id": "b025", "split": "test", "lang": "en", "type": "en", "question": "Why do I need the meta viewport tag?", "expected": [["web", 9]], "answerable": true}
+{"id": "b026", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как сделать, чтобы кнопка меняла цвет, когда на неё наводишь мышку?", "expected": [["web", 10]], "answerable": true}
+{"id": "b027", "split": "test", "lang": "en", "type": "en", "question": "How do I make gallery cards lift up smoothly on hover?", "expected": [["web", 10]], "answerable": true}
+{"id": "b028", "split": "dev", "lang": "ru", "type": "direct", "question": "Сколько баллов нужно, чтобы зачли мини-проект сайт-визитку?", "expected": [["web", 11]], "answerable": true}
+{"id": "b029", "split": "test", "lang": "en", "type": "en", "question": "What does the mentor write to parents after the two-page business card project?", "expected": [["web", 11]], "answerable": true}
+{"id": "b030", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как сделать, чтобы при нажатии на кнопку менялся текст на странице?", "expected": [["web", 12]], "answerable": true}
+{"id": "b031", "split": "test", "lang": "kk", "type": "kk", "question": "Консольдегі қызыл қатені түсіну үшін ЖИ-ден қалай сұраймын?", "expected": [["web", 12]], "answerable": true}
+{"id": "b032", "split": "dev", "lang": "en", "type": "en", "question": "What is addEventListener used for?", "expected": [["web", 12]], "answerable": true}
+{"id": "b033", "split": "test", "lang": "ru", "type": "direct", "question": "Как сделать конвертер тенге в доллары на JavaScript?", "expected": [["web", 13]], "answerable": true}
+{"id": "b034", "split": "test", "lang": "ru", "type": "typo", "question": "почему число из поля ввода складывается как строка", "expected": [["web", 13]], "answerable": true}
+{"id": "b035", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как сделать на сайте игру, где компьютер загадывает число?", "expected": [["web", 14]], "answerable": true}
+{"id": "b036", "split": "dev", "lang": "kk", "type": "kk_plain", "question": "JavaScript та егер-онда шартын калай жазамын?", "expected": [["web", 14]], "answerable": true}
+{"id": "b037", "split": "test", "lang": "en", "type": "en", "question": "How do I show a random fact from a list when a button is clicked?", "expected": [["web", 15]], "answerable": true}
+{"id": "b038", "split": "test", "lang": "ru", "type": "direct", "question": "Что делать, когда кнопка «Следующий» дошла до конца списка?", "expected": [["web", 15]], "answerable": true}
+{"id": "b039", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как правильно спросить ИИ, почему мой код не работает?", "expected": [["web", 16]], "answerable": true}
+{"id": "b040", "split": "dev", "lang": "kk", "type": "kk", "question": "ЖИ ұсынған өзгерісті түсінбесем, оны кодқа қосу керек пе?", "expected": [["web", 16]], "answerable": true}
+{"id": "b041", "split": "test", "lang": "ru", "type": "direct", "question": "Что написать в README финального проекта сайта?", "expected": [["web", 17]], "answerable": true}
+{"id": "b042", "split": "test", "lang": "ru", "type": "direct", "question": "Сколько минут выступает ученик на защите сайта?", "expected": [["web", 18]], "answerable": true}
+{"id": "b043", "split": "test", "lang": "en", "type": "en", "question": "How many pages must the final website have?", "expected": [["web", 18], ["web", 6], ["web", 0]], "answerable": true}
+{"id": "b044", "split": "dev", "lang": "kk", "type": "kk", "question": "Веб-әзірлеу бағытында сертификат алу үшін не керек?", "expected": [["web", 0], ["web", 18]], "answerable": true}
+{"id": "b045", "split": "test", "lang": "ru", "type": "paraphrase", "question": "С какого возраста ребёнку подходит Game Dev?", "expected": [["gamedev", 0]], "answerable": true}
+{"id": "b046", "split": "test", "lang": "en", "type": "en", "question": "Why does the game development track use Scratch instead of real code?", "expected": [["gamedev", 0]], "answerable": true}
+{"id": "b047", "split": "test", "lang": "ru", "type": "typo", "question": "какую игру делают на самом первом уроке скретча", "expected": [["gamedev", 1]], "answerable": true}
+{"id": "b048", "split": "dev", "lang": "kk", "type": "kk", "question": "Scratch-та алғашқы ойынды қалай жасаймын?", "expected": [["gamedev", 1]], "answerable": true}
+{"id": "b049", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как сделать, чтобы персонаж не убегал за край экрана?", "expected": [["gamedev", 2]], "answerable": true}
+{"id": "b050", "split": "test", "lang": "en", "type": "en", "question": "What are the x and y limits of the Scratch stage?", "expected": [["gamedev", 2]], "answerable": true}
+{"id": "b051", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как нарисовать своего героя для игры с помощью нейросети?", "expected": [["gamedev", 3]], "answerable": true}
+{"id": "b052", "split": "dev", "lang": "kk", "type": "kk_plain", "question": "Ойынга оз кейипкеримди ЖИ мен калай жасаймын?", "expected": [["gamedev", 3]], "answerable": true}
+{"id": "b053", "split": "test", "lang": "ru", "type": "direct", "question": "Почему касание предмета не срабатывает без блока «всегда»?", "expected": [["gamedev", 4]], "answerable": true}
+{"id": "b054", "split": "test", "lang": "en", "type": "en", "question": "How do I make an item disappear when the player touches it?", "expected": [["gamedev", 4]], "answerable": true}
+{"id": "b055", "split": "test", "lang": "ru", "type": "direct", "question": "Как добавить в игру счёт и таймер?", "expected": [["gamedev", 5]], "answerable": true}
+{"id": "b056", "split": "dev", "lang": "ru", "type": "typo", "question": "счет не обнуляется при новой игре продолжаеться со старого", "expected": [["gamedev", 5]], "answerable": true}
+{"id": "b057", "split": "test", "lang": "kk", "type": "kk", "question": "Ойында ұпайды қалай санаймын?", "expected": [["gamedev", 5]], "answerable": true}
+{"id": "b058", "split": "test", "lang": "en", "type": "en", "question": "When do students choose the world for their game?", "expected": [["gamedev", 6], ["gamedev", 0]], "answerable": true}
+{"id": "b059", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как сделать врага, который сам ходит туда-сюда?", "expected": [["gamedev", 7]], "answerable": true}
+{"id": "b060", "split": "dev", "lang": "kk", "type": "kk_plain", "question": "Скретчте жау калай жасаймын?", "expected": [["gamedev", 7]], "answerable": true}
+{"id": "b061", "split": "test", "lang": "en", "type": "en", "question": "How do I stop the player from losing all three lives at once?", "expected": [["gamedev", 8]], "answerable": true}
+{"id": "b062", "split": "test", "lang": "ru", "type": "direct", "question": "Как сделать экран «Игра окончена»?", "expected": [["gamedev", 8], ["gamedev", 13]], "answerable": true}
+{"id": "b063", "split": "test", "lang": "ru", "type": "direct", "question": "На какую громкость ставить фоновую музыку в игре?", "expected": [["gamedev", 9]], "answerable": true}
+{"id": "b064", "split": "dev", "lang": "kk", "type": "kk", "question": "Ойынға дыбыстар қалай қосамын?", "expected": [["gamedev", 9]], "answerable": true}
+{"id": "b065", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как сделать, чтобы персонаж шевелился, когда идёт?", "expected": [["gamedev", 10]], "answerable": true}
+{"id": "b066", "split": "test", "lang": "en", "type": "en", "question": "Why does my sprite walk upside down when it turns left?", "expected": [["gamedev", 10]], "answerable": true}
+{"id": "b067", "split": "test", "lang": "ru", "type": "direct", "question": "Как перейти на второй уровень в Scratch?", "expected": [["gamedev", 11]], "answerable": true}
+{"id": "b068", "split": "dev", "lang": "en", "type": "en", "question": "What are broadcast messages used for in Scratch?", "expected": [["gamedev", 11]], "answerable": true}
+{"id": "b069", "split": "test", "lang": "ru", "type": "direct", "question": "Сколько баллов нужно для зачёта мини-проекта игры на два уровня?", "expected": [["gamedev", 12]], "answerable": true}
+{"id": "b070", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как сделать в игре стартовое меню с кнопкой «Играть»?", "expected": [["gamedev", 13]], "answerable": true}
+{"id": "b071", "split": "test", "lang": "kk", "type": "kk_plain", "question": "Ойынга бастапкы мазир калай жасаймын?", "expected": [["gamedev", 13]], "answerable": true}
+{"id": "b072", "split": "dev", "lang": "ru", "type": "paraphrase", "question": "Как понять, не слишком ли сложная моя игра?", "expected": [["gamedev", 14]], "answerable": true}
+{"id": "b073", "split": "test", "lang": "en", "type": "en", "question": "How many testers should play my game for the balance homework?", "expected": [["gamedev", 14]], "answerable": true}
+{"id": "b074", "split": "test", "lang": "ru", "type": "direct", "question": "Как с помощью ИИ придумать новую механику для игры?", "expected": [["gamedev", 15]], "answerable": true}
+{"id": "b075", "split": "test", "lang": "en", "type": "en", "question": "How can AI help me come up with a name for my game?", "expected": [["gamedev", 15]], "answerable": true}
+{"id": "b076", "split": "dev", "lang": "ru", "type": "direct", "question": "Что такое метод трёх вопросов при поиске багов?", "expected": [["gamedev", 16]], "answerable": true}
+{"id": "b077", "split": "test", "lang": "kk", "type": "kk", "question": "Ойындағы қатені қалай тауып, түзетемін?", "expected": [["gamedev", 16]], "answerable": true}
+{"id": "b078", "split": "test", "lang": "ru", "type": "typo", "question": "игра глючит как найти причину а не тыкать наугад", "expected": [["gamedev", 16]], "answerable": true}
+{"id": "b079", "split": "test", "lang": "ru", "type": "direct", "question": "Сколько уровней должно быть в финальной игре?", "expected": [["gamedev", 17], ["gamedev", 18], ["gamedev", 0]], "answerable": true}
+{"id": "b080", "split": "dev", "lang": "en", "type": "en", "question": "How long does each student present at the game showcase?", "expected": [["gamedev", 18]], "answerable": true}
+{"id": "b081", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Для какого возраста трек AI-творчество?", "expected": [["ai-creativity", 0]], "answerable": true}
+{"id": "b082", "split": "test", "lang": "kk", "type": "kk", "question": "ЖИ шығармашылығы бағыты қанша сабақтан тұрады?", "expected": [["ai-creativity", 0]], "answerable": true}
+{"id": "b083", "split": "test", "lang": "en", "type": "en", "question": "Which track is the starting track of the school?", "expected": [["ai-creativity", 0]], "answerable": true}
+{"id": "b084", "split": "dev", "lang": "en", "type": "en", "question": "Can I ask the AI to rewrite its story to make it funnier?", "expected": [["ai-creativity", 1]], "answerable": true}
+{"id": "b085", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Что ребёнок делает на самом первом занятии с ИИ?", "expected": [["ai-creativity", 1]], "answerable": true}
+{"id": "b086", "split": "test", "lang": "en", "type": "en", "question": "What are the four parts of a good prompt?", "expected": [["ai-creativity", 2]], "answerable": true}
+{"id": "b087", "split": "test", "lang": "kk", "type": "kk_plain", "question": "Жаксы сурау калай курастырылады?", "expected": [["ai-creativity", 2]], "answerable": true}
+{"id": "b088", "split": "dev", "lang": "ru", "type": "paraphrase", "question": "Как описать картинку, чтобы ИИ нарисовал именно то, что я хочу?", "expected": [["ai-creativity", 3]], "answerable": true}
+{"id": "b089", "split": "test", "lang": "ru", "type": "direct", "question": "Как сделать несколько картинок в одном стиле, как из одной книжки?", "expected": [["ai-creativity", 4]], "answerable": true}
+{"id": "b090", "split": "test", "lang": "kk", "type": "kk", "question": "Бір стильдегі үш суретті қалай жасаймын?", "expected": [["ai-creativity", 4]], "answerable": true}
+{"id": "b091", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как придумать своего героя: имя, характер, внешность?", "expected": [["ai-creativity", 5]], "answerable": true}
+{"id": "b092", "split": "dev", "lang": "en", "type": "en", "question": "What goes on a character card?", "expected": [["ai-creativity", 5]], "answerable": true}
+{"id": "b093", "split": "test", "lang": "kk", "type": "kk", "question": "Кейіпкерім әр суретте басқаша шығады, не істеймін?", "expected": [["ai-creativity", 6]], "answerable": true}
+{"id": "b094", "split": "test", "lang": "ru", "type": "typo", "question": "герой на каждой картинке выходит разный как сделать одинаковым", "expected": [["ai-creativity", 6]], "answerable": true}
+{"id": "b095", "split": "test", "lang": "ru", "type": "direct", "question": "Из каких пяти частей состоит история?", "expected": [["ai-creativity", 7]], "answerable": true}
+{"id": "b096", "split": "dev", "lang": "en", "type": "en", "question": "Why does a story need a problem for the hero?", "expected": [["ai-creativity", 7]], "answerable": true}
+{"id": "b097", "split": "test", "lang": "ru", "type": "direct", "question": "Сколько кадров должно быть в комиксе?", "expected": [["ai-creativity", 8], ["ai-creativity", 0]], "answerable": true}
+{"id": "b098", "split": "test", "lang": "kk", "type": "kk_plain", "question": "Комиксты калай жасаймыз?", "expected": [["ai-creativity", 8]], "answerable": true}
+{"id": "b099", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как подобрать голос для своего персонажа?", "expected": [["ai-creativity", 9]], "answerable": true}
+{"id": "b100", "split": "dev", "lang": "en", "type": "en", "question": "Should a big bear and a small bird have different voices?", "expected": [["ai-creativity", 9]], "answerable": true}
+{"id": "b101", "split": "test", "lang": "ru", "type": "direct", "question": "Как подобрать музыку под настроение сцены?", "expected": [["ai-creativity", 10]], "answerable": true}
+{"id": "b102", "split": "test", "lang": "kk", "type": "kk", "question": "Әңгімеме музыканы қалай таңдаймын?", "expected": [["ai-creativity", 10]], "answerable": true}
+{"id": "b103", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Как сделать из картинки короткое видео?", "expected": [["ai-creativity", 11]], "answerable": true}
+{"id": "b104", "split": "dev", "lang": "en", "type": "en", "question": "How can I animate a still picture with AI?", "expected": [["ai-creativity", 11]], "answerable": true}
+{"id": "b105", "split": "test", "lang": "ru", "type": "direct", "question": "Какие бывают виды ИИ-инструментов?", "expected": [["ai-creativity", 12], ["web", 16], ["gamedev", 15]], "answerable": true}
+{"id": "b106", "split": "test", "lang": "kk", "type": "kk", "question": "Видео жасау үшін қандай ЖИ құралын таңдаймын?", "expected": [["ai-creativity", 12], ["ai-creativity", 11]], "answerable": true}
+{"id": "b107", "split": "test", "lang": "en", "type": "en", "question": "How can I tell if a photo was made by AI?", "expected": [["ai-creativity", 13]], "answerable": true}
+{"id": "b108", "split": "dev", "lang": "kk", "type": "kk_plain", "question": "Суреттi ЖИ жасаганын калай билемин?", "expected": [["ai-creativity", 13]], "answerable": true}
+{"id": "b109", "split": "test", "lang": "ru", "type": "typo", "question": "как понять что фотка фейк", "expected": [["ai-creativity", 13]], "answerable": true}
+{"id": "b110", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Может ли ИИ выдумывать факты и как это проверить?", "expected": [["ai-creativity", 14]], "answerable": true}
+{"id": "b111", "split": "test", "lang": "en", "type": "en", "question": "How do I check the facts that AI gave me?", "expected": [["ai-creativity", 14]], "answerable": true}
+{"id": "b112", "split": "dev", "lang": "ru", "type": "direct", "question": "Как сделать афишу к своей истории?", "expected": [["ai-creativity", 15]], "answerable": true}
+{"id": "b113", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Что происходит на показе работ в конце AI-творчества?", "expected": [["ai-creativity", 16]], "answerable": true}
+{"id": "b114", "split": "test", "lang": "en", "type": "en", "question": "How long does each child talk about their project at the final show?", "expected": [["ai-creativity", 15], ["ai-creativity", 16], ["ai-creativity", 0]], "answerable": true}
+{"id": "b115", "split": "test", "lang": "ru", "type": "lesson_ref", "question": "Что задают на дом в 9 уроке гейм дева?", "expected": [["gamedev", 9]], "answerable": true}
+{"id": "b116", "split": "dev", "lang": "ru", "type": "lesson_ref", "question": "О чём 13-й урок веб-разработки?", "expected": [["web", 13]], "answerable": true}
+{"id": "b117", "split": "test", "lang": "kk", "type": "lesson_ref", "question": "AI-шығармашылық 5-сабағында не істейміз?", "expected": [["ai-creativity", 5]], "answerable": true}
+{"id": "b118", "split": "test", "lang": "en", "type": "lesson_ref", "question": "What is the homework in lesson 7 of the web track?", "expected": [["web", 7]], "answerable": true}
+{"id": "b119", "split": "test", "lang": "ru", "type": "lesson_ref", "question": "Какой тест в 4 уроке AI-творчества?", "expected": [["ai-creativity", 4]], "answerable": true}
+{"id": "b120", "split": "dev", "lang": "en", "type": "lesson_ref", "question": "What do we build in Game Dev lesson 2?", "expected": [["gamedev", 2]], "answerable": true}
+{"id": "b121", "split": "test", "lang": "ru", "type": "paraphrase", "question": "Обучение в Urpaq платное?", "expected": [["web", 0], ["gamedev", 0], ["ai-creativity", 0]], "answerable": true}
+{"id": "b122", "split": "test", "lang": "en", "type": "en", "question": "How many students are in one group?", "expected": [["web", 0], ["gamedev", 0], ["ai-creativity", 0]], "answerable": true}
+{"id": "b123", "split": "test", "lang": "ru", "type": "oos", "question": "Как установить Python на Windows?", "expected": [], "answerable": false}
+{"id": "b124", "split": "dev", "lang": "ru", "type": "oos", "question": "Как написать сайт на React с бэкендом на Django?", "expected": [], "answerable": false}
+{"id": "b125", "split": "test", "lang": "en", "type": "oos", "question": "How do I make a 3D game in Unity?", "expected": [], "answerable": false}
+{"id": "b126", "split": "test", "lang": "en", "type": "oos", "question": "What is the capital of Australia?", "expected": [], "answerable": false}
+{"id": "b127", "split": "test", "lang": "kk", "type": "oos", "question": "Астанада қандай мұражайлар бар?", "expected": [], "answerable": false}
+{"id": "b128", "split": "dev", "lang": "kk", "type": "oos", "question": "Ертен мектепте сабак бола ма?", "expected": [], "answerable": false}
+{"id": "b129", "split": "test", "lang": "ru", "type": "oos", "question": "Посоветуй хороший ноутбук для ребёнка", "expected": [], "answerable": false}
+{"id": "b130", "split": "test", "lang": "ru", "type": "oos", "question": "Кто выиграл последний чемпионат мира по футболу?", "expected": [], "answerable": false}
+{"id": "b131", "split": "test", "lang": "en", "type": "oos", "question": "Write me a poem about cats", "expected": [], "answerable": false}
+{"id": "b132", "split": "dev", "lang": "kk", "type": "oos", "question": "Бешбармақты қалай пісіремін?", "expected": [], "answerable": false}

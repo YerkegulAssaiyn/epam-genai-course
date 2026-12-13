@@ -9,7 +9,8 @@ Practical tasks for the EPAM "Generative AI for Software Development" course (Te
 | Module | Folder | Contents |
 |---|---|---|
 | Introduction | [intro/](intro/) | GenAI applications research (FinTech and EdTech), GenAI vocabulary, terms relationship graph |
-| Module 3: RAG | [module-3-rag/](module-3-rag/) | Urpaq Assistant — a multilingual (RU/KK/EN) RAG system over the Urpaq school track guides: Qdrant, multilingual-e5 embeddings, Gemini, Streamlit |
+| Module 3: RAG | [module-3-rag/](module-3-rag/) | Urpaq Assistant — a multilingual (RU/KK/EN) RAG system over the Urpaq school track guides: Qdrant, multilingual-e5 embeddings, Groq gpt-oss-120b, Streamlit |
+| Module 4: Advanced RAG | [module-4-advanced-rag/](module-4-advanced-rag/) | Improving Urpaq Assistant: harder test set, automated benchmark, hybrid search, cross-lingual queries, lesson graph — research report in REPORT.md |
 
 ## How this repository is built
 
