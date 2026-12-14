@@ -311,3 +311,129 @@ Questions per type: direct 24, paraphrase 25, typo 9, kk 15, kk_plain 10, en 33,
 Out-of-scope gate (vector similarity < 0.81, same for every system): refused 5/10 out-of-scope questions, false refusals 8/122 answerable questions.
 
 _The same command was run twice more (10:26 and 12:20 UTC, commits `575017b`, `cfbcf34`): **identical numbers in every cell**. Retrieval is deterministic and the LLM rewrites are cached, so the remaining uncertainty is only the choice of questions, which the bootstrap intervals cover. Per-question results of all three runs are in `data/eval/results/bench_20261214_*.json`._
+
+### Tuning on dev 2026-12-14 12:25 (`python -m urpaq_rag.tune`)
+
+Commit `18c1c0d` · 30 dev questions · rewrite ON · rule: max CP@5 subject to Recall@5 ≥ baseline − 0.03 and Acc@1 ≥ baseline.
+
+| Config | Acc@1 | CP@5 | Recall@5 | MRR@10 | passes guards |
+|---|---|---|---|---|---|
+| baseline | 0.53 | 0.47 | 0.83 | 0.64 | reference |
+| v2_crosslingual | 0.70 | 0.55 | 0.90 | 0.77 | reference |
+| v3_lesson_graph | 0.87 | 0.55 | 0.93 | 0.88 | reference |
+| agg=rank, R=None, slots=(3, 2), confident=(5,) | 0.77 | 0.53 | 0.90 | 0.80 | yes |
+| agg=rank, R=None, slots=(3, 2), confident=(4,) | 0.77 | 0.53 | 0.90 | 0.80 | yes |
+| agg=rank, R=None, slots=(4, 1), confident=(5,) | 0.77 | 0.65 | 0.90 | 0.80 | yes |
+| agg=rank, R=None, slots=(4, 1), confident=(4,) | 0.77 | 0.65 | 0.90 | 0.80 | yes |
+| agg=rank, R=3.0, slots=(3, 2), confident=(5,) | 0.77 | 0.70 | 0.90 | 0.80 | yes |
+| agg=rank, R=3.0, slots=(3, 2), confident=(4,) | 0.77 | 0.64 | 0.90 | 0.80 | yes |
+| agg=rank, R=3.0, slots=(4, 1), confident=(5,) | 0.77 | 0.73 | 0.90 | 0.80 | yes |
+| agg=rank, R=3.0, slots=(4, 1), confident=(4,) | 0.77 | 0.67 | 0.90 | 0.80 | yes |
+| agg=rank, R=2.0, slots=(3, 2), confident=(5,) | 0.77 | 0.75 | 0.87 | 0.80 | yes |
+| agg=rank, R=2.0, slots=(3, 2), confident=(4,) | 0.77 | 0.67 | 0.90 | 0.80 | yes |
+| agg=rank, R=2.0, slots=(4, 1), confident=(5,) | 0.77 | 0.76 | 0.87 | 0.80 | yes |
+| agg=rank, R=2.0, slots=(4, 1), confident=(4,) | 0.77 | 0.67 | 0.90 | 0.80 | yes |
+| agg=rank, R=1.5, slots=(3, 2), confident=(5,) **← chosen** | 0.77 | 0.78 | 0.87 | 0.80 | yes |
+| agg=rank, R=1.5, slots=(3, 2), confident=(4,) | 0.77 | 0.68 | 0.90 | 0.80 | yes |
+| agg=rank, R=1.5, slots=(4, 1), confident=(5,) | 0.77 | 0.77 | 0.87 | 0.80 | yes |
+| agg=rank, R=1.5, slots=(4, 1), confident=(4,) | 0.77 | 0.67 | 0.90 | 0.80 | yes |
+| agg=rank, R=1.2, slots=(3, 2), confident=(5,) | 0.77 | 0.75 | 0.80 | 0.80 | no |
+| agg=rank, R=1.2, slots=(3, 2), confident=(4,) | 0.77 | 0.67 | 0.90 | 0.80 | yes |
+| agg=rank, R=1.2, slots=(4, 1), confident=(5,) | 0.77 | 0.76 | 0.80 | 0.79 | no |
+| agg=rank, R=1.2, slots=(4, 1), confident=(4,) | 0.77 | 0.67 | 0.90 | 0.80 | yes |
+
+### Run 2026-12-14 12:26 — Run 2: tuned lesson graph
+
+Commit `18c1c0d` · embeddings `intfloat/multilingual-e5-small` · rewrite LLM `openai/gpt-oss-120b` (cached) · top-k 5 · 122 answerable questions (dev 30 / test 92) + 10 out-of-scope.
+
+**Test split, rewrite ON**
+
+| System | Acc@1 | CP@5 | Recall@5 | MRR@10 | Recall@10 | ms/query |
+|---|---|---|---|---|---|---|
+| baseline | 0.71 | 0.55 | 0.91 | 0.78 | 0.92 | 68 |
+| v1_hybrid | 0.66 | 0.55 | 0.89 | 0.75 | 0.91 | 71 |
+| v2_crosslingual | 0.74 | 0.60 | 0.95 | 0.81 | 0.98 | 89 |
+| v3_lesson_graph | 0.70 | 0.50 | 0.87 | 0.75 | 0.97 | 86 |
+| v4_graph_tuned | 0.79 | 0.78 | 0.83 | 0.82 | 0.97 | 86 |
+
+Change vs baseline (rewrite ON), relative, with 95% bootstrap CI:
+
+| System | Acc@1 test | Acc@1 dev | CP@5 test | CP@5 dev |
+|---|---|---|---|---|
+| v1_hybrid | -6% [-17%, +7%] | +12% [-15%, +54%] | +0% [-7%, +9%] | +1% [-15%, +20%] |
+| v2_crosslingual | +5% [-8%, +20%] | +31% [+0%, +92%] | +8% [-0%, +18%] | +17% [+0%, +39%] |
+| v3_lesson_graph | -2% [-16%, +15%] | +62% [+25%, +133%] | -10% [-18%, -1%] | +15% [-2%, +42%] |
+| v4_graph_tuned | +12% [-1%, +31%] | +44% [+5%, +118%] | +43% [+28%, +58%] | +65% [+37%, +105%] |
+
+Acc@1 by question type (dev + test, rewrite ON):
+
+| System | direct | paraphrase | typo | kk | kk_plain | en | lesson_ref |
+|---|---|---|---|---|---|---|---|
+| baseline | 0.92 | 0.80 | 0.67 | 0.60 | 0.10 | 0.70 | 0.00 |
+| v1_hybrid | 1.00 | 0.80 | 0.78 | 0.60 | 0.40 | 0.45 | 0.00 |
+| v2_crosslingual | 0.96 | 0.84 | 0.89 | 0.73 | 0.50 | 0.64 | 0.00 |
+| v3_lesson_graph | 0.79 | 0.80 | 0.89 | 0.60 | 0.50 | 0.73 | 0.83 |
+| v4_graph_tuned | 0.96 | 0.84 | 1.00 | 0.73 | 0.50 | 0.67 | 0.83 |
+
+Questions per type: direct 24, paraphrase 25, typo 9, kk 15, kk_plain 10, en 33, lesson_ref 6
+
+**Test split, rewrite OFF**
+
+| System | Acc@1 | CP@5 | Recall@5 | MRR@10 | Recall@10 | ms/query |
+|---|---|---|---|---|---|---|
+| baseline | 0.79 | 0.62 | 0.93 | 0.84 | 0.95 | 30 |
+| v1_hybrid | 0.76 | 0.62 | 0.90 | 0.82 | 0.96 | 33 |
+| v2_crosslingual | 0.76 | 0.62 | 0.90 | 0.82 | 0.96 | 33 |
+| v3_lesson_graph | 0.76 | 0.52 | 0.86 | 0.80 | 0.96 | 32 |
+| v4_graph_tuned | 0.79 | 0.77 | 0.80 | 0.82 | 0.95 | 32 |
+
+Change vs baseline (rewrite OFF), relative, with 95% bootstrap CI:
+
+| System | Acc@1 test | Acc@1 dev | CP@5 test | CP@5 dev |
+|---|---|---|---|---|
+| v1_hybrid | -4% [-13%, +4%] | +6% [-11%, +29%] | -0% [-7%, +6%] | +4% [-8%, +18%] |
+| v2_crosslingual | -4% [-13%, +4%] | +6% [-11%, +29%] | -0% [-7%, +6%] | +4% [-8%, +18%] |
+| v3_lesson_graph | -4% [-14%, +6%] | +28% [+6%, +64%] | -17% [-23%, -10%] | +3% [-14%, +30%] |
+| v4_graph_tuned | +0% [-9%, +10%] | +17% [-5%, +50%] | +24% [+13%, +36%] | +45% [+19%, +80%] |
+
+Acc@1 by question type (dev + test, rewrite OFF):
+
+| System | direct | paraphrase | typo | kk | kk_plain | en | lesson_ref |
+|---|---|---|---|---|---|---|---|
+| baseline | 1.00 | 0.84 | 1.00 | 0.67 | 0.30 | 0.70 | 0.17 |
+| v1_hybrid | 1.00 | 0.88 | 0.89 | 0.67 | 0.50 | 0.58 | 0.17 |
+| v2_crosslingual | 1.00 | 0.88 | 0.89 | 0.67 | 0.50 | 0.58 | 0.17 |
+| v3_lesson_graph | 0.92 | 0.84 | 1.00 | 0.53 | 0.50 | 0.70 | 0.83 |
+| v4_graph_tuned | 1.00 | 0.88 | 1.00 | 0.67 | 0.50 | 0.58 | 0.83 |
+
+Questions per type: direct 24, paraphrase 25, typo 9, kk 15, kk_plain 10, en 33, lesson_ref 6
+
+Out-of-scope gate (vector similarity < 0.81, same for every system): refused 5/10 out-of-scope questions, false refusals 8/122 answerable questions.
+
+
+### Answer evaluation 2026-12-14 12:47 — Answer evaluation
+
+Commit `18c1c0d` · answers by `openai/gpt-oss-120b` · judge `openai/gpt-oss-20b` · 32 test questions with SME key facts (`data/eval/answer_set.jsonl`).
+
+| Metric | baseline | v4_graph_tuned |
+|---|---|---|
+| Key-fact recall | 0.69 | 0.88 |
+| SME score (0-5) | 3.72 | 4.50 |
+| Acceptable (score ≥ 4) | 0.69 | 0.84 |
+| Noise | 0.12 | 0.06 |
+| Right language | 1.00 | 0.97 |
+| False refusals | 0.12 | 0.03 |
+
+Change vs baseline (relative, 95% paired-bootstrap CI):
+
+- v4_graph_tuned, Key-fact recall: +27% [+4%, +66%]
+- v4_graph_tuned, SME score (0-5): +21% [+4%, +47%]
+
+Key-fact recall by question language:
+
+| Group | n | baseline | v4_graph_tuned |
+|---|---|---|---|
+| RU (direct, paraphrase, typo, lesson_ref) | 16 | 0.72 | 0.94 |
+| KK (kk, kk_plain) | 8 | 0.71 | 0.90 |
+| EN | 8 | 0.62 | 0.75 |
+

@@ -1,0 +1,1338 @@
+{
+ "baseline|14be5898|b042": {
+  "answer": "Ученик выступает 3 минуты на защите сайта [1].",
+  "used_llm": true,
+  "top5": [
+   "web/18",
+   "web/18",
+   "web/18",
+   "web/0",
+   "web/0"
+  ],
+  "seconds": 0.8
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b042": {
+  "facts": [
+   true,
+   false
+  ],
+  "score": 4,
+  "noise": false,
+  "reason": "Answer gives correct time but omits showing the site and answering questions."
+ },
+ "v4_graph_tuned|14be5898|b042": {
+  "answer": "Ученик выступает 3 минуты на защите сайта [1].",
+  "used_llm": true,
+  "top5": [
+   "web/18",
+   "web/18",
+   "web/18",
+   "web/18",
+   "web/18"
+  ],
+  "seconds": 19.2
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b042": {
+  "facts": [
+   true,
+   false
+  ],
+  "score": 4,
+  "noise": false,
+  "reason": "Answer gives correct time but omits showing the site and answering questions."
+ },
+ "baseline|14be5898|b063": {
+  "answer": "Фоновую музыку следует задавать громкость около 30 % — тише, чем эффекты звуков. [1][2]",
+  "used_llm": true,
+  "top5": [
+   "gamedev/9",
+   "gamedev/9",
+   "gamedev/9",
+   "gamedev/9",
+   "gamedev/12"
+  ],
+  "seconds": 19.7
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b063": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both required facts and contains no unrelated content."
+ },
+ "v4_graph_tuned|14be5898|b063": {
+  "answer": "Фоновую музыку в игре следует ставить на громкость около 30 % [1][3].",
+  "used_llm": true,
+  "top5": [
+   "gamedev/9",
+   "gamedev/9",
+   "gamedev/9",
+   "gamedev/9",
+   "gamedev/9"
+  ],
+  "seconds": 19.4
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b063": {
+  "facts": [
+   true,
+   false
+  ],
+  "score": 3,
+  "noise": false,
+  "reason": "Answer includes volume level but omits the requirement that music be quieter than effects."
+ },
+ "baseline|14be5898|b069": {
+  "answer": "Для мини‑проекта «Игра на два уровня» (трек Game Dev (Scratch), урок 12) зачёт получают, набрав минимум 6 баллов из 8 возможных [1].",
+  "used_llm": true,
+  "top5": [
+   "gamedev/12",
+   "gamedev/12",
+   "gamedev/18",
+   "gamedev/12",
+   "gamedev/14"
+  ],
+  "seconds": 19.8
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b069": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states 6 of 8 points are required."
+ },
+ "v4_graph_tuned|14be5898|b069": {
+  "answer": "Для зачёта мини‑проекта нужно набрать минимум 6 баллов из 8 [1].",
+  "used_llm": true,
+  "top5": [
+   "gamedev/12",
+   "gamedev/12",
+   "gamedev/12",
+   "gamedev/12",
+   "gamedev/12"
+  ],
+  "seconds": 19.3
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b069": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the required 6 out of 8 points."
+ },
+ "baseline|14be5898|b095": {
+  "answer": "История состоит из пяти частей:  \n1) Кто и где;  \n2) Что случилось — проблема;  \n3) Что герой сделал;  \n4) Стало хуже или сложнее;  \n5) Чем закончилось. [1]",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/7",
+   "ai-creativity/7",
+   "gamedev/15",
+   "gamedev/18",
+   "ai-creativity/7"
+  ],
+  "seconds": 19.9
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b095": {
+  "facts": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly lists all five required parts."
+ },
+ "v4_graph_tuned|14be5898|b095": {
+  "answer": "История состоит из пяти частей:  \n1. Кто и где  \n2. Что случилось — проблема  \n3. Что герой сделал  \n4. Стало хуже (или сложнее)  \n5. Чем закончилось  \n\n[источник 1] — [AI‑творчество, урок 7, пункт «Пять частей истории»].",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/7",
+   "ai-creativity/7",
+   "ai-creativity/7",
+   "ai-creativity/7",
+   "ai-creativity/7"
+  ],
+  "seconds": 19.2
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b095": {
+  "facts": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly lists all five required parts."
+ },
+ "baseline|14be5898|b053": {
+  "answer": "В уроке 4 по треку **Game Dev (Scratch)** объясняется, что проверка касания должна находиться внутри блока «всегда». Если её поместить без «всегда», то условие выполнится только один раз — после первого срабатывания проверка больше не будет запускаться, поэтому предмет перестаёт реагировать на касание. Это описано в тесте и в видеоролике урока: «Проверять надо постоянно… ставлю «если касается» без «всегда» — проверка срабатывает один раз и больше никогда» [1][2].",
+  "used_llm": true,
+  "top5": [
+   "gamedev/4",
+   "gamedev/4",
+   "gamedev/4",
+   "gamedev/18",
+   "gamedev/16"
+  ],
+  "seconds": 20.0
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b053": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both key facts and contains no unrelated content."
+ },
+ "v4_graph_tuned|14be5898|b053": {
+  "answer": "В уроке 4 по треку Game Dev (Scratch) объясняется, что блок «касается» — это условный вопрос, который должен проверяться постоянно. Если его поместить только в блок «если», без обёртки «всегда», проверка выполнится один раз и больше не будет срабатывать, поэтому предмет перестаёт реагировать на касание. Поэтому любую проверку (в том числе «касается») нужно помещать внутрь блока «всегда» — тогда она будет проверяться каждый кадр и будет работать постоянно【1†source 1】【4†source 4】.",
+  "used_llm": true,
+  "top5": [
+   "gamedev/4",
+   "gamedev/4",
+   "gamedev/4",
+   "gamedev/4",
+   "gamedev/4"
+  ],
+  "seconds": 19.2
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b053": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both key facts and contains no unrelated content."
+ },
+ "baseline|14be5898|b001": {
+  "answer": "Для трека «Веб‑разработка» рекомендованный возраст — от 11 до 16 лет [4].",
+  "used_llm": true,
+  "top5": [
+   "web/16",
+   "gamedev/15",
+   "web/11",
+   "web/0",
+   "web/0"
+  ],
+  "seconds": 20.0
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b001": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the recommended age range."
+ },
+ "v4_graph_tuned|14be5898|b001": {
+  "answer": "Для трека «Веб‑разработка» рекомендованный возраст — от 11 до 16 лет [2].",
+  "used_llm": true,
+  "top5": [
+   "web/0",
+   "web/0",
+   "web/0",
+   "web/0",
+   "web/0"
+  ],
+  "seconds": 19.4
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b001": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the recommended age range."
+ },
+ "baseline|14be5898|b007": {
+  "answer": "На странице вместо картинки появляется пустой значок, когда браузер не может найти файл изображения. Это происходит, если :\n\n* в атрибуте **src** указано неправильное имя файла — буквы должны совпадать в регистре и полностью, включая расширение (например, `cat.jpg` ≠ `Cat.jpg`)【1†L1-L2】【3†L2-L4】.  \n* либо файл действительно отсутствует в папке проекта.\n\nВ таком случае браузер показывает только альтернативный текст `alt` (или пустой значок, если `alt` пустой). Проверьте, что имя файла в `src` точно совпадает с именем файла на диске и что регистр букв одинаковый. Если всё правильно, картинка отобразится.",
+  "used_llm": true,
+  "top5": [
+   "web/3",
+   "web/6",
+   "web/3",
+   "web/6",
+   "web/3"
+  ],
+  "seconds": 19.4
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b007": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both key facts and contains no unrelated content."
+ },
+ "v4_graph_tuned|14be5898|b007": {
+  "answer": "На странице вместо картинки появляется пустой значок, потому что браузер не может загрузить изображение. Это происходит, если:\n\n1. **Неправильный путь к файлу** – в атрибуте `src` указано имя файла, которое не совпадает точно с реальным именем (буква в букву, включая расширение). [1]  \n2. **Отсутствует атрибут `alt`** – если картинка не загрузилась, браузер показывает текст из `alt`. Если его нет, виден пустой символ. [1]\n\nПроверьте, что в теге `<img>` указано правильное имя файла, например:\n\n```html\n<img src=\"cat.jpg\" alt=\"рыжий кот спит на подоконнике\">\n```\n\nЕсли имя файла исправить и добавить описательный `alt`, картинка будет отображаться, а при проблемах вместо неё появится понятный текст.",
+  "used_llm": true,
+  "top5": [
+   "web/3",
+   "web/3",
+   "web/3",
+   "web/3",
+   "web/3"
+  ],
+  "seconds": 19.7
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b007": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both key facts and provides relevant guidance."
+ },
+ "baseline|14be5898|b045": {
+  "answer": "Ребёнку подходит трек Game Dev (Scratch), если ему от 9 до 14 лет [2].",
+  "used_llm": true,
+  "top5": [
+   "gamedev/15",
+   "gamedev/0",
+   "web/16",
+   "gamedev/18",
+   "gamedev/0"
+  ],
+  "seconds": 19.6
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b045": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the recommended age range."
+ },
+ "v4_graph_tuned|14be5898|b045": {
+  "answer": "Ребёнку от 9 до 14 лет подходит трек Game Dev (Scratch) — это указано в общей информации о треке [1].",
+  "used_llm": true,
+  "top5": [
+   "gamedev/0",
+   "gamedev/0",
+   "gamedev/0",
+   "gamedev/0",
+   "gamedev/0"
+  ],
+  "seconds": 19.7
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b045": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the recommended age range."
+ },
+ "baseline|14be5898|b081": {
+  "answer": "Трек «AI‑творчество» рассчитан на детей 8–13 лет [5].",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/0",
+   "ai-creativity/12",
+   "ai-creativity/16",
+   "ai-creativity/0",
+   "ai-creativity/0"
+  ],
+  "seconds": 19.4
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b081": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the recommended age range."
+ },
+ "v4_graph_tuned|14be5898|b081": {
+  "answer": "Трек AI‑творчество рассчитан на детей 8–13 лет [5].",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/0",
+   "ai-creativity/0",
+   "ai-creativity/0",
+   "ai-creativity/0",
+   "ai-creativity/0"
+  ],
+  "seconds": 19.4
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b081": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the recommended age range."
+ },
+ "baseline|14be5898|b121": {
+  "answer": "В методичках Urpaq нет ответа на этот вопрос. Я отвечаю только по материалам треков школы.",
+  "used_llm": true,
+  "top5": [
+   "web/0",
+   "ai-creativity/12",
+   "web/6",
+   "ai-creativity/16",
+   "web/0"
+  ],
+  "seconds": 20.4
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b121": {
+  "facts": [
+   false
+  ],
+  "score": 0,
+  "noise": true,
+  "reason": "Answer does not state that Urpaq is free."
+ },
+ "v4_graph_tuned|14be5898|b121": {
+  "answer": "Обучение в Urpaq бесплатное: все инструменты встроены в платформу, без регистраций и без оплаты, под присмотром ментора [5].",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/12",
+   "ai-creativity/12",
+   "ai-creativity/12",
+   "ai-creativity/12",
+   "ai-creativity/12"
+  ],
+  "seconds": 18.6
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b121": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states that Urpaq is free."
+ },
+ "baseline|14be5898|b034": {
+  "answer": "В уроке 13 по веб‑разработке объясняется, что значение свойства `input.value` всегда возвращается строкой, даже если пользователь ввёл число. Поэтому при операции «+» строка конкатенируется, а не складывается как числа (пример `\"2\" + 2` даёт строку `\"22\"`). Чтобы выполнить арифметическое сложение, строку нужно преобразовать в число, например с помощью `Number(input.value)` [1][2].",
+  "used_llm": true,
+  "top5": [
+   "web/13",
+   "web/13",
+   "web/13",
+   "web/16",
+   "web/12"
+  ],
+  "seconds": 20.0
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b034": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both key facts and is focused on the question."
+ },
+ "v4_graph_tuned|14be5898|b034": {
+  "answer": "В поле `<input>` свойство `.value` всегда возвращает строку, поэтому при операции «плюс» JavaScript воспринимает её как строку и выполняет конкатенацию — например, `\"2\" + 2` даёт `\"22\"` [1]. Чтобы сложить как числа, строку нужно преобразовать в число, например с помощью `Number()` (или `parseInt`/`parseFloat`) — тогда операция будет арифметической: `Number(input.value) + 2` [1].",
+  "used_llm": true,
+  "top5": [
+   "web/13",
+   "web/13",
+   "web/13",
+   "web/13",
+   "web/13"
+  ],
+  "seconds": 21.0
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b034": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both key facts."
+ },
+ "baseline|14be5898|b047": {
+  "answer": "На первом уроке ученики собирают простую игру «Собери яблоки» — в ней управляют котом, ловят падающие яблоки и считается очки. [2]",
+  "used_llm": true,
+  "top5": [
+   "gamedev/1",
+   "gamedev/0",
+   "gamedev/1",
+   "gamedev/0",
+   "gamedev/1"
+  ],
+  "seconds": 18.0
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b047": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the first game is «Собери яблоки»."
+ },
+ "v4_graph_tuned|14be5898|b047": {
+  "answer": "На первом уроке ученики собирают игру «Собери яблоки» — простую игру, где кот ловит падающие яблоки, считается очки и можно менять персонажа, фон, скорость и т.п. [2]",
+  "used_llm": true,
+  "top5": [
+   "gamedev/1",
+   "gamedev/1",
+   "gamedev/1",
+   "gamedev/1",
+   "gamedev/1"
+  ],
+  "seconds": 19.2
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b047": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the first game is «Собери яблоки»."
+ },
+ "baseline|14be5898|b078": {
+  "answer": "В уроке 16 трекa **Game Dev (Scratch)** рассказывается, как находить причину багов, а не «тыкать» наугад. Для этого используется **метод трёх вопросов**:\n\n1. **Что должно происходить?** – сформулируйте, какой результат вы ожидаете от кода.  \n2. **Что происходит на самом деле?** – проверьте, что действительно происходит в игре (например, с помощью блока «сказать» или вывода переменной).  \n3. **В каком блоке появляется разница?** – сравните ожидаемое и реальное поведение и найдите блок, где они расходятся.\n\nЭти вопросы позволяют быстро сузить поиск причины и исправить баг [2]. Также рекомендуется показывать переменные на экране или ставить блок «сказать» в подозрительные места, чтобы увидеть внутреннее состояние программы [3].",
+  "used_llm": true,
+  "top5": [
+   "gamedev/16",
+   "gamedev/16",
+   "gamedev/16",
+   "gamedev/16",
+   "gamedev/16"
+  ],
+  "seconds": 20.5
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b078": {
+  "facts": [
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer fully covers all three key facts and contains no unrelated content."
+ },
+ "v4_graph_tuned|14be5898|b078": {
+  "answer": "В уроке 16 трекa **Game Dev (Scratch)** рассказывается, как искать причину поломки, а не «тыкать» наугад. Для этого используется **метод трёх вопросов**:\n\n1. **Что должно происходить?** – сформулируй, какой результат ты ожидаешь.  \n2. **Что происходит на самом деле?** – посмотри, что действительно происходит в игре (например, покажи переменную или вставь блок «сказать»).  \n3. **В каком блоке разница?** – сравни ожидаемое и реальное поведение и найди блок, где они отличаются.\n\nЭтот метод помогает быстро сузить поиск причины бага – по словам автора урока, он «сужает поиск за минуту»【3】.  \n\nТакже рекомендуется использовать два приёма, чтобы «заглянуть внутрь» игры: показывать переменные на экране и ставить блок «сказать» в подозрительные места【3】.  \n\nТаким образом, вместо случайного перебора блоков ты последовательно задаёшь три вопроса и проверяешь внутреннее состояние игры, что позволяет быстро найти и исправить баг.",
+  "used_llm": true,
+  "top5": [
+   "gamedev/16",
+   "gamedev/16",
+   "gamedev/16",
+   "gamedev/16",
+   "gamedev/16"
+  ],
+  "seconds": 19.2
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b078": {
+  "facts": [
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer fully covers all three key facts with correct details."
+ },
+ "baseline|14be5898|b094": {
+  "answer": "Чтобы герой выглядел одинаково на всех кадрах, используйте один и тот же костюм. В Scratch анимация достигается сменой разных костюмов, поэтому если нужен постоянный образ, оставьте только один костюм (или несколько одинаковых) и не добавляйте блок «следующий костюм». Вместо этого меняйте только позицию или другие свойства, а внешний вид будет постоянным. Это описано в уроке 10 «Анимация», где говорится, что один спрайт с двумя костюмами создаёт движение, а без смены костюма образ остаётся одинаковым [2].",
+  "used_llm": true,
+  "top5": [
+   "gamedev/3",
+   "gamedev/10",
+   "gamedev/1",
+   "gamedev/0",
+   "gamedev/10"
+  ],
+  "seconds": 19.4
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b094": {
+  "facts": [
+   false,
+   false
+  ],
+  "score": 0,
+  "noise": true,
+  "reason": "Answer does not mention using the same portrait phrase or copying the prompt's beginning."
+ },
+ "v4_graph_tuned|14be5898|b094": {
+  "answer": "Чтобы герой был одинаковым на всех картинках, нужно в каждом запросе **копировать портретную фразу** героя и менять только конец — что он делает и где находится. Формула выглядит так:\n\n**ПОРТРЕТНАЯ ФРАЗА + что делает + где + стиль**  \n\nТогда ИИ будет помнить основные черты героя (силуэт, цвет, яркую примету), а мелкие детали могут немного изменяться, что нормально. Делайте все кадры подряд, чтобы образ сохранялся лучше【5】.",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/6",
+   "ai-creativity/6",
+   "ai-creativity/6",
+   "ai-creativity/6",
+   "ai-creativity/6"
+  ],
+  "seconds": 19.6
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b094": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both key facts and contains no unrelated content."
+ },
+ "baseline|14be5898|b023": {
+  "answer": "Сайт телефонда дұрыс көрінбесе, келесі қадамдарды орындаңыз:\n\n1. **Meta viewport тегін қосу** – `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` жолын `<head>` ішінде орналастырыңыз. Бұл тегсіз бет телефонда өте кішкентай болып көрінеді [1].\n\n2. **Медиасұраулар (media queries) қолдану** – экран ені 768 px немесе одан тар болғанда арнайы стильдер қосу үшін  \n   ```css\n   @media (max-width: 768px) {\n       /* мысалы: flex-direction: column; */\n   }\n   ```  \n   осылайша карточкалар бағанға айналады, қаріптер мен шегіністер кішірейеді [1].\n\n3. **Суреттердің ені шектелгеніне көз жеткізу** – `img` элементіне `max-width: 100%;` қойып, сурет экраннан шығып кетпеуін қамтамасыз етіңіз [2].\n\n4. **Тексеру** – браузердің DevTools (F12) ішіндегі телефон белгішесін пайдаланып, түрлі құрылғы модельдерін таңдап, өзгерістердің әсерін көріңіз [1].\n\nОсы қадамдарды орындасаңыз, сайт телефонда ыңғайлы түрде ашылады.",
+  "used_llm": true,
+  "top5": [
+   "web/9",
+   "web/9",
+   "web/9",
+   "web/0",
+   "web/0"
+  ],
+  "seconds": 19.7
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b023": {
+  "facts": [
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "All key facts are clearly stated and no unrelated content is present."
+ },
+ "v4_graph_tuned|14be5898|b023": {
+  "answer": "Сайт телефонда дұрыс көрінбесе, келесі қадамдарды орындаңыз (Веб‑әзірлеу, 9‑сынып):\n\n1. **`<meta name=\"viewport\" …>` тегін head‑ге қосыңыз**  \n   ```html\n   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n   ```  \n   Бұл тегсіз бет телефонда өте кішкентай болады — барлығы «ұсақ» көрінеді [2][4].\n\n2. **Суреттерге икемді ені беріңіз**  \n   ```css\n   img { max-width: 100%; }\n   ```  \n   Осылайша сурет экраннан артық кеңейіп, көлденең айналдыру пайда болмайды [1][3].\n\n3. **Медиасұраулар (media queries) қосыңыз**  \n   ```css\n   @media (max-width: 768px) {\n       .container { flex-direction: column; }   /* карточкаларды бағанға орналастыру */\n       h1 { font-size: 24px; }                  /* қаріп өлшемін кішірейту */\n   }\n   ```  \n   768 px‑дан кіші экрандарда (планшет, телефон) макет өзгеріп, элементтер бір бағанда тұрады [2][3][4].\n\n4. **Басқа элементтердің ені тұрақты пиксельмен емес, пайызбен немесе `width: 100%` арқылы орнатыңыз** – үлкен экранда да, кішкентайда да дұрыс масштабталады [3].\n\n5. **Браузердің DevTools‑інде (F12) «құрылғы режимі» арқылы тексеріңіз** – горизонтальды айналдыру жоқ па, мәтін оқуға ыңғайлы ма, батырмалар үлкен бе [1][3].\n\nОсы қадамдарды орындасаңыз, сайт телефонда дұрыс көрініп, пайдаланушыларға ыңғайлы болады.",
+  "used_llm": true,
+  "top5": [
+   "web/9",
+   "web/9",
+   "web/9",
+   "web/9",
+   "web/9"
+  ],
+  "seconds": 19.9
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b023": {
+  "facts": [
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer includes all required facts and no unrelated content."
+ },
+ "baseline|14be5898|b057": {
+  "answer": "Ойынның **ұпайын** (счёт, очки) санау үшін Scratch‑те арнайы айнымалы (variable) құру керек. Бұл айнымалыға әрбір ұпай алынған кезде бірлік қосылады, ал қажет болса оны экранда көрсетуге болады.\n\n**Қалай жасау керек (Game Dev (Scratch) трегі, 18‑сынып):**  \n1. **Айнымалы жасаңыз** – “Ұпай” (ұпай) деп аталады.  \n2. Ойынның **оқиғалары** (мысалы, жаумен соқтығысу, затты жинау) орын алған кезде **«ұпайды 1‑ге арттыру»** блокын қосыңыз:  \n   ```scratch\n   ұпай = ұпай + 1\n   ```  \n3. Ұпайды **көрсету** үшін айнымалының «көрсету» (show) опциясын қосыңыз, сонда экранда ағымдағы ұпай саны көрінеді.  \n4. Қажет болса, **ұпайдың шегін** (мысалы, 10 ұпай жинағанда жеңіс) тексеру үшін «егер — онда» (if) шартының ішіне салыстыру блоктарын (>, <, =) қойып, жеңіс/жеңіліс сценарийін іске қосыңыз.\n\nОсы қадамдар арқылы ойыншының жинаған ұпайлары автоматты түрде есептеліп, экранда көрсетіледі. [1]",
+  "used_llm": true,
+  "top5": [
+   "gamedev/18",
+   "web/14",
+   "web/14",
+   "gamedev/18",
+   "gamedev/18"
+  ],
+  "seconds": 19.2
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b057": {
+  "facts": [
+   true,
+   false,
+   true
+  ],
+  "score": 3,
+  "noise": false,
+  "reason": "Answer includes variable creation and incrementing, but omits explicit initialization to 0."
+ },
+ "v4_graph_tuned|14be5898|b057": {
+  "answer": "Game Dev (Scratch) трегі, 1‑ші сабақта ұпайды санау үшін «счёт» (есеп) деген айнымалы құрылады. Оны жасағаннан кейін, алма котқа тиіскенде «өзгерту счёт на 1» (ұпайды 1‑ге арттыру) блогын қосасыз. Ойын барысында ұпайдың мәні экранда өсіп отырады. [5]",
+  "used_llm": true,
+  "top5": [
+   "gamedev/1",
+   "gamedev/1",
+   "gamedev/1",
+   "gamedev/1",
+   "gamedev/1"
+  ],
+  "seconds": 18.9
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b057": {
+  "facts": [
+   true,
+   false,
+   true
+  ],
+  "score": 3,
+  "noise": false,
+  "reason": "Answer includes creating the variable and incrementing it, but omits initializing it to zero."
+ },
+ "baseline|14be5898|b077": {
+  "answer": "Ойындағы қатені табу және түзету үшін мынадай қадамдарды орындаңыз (Web‑әзірлеу бағыты, 16‑шы сабақ):\n\n1. **Қатені нақты сипаттаңыз** – кодтың қандай бөлігінде, не күткеніңіз, не шыққанын, консольдегі қате мәтінін бірге жазыңыз. Бұл сұрақты «жұмыс істемейді, көмектес» деген жалпы сұраудан гөрі «код + күту + нәтиже + қате» түрінде нақты етіп қою керек【source 4】.  \n\n2. **AI‑дан (ЖИ) көмек сұраңыз** – дәл сипатталған сұрақты енгізіп, ЖИ‑ден қателердің тізімін, олардың не себептен пайда болғанын және қалай түзету керек екенін сұраңыз.  \n\n3. **Жауапты тексеріңіз** – ЖИ‑нің берген шешімін өзіңіз оқып, кодқа енгізіңіз. Қажет болса, өзгерістерді бір‑бірлеп тексеріп, бағдарламаны қайта іске қосыңыз.  \n\n4. **Тексеру** – Түзетілген кодты іске қосып, қате жойылғанын және ойын дұрыс жұмыс істейтінін растаңыз.  \n\n5. **Түсініктеме жазыңыз** – Әрбір түзетілген қатенің не екенін, неге қате болғанын өз сөзіңізбен қысқаша түсіндіріп, ЖИ‑ге берген жауапты көшірмей, өзіңіздің жазбаңызды жасаңыз (көшірме есептелмейді)【source 4】.\n\nОсы қадамдарды орындасаңыз, ойындағы қателерді тиімді тауып, түзете аласыз.  (Web‑әзірлеу, 16‑шы сабақ)【source 4】",
+  "used_llm": true,
+  "top5": [
+   "gamedev/18",
+   "web/12",
+   "web/16",
+   "web/16",
+   "web/0"
+  ],
+  "seconds": 20.1
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b077": {
+  "facts": [
+   false,
+   false
+  ],
+  "score": 1,
+  "noise": true,
+  "reason": "Answer lacks the specified three‑questions method and block‑difference approach."
+ },
+ "v4_graph_tuned|14be5898|b077": {
+  "answer": "Ойындағы қатені табу және түзету — «Үш сұрақ әдісі» арқылы жүзеге асады (Game Dev (Scratch) 16‑шы сабақ) [2].\n\n1. **Не болуы керек?** – Алдымен ойында қандай нәтиже күтілетінін анықтап алыңыз.  \n2. **Нақты не болып жатыр?** – Ойынды іске қосып, қандай қате (симптом) көрініп тұрғанын бақылаңыз.  \n3. **Қай блокта айырмашылық?** – Скриптте күтілген мен шын мәнінде орындалатын әрекет қай блокта өзгеше екенін іздеңіз.\n\nОсы үш сұраққа жауап беріп, төмендегі типтік қателердің біріне сәйкес келетінін тексеріңіз:\n\n| Симптом | Себеп | Қалай түзету керек |\n|---|---|---|\n| Ойын мүлде жұмыс істемейді | «қашан ⚑ басылған» блоктың жоқтығы | «қашан ⚑ басылған» блокты қосу |\n| Тексеру тек бір рет іске қосылады | «әрқашан» (forever) блоктың сыртында тексеру орналасқан | Тексеруді «әрқашан» блок ішіне қою |\n| Ұпай ескі мәннен жалғасады | Ойын басталғанда ұпайды нөлге қою жоқ | Ойын стартында ұпайды 0‑ге орнату |\n| Барлық өмірлер бірден таусылады | Тескерту (удар) кейін кідіріс (pause) жоқ | Удардан кейін кідіріс (pause) қосу |\n| Спрайт көрінбейді | «көріну» (show) блоктың жоқтығы | Спрайтқа «көріну» блокын қосу |\n\nҚате қай блокта екенін анықтау үшін **айнымалы мәндерді экранға көрсету** немесе **«сөйле» (say) блокын** күдікті жерге қою арқылы ойынның ішкі жағдайын «сөйлетіп» көре аласыз (source 2).\n\nОсы қадамдарды орындасаңыз, қатені тез тауып, түзете аласыз. Сәттілік!",
+  "used_llm": true,
+  "top5": [
+   "gamedev/16",
+   "gamedev/16",
+   "gamedev/16",
+   "gamedev/16",
+   "gamedev/16"
+  ],
+  "seconds": 19.6
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b077": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer fully covers both required facts."
+ },
+ "baseline|14be5898|b082": {
+  "answer": "ЖИ‑шығармашылық бағыты **16 сабақтан** тұрады [5].",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/16",
+   "ai-creativity/16",
+   "ai-creativity/0",
+   "ai-creativity/16",
+   "ai-creativity/0"
+  ],
+  "seconds": 18.7
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b082": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states 16 lessons."
+ },
+ "v4_graph_tuned|14be5898|b082": {
+  "answer": "ЖИ‑шығармашылық бағыты 16 сабақтан тұрады [3].",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/0",
+   "ai-creativity/0",
+   "ai-creativity/0",
+   "ai-creativity/16",
+   "ai-creativity/16"
+  ],
+  "seconds": 19.6
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b082": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states 16 lessons."
+ },
+ "baseline|14be5898|b014": {
+  "answer": "Веб‑әзірлеу 5‑сабақтың «Карточка: шегіністер мен жиектер» бөлімінде карточкаға дөңгелек бұрыштар мен көлеңке қосу мынадай CSS қасиеттерімен жүзеге асады:\n\n1. **Дөңгелек бұрыштар** – `border-radius` қасиеті.  \n   * `border-radius: 12px;` – бұрыштарды аздап дөңгелету.  \n   * `border-radius: 50%;` – элементті толық дөңгелек (мысалы, аватар) етіп жасау.  \n\n2. **Көлеңке** – `box-shadow` қасиеті. Оны карточкаға фон, padding, дөңгелету және `box-shadow` арқылы қосады (сценарийде «фон, padding, дөңгелету, box-shadow арқылы көлеңке» деп көрсетілген)【source 1】.\n\nОсы екі қасиетті HTML‑элементтің стиліне жазсаңыз, карточкаңыздың бұрыштары дөңгелек болып, оған көлеңке қосылады. Мысалы:\n\n```css\n.card {\n    padding: 20px;               /* ішкі ауа */\n    border: 2px solid #6B3FD4;  /* жиек */\n    border-radius: 12px;        /* дөңгелек бұрыштар */\n    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* көлеңке */\n}\n```\n\nОсылайша карточкаңызға дөңгелек бұрыштар мен көлеңке қосылады. 【source 2】【source 1】",
+  "used_llm": true,
+  "top5": [
+   "web/5",
+   "web/5",
+   "web/5",
+   "web/5",
+   "web/5"
+  ],
+  "seconds": 20.3
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b014": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both border-radius for rounded corners and box-shadow for shadow, with no unrelated content."
+ },
+ "v4_graph_tuned|14be5898|b014": {
+  "answer": "Веб‑әзірлеу трегі, 5‑сабақтағы «Карточка: шегіністер мен жиектер» бөлімінде карточкаға көлеңке (box‑shadow) және дөңгелек бұрыштарды (border‑radius) қосу мынадай түрде жазылады:\n\n```css\n.card {\n    /* ішкі шегініс */\n    padding: 20px;          /* барлық жағынан 20 px */\n    \n    /* сыртқы шегініс */\n    margin: 16px;           /* барлық жағынан 16 px */\n    \n    /* фон */\n    background: #fff;\n    \n    /* дөңгелек бұрыштар */\n    border-radius: 12px;    /* 12 px радиус, заманауи көрініс */\n    /* немесе толық дөңгелек аватар үшін */\n    /* border-radius: 50%; */\n    \n    /* көлеңке */\n    box-shadow: 0 4px 12px rgba(0,0,0,0.1);  /* горизонталь, вертикаль, бұлыңғырлық, түс */\n}\n```\n\n* `border-radius: 12px;` – бұрыштарды жұмсартады; `border-radius: 50%` толық дөңгелек (аватар) береді.  \n* `box-shadow: 0 4px 12px rgba(0,0,0,0.1);` – элементтің артында жеңіл көлеңке жасайды.\n\nБұл ақпарат 5‑сабақтың 10‑бетінде (Қазақша) берілген [1][2] бойынша.",
+  "used_llm": true,
+  "top5": [
+   "web/5",
+   "web/5",
+   "web/5",
+   "web/5",
+   "web/5"
+  ],
+  "seconds": 19.5
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b014": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both border-radius and box-shadow usage."
+ },
+ "baseline|14be5898|b011": {
+  "answer": "Google Fonts‑тен шрифтты сайтқа қосу үшін:\n\n1. **HTML‑дің `<head>` бөліміне** Google Fonts‑тен алынған `<link>` жолын қойыңыз. Мысалы:  \n\n```html\n<link href=\"https://fonts.googleapis.com/css2?family=Nunito\" rel=\"stylesheet\">\n```  \n\n2. **CSS‑те** сол шрифттың атын `font-family` қасиетіне жазыңыз. Мысалы:  \n\n```css\nbody {\n    font-family: 'Nunito', sans-serif;\n}\n```  \n\nЕскерту: бір сайтқа екіден көп шрифт қоспаңыз – біреуі тақырыптар үшін, екіншісі негізгі мәтін үшін болады. (Қайнар көзі: [2])",
+  "used_llm": true,
+  "top5": [
+   "web/4",
+   "web/4",
+   "web/4",
+   "web/4",
+   "web/0"
+  ],
+  "seconds": 19.1
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b011": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer includes both required steps and no extra content."
+ },
+ "v4_graph_tuned|14be5898|b011": {
+  "answer": "Google Fonts‑тен шрифтті қосу үшін:\n\n1. HTML‑дің <head> бөліміне Google Fonts‑тен алынған <link> жолын қойыңыз. Мысалы:  \n```html\n<link href=\"https://fonts.googleapis.com/css2?family=Nunito\" rel=\"stylesheet\">\n```\n2. CSS‑те font-family қасиетінде сол шрифт атауын жазыңыз, мысалы:  \n```css\nbody{\n    font-family: 'Nunito', sans-serif;\n}\n```\nОсылайша шрифт барлық бетке қолданылады.  (Дереккөз: [1], [2])",
+  "used_llm": true,
+  "top5": [
+   "web/4",
+   "web/4",
+   "web/4",
+   "web/4",
+   "web/4"
+  ],
+  "seconds": 19.4
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b011": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer includes both required steps and no extra content."
+ },
+ "baseline|14be5898|b071": {
+  "answer": "Urpaq әдістемелерінде бұл сұраққа жауап жоқ. Мен тек мектеп бағыттарының материалдары бойынша жауап беремін.",
+  "used_llm": true,
+  "top5": [
+   "web/15",
+   "web/17",
+   "web/4",
+   "web/17",
+   "web/0"
+  ],
+  "seconds": 19.3
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b071": {
+  "facts": [
+   false,
+   false
+  ],
+  "score": 0,
+  "noise": true,
+  "reason": "Answer does not address the required facts."
+ },
+ "v4_graph_tuned|14be5898|b071": {
+  "answer": "Ойынның **бастапқы экраны** (стартовый экран) – бұл ойын басталғанда бірінші көрінетін экран. Оны жасау үшін Lesson 18‑дің талаптарына сәйкес келесі қадамдарды орындаңыз:\n\n1. **Жаңа спрайт немесе фон қосыңыз** – бұл экранның фоны болады.  \n2. **Тақырып (атау) жазып қойыңыз** – спрайттың «қате» (costume) немесе «фон» бөлімінде үлкен қаріппен ойынның атын жазыңыз.  \n3. **Ережелерді үш жолға бөліп жазыңыз** – «қате» (costume) ішіне үш мәтін жолын қосып, әр жолда ойынның негізгі ережесін (мысалы, «Жинау керек заттар», «Қарсыластардан қашу», «Үш деңгей бар») көрсетіңіз.  \n4. **Бастау батырмасын жасаңыз** – жаңа спрайт ретінде «батырма» (button) қосып, оған «Бастау» деген жазуды беріңіз.  \n5. **Батырмаға скрипт қосыңыз**:  \n   - «қашан ⟨бастау батырмасын басу⟩» (when this sprite clicked) блокын пайдаланыңыз.  \n   - Одан кейін «жариялау «бастау»» (broadcast “start”) хабарламасын жіберіңіз.  \n   - Басқа спрайттар (ойынның негізгі сценасы) «қашан мен «бастау» хабарламасын аламын» (when I receive “start”) блокымен реакция береді, яғни ойынның негізгі деңгейлері іске қосылады.  \n\nОсы қадамдарды орындасаңыз, ойын іске қосылғанда оқушыларға ойынның атауы, қысқаша ережелері және «Бастау» батырмасы көрсетілетін толыққанды стартовый экран болады. Бұл талап Lesson 18‑де «Стартовый экран с названием и правилами в три строки» деп көрсетілген.",
+  "used_llm": true,
+  "top5": [
+   "gamedev/18",
+   "gamedev/18",
+   "gamedev/18",
+   "gamedev/18",
+   "gamedev/18"
+  ],
+  "seconds": 20.4
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b071": {
+  "facts": [
+   true,
+   false
+  ],
+  "score": 2,
+  "noise": true,
+  "reason": "Answer includes the button and broadcast but omits hiding the menu and showing the game/player."
+ },
+ "baseline|14be5898|b087": {
+  "answer": "Жақсы сұрауды құрастыру үшін формуланың төрт бөлігін пайдаланыңыз: «Не керек», «Не туралы», «Қалай», «Қанша». Сұрауды алдымен қысқа етіп жазыңыз, содан кейін «Қалай» (күйі, стилі) және «Қанша» (өлшемі, саны) бөліктерін қосып, сұрауды нақты әрі толық етіңіз. Әр қайта жазылған сұрауда формуланың кемінде үш бөлігі болуы керек. [2]",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/16",
+   "ai-creativity/2",
+   "ai-creativity/2",
+   "ai-creativity/1",
+   "ai-creativity/16"
+  ],
+  "seconds": 18.4
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b087": {
+  "facts": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer includes all four required elements."
+ },
+ "v4_graph_tuned|14be5898|b087": {
+  "answer": "Жақсы сұрау формуласының бөліктері мынадай:\n\n- **Не керек?** – мысалы, «өлең жаз».\n- **Не туралы?** – мысалы, «қарды бірінші рет көрген мысық туралы».\n- **Қалай?** – көңіл-күй мен стиль, мысалы, «көңілді және мейірімді».\n- **Қанша?** – мысалы, «төрт жол».\n\nОсы бөліктерді біріктіріп дайын сұрау құралады:  \n«Қарды бірінші рет көрген мысық туралы төрт жолдық көңілді өлең жаз».  \n\nСұрауды нақтылау үшін «дәл солай, бірақ қысқалау», «мысықты айдаһарға ауыстыр» сияқты қосымша нұсқаулар қосуға болады. Сонымен қатар, «бес нұсқа бер» деп бірнеше нұсқаны сұрау арқылы ең жақсысын таңдай аласыз.  \n\n[3]",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/2",
+   "ai-creativity/2",
+   "ai-creativity/2",
+   "ai-creativity/2",
+   "ai-creativity/2"
+  ],
+  "seconds": 19.6
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b087": {
+  "facts": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "All key facts are clearly stated."
+ },
+ "baseline|14be5898|b002": {
+  "answer": "To earn the Web Development certificate you need to have completed **at least 15 of the 18 lessons** (in addition to earning 17 + points on the final project)【1†L9-L10】【5†L2-L4】.",
+  "used_llm": true,
+  "top5": [
+   "web/18",
+   "web/18",
+   "gamedev/18",
+   "web/0",
+   "web/0"
+  ],
+  "seconds": 19.8
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b002": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both required facts and contains no unrelated content."
+ },
+ "v4_graph_tuned|14be5898|b002": {
+  "answer": "To receive the Web Development certificate you must complete **at least 15 of the 18 lessons** (in addition to earning 17 + points on the project)【1】.",
+  "used_llm": true,
+  "top5": [
+   "web/18",
+   "web/18",
+   "web/18",
+   "web/18",
+   "web/18"
+  ],
+  "seconds": 19.8
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b002": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both required lessons and project score."
+ },
+ "baseline|14be5898|b050": {
+  "answer": "The Scratch stage limits are x from ‑240 to 240 and y from ‑180 to 180【1】.",
+  "used_llm": true,
+  "top5": [
+   "gamedev/2",
+   "gamedev/2",
+   "gamedev/2",
+   "gamedev/0",
+   "gamedev/0"
+  ],
+  "seconds": 19.2
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b050": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Both limits are correctly stated."
+ },
+ "v4_graph_tuned|14be5898|b050": {
+  "answer": "The Scratch stage limits are x from ‑240 to 240 and y from ‑180 to 180 [1].",
+  "used_llm": true,
+  "top5": [
+   "gamedev/2",
+   "gamedev/2",
+   "gamedev/2",
+   "gamedev/2",
+   "gamedev/2"
+  ],
+  "seconds": 19.5
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b050": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both x and y limits."
+ },
+ "baseline|14be5898|b061": {
+  "answer": "In the Game Dev (Scratch) track, Lesson 8 explains that the reason all lives disappear at once is that a collision lasts several frames, so the “lose‑life” code runs many times.  \nTo prevent this, add a short pause after a hit (for example, wait 1 second) and hide the player briefly (using “hide”/“show”) before allowing another collision. This gives the game time to register only one life loss per hit【1†source 1】【2†source 2】.",
+  "used_llm": true,
+  "top5": [
+   "gamedev/8",
+   "gamedev/8",
+   "gamedev/13",
+   "gamedev/18",
+   "gamedev/13"
+  ],
+  "seconds": 19.7
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b061": {
+  "facts": [
+   false,
+   false
+  ],
+  "score": 3,
+  "noise": false,
+  "reason": "Answer suggests a pause but omits blinking and does not explicitly state one life per collision."
+ },
+ "v4_graph_tuned|14be5898|b061": {
+  "answer": "To keep the player from losing all three lives in a single hit, add a short pause after the collision and make the sprite blink. The pause prevents the “touch” event from being processed on several consecutive frames, so only one – 1 life is subtracted each time. The blinking (hide → wait → show) both creates that pause and gives the player visual feedback that they were hit.\n\n**How to do it (from the lesson guide):**  \n1. When the player sprite touches the enemy, change the variable **жизни** by ‑1.  \n2. Immediately start a short repeat loop (e.g., 4 times) that hides the sprite, waits 0.1 seconds, shows it, and waits 0.1 seconds. This creates a 1‑second “invincibility” period after the hit.  \n3. After the pause, the next collision won’t be detected until the timer finishes, so only one life is lost per hit.\n\nThis method is described in the lesson script and the “main trap” explanation【2】.",
+  "used_llm": true,
+  "top5": [
+   "gamedev/8",
+   "gamedev/8",
+   "gamedev/8",
+   "gamedev/8",
+   "gamedev/8"
+  ],
+  "seconds": 20.0
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b061": {
+  "facts": [
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states both required facts and contains no unrelated content."
+ },
+ "baseline|14be5898|b066": {
+  "answer": "In the Game Dev (Scratch) track, Lesson 4 – Animation, the guide explains that a sprite flips upside‑down when its rotation style is set to “all‑around”. To keep the sprite from turning upside down when it moves left, change its rotation style to **“left‑right”** (the “влево‑вправо” rotation style)【4】. This makes the sprite only mirror horizontally instead of rotating fully.",
+  "used_llm": true,
+  "top5": [
+   "gamedev/2",
+   "gamedev/13",
+   "gamedev/2",
+   "gamedev/10",
+   "gamedev/1"
+  ],
+  "seconds": 19.4
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b066": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states to set rotation style to left‑right."
+ },
+ "v4_graph_tuned|14be5898|b066": {
+  "answer": "In the Animation lesson (Game Dev – Scratch, Lesson 10) the sprite turns upside‑down when you change direction because its rotation style is set to “all directions”. To keep the sprite upright you must change the rotation style to **“left‑right”** (установить способ вращения: влево‑вправо). After that, when the sprite turns left it will stay right‑side‑up while walking. [1][4]",
+  "used_llm": true,
+  "top5": [
+   "gamedev/10",
+   "gamedev/10",
+   "gamedev/10",
+   "gamedev/10",
+   "gamedev/10"
+  ],
+  "seconds": 19.2
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b066": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states to set rotation style to left‑right."
+ },
+ "baseline|14be5898|b073": {
+  "answer": "For the balance homework you should have **three testers** play your game (you can also do the minimum of one tester, but the assignment asks for three)【2】.",
+  "used_llm": true,
+  "top5": [
+   "gamedev/14",
+   "gamedev/14",
+   "gamedev/14",
+   "gamedev/18",
+   "gamedev/13"
+  ],
+  "seconds": 19.2
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b073": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the required three testers and contains no unrelated content."
+ },
+ "v4_graph_tuned|14be5898|b073": {
+  "answer": "For the balance homework you should let **three people** play your game (friends or family) and fill out a report for each — but the minimum requirement is **one tester and at least one change** based on their feedback【1】.",
+  "used_llm": true,
+  "top5": [
+   "gamedev/14",
+   "gamedev/14",
+   "gamedev/14",
+   "gamedev/14",
+   "gamedev/14"
+  ],
+  "seconds": 19.6
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b073": {
+  "facts": [
+   false
+  ],
+  "score": 2,
+  "noise": false,
+  "reason": "Answer contradicts the key fact by stating a minimum of one tester instead of the required three."
+ },
+ "baseline|14be5898|b086": {
+  "answer": "The four parts of a good prompt are: **what you need**, **about what**, **how**, and **how many**【4】.",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/2",
+   "ai-creativity/7",
+   "ai-creativity/4",
+   "ai-creativity/15",
+   "ai-creativity/1"
+  ],
+  "seconds": 19.6
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b086": {
+  "facts": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "All four required parts are clearly stated."
+ },
+ "v4_graph_tuned|14be5898|b086": {
+  "answer": "The four parts of a good prompt are:\n\n1. **What you need** – e.g., “write a poem”.  \n2. **About what** – the subject or theme, e.g., “about a cat that sees snow for the first time”.  \n3. **How** – the style or mood, e.g., “funny and friendly”.  \n4. **How much** – the length or number of items, e.g., “four lines”.  \n\nThese are listed in the AI‑творчество track, lesson 2, page 6 [4].",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/2",
+   "ai-creativity/2",
+   "ai-creativity/2",
+   "ai-creativity/2",
+   "ai-creativity/2"
+  ],
+  "seconds": 19.2
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b086": {
+  "facts": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": true,
+  "reason": "All four required parts are clearly stated, but the answer includes an unrelated citation."
+ },
+ "baseline|14be5898|b043": {
+  "answer": "The final website should have no more than three pages — the project topic must be limited to a site that reaches up to three pages【5】.",
+  "used_llm": true,
+  "top5": [
+   "web/17",
+   "web/6",
+   "web/11",
+   "web/0",
+   "web/0"
+  ],
+  "seconds": 19.5
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b043": {
+  "facts": [
+   false
+  ],
+  "score": 3,
+  "noise": false,
+  "reason": "Answer states at most three pages, not explicitly that it must be exactly three."
+ },
+ "v4_graph_tuned|14be5898|b043": {
+  "answer": "The final website must have three pages — one main page and two additional pages as described in the Web Development lesson 6 guide【2】.",
+  "used_llm": true,
+  "top5": [
+   "web/6",
+   "web/6",
+   "web/6",
+   "web/6",
+   "web/6"
+  ],
+  "seconds": 19.1
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b043": {
+  "facts": [
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer correctly states the website must have three pages."
+ },
+ "baseline|14be5898|b122": {
+  "answer": "The Urpaq track guides do not contain an answer to this question. I only answer from the school's track materials.",
+  "used_llm": false,
+  "top5": [],
+  "seconds": 0.0
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b122": {
+  "facts": [
+   false
+  ],
+  "score": 0,
+  "noise": false,
+  "reason": "Answer does not provide the required fact."
+ },
+ "v4_graph_tuned|14be5898|b122": {
+  "answer": "The Urpaq track guides do not contain an answer to this question. I only answer from the school's track materials.",
+  "used_llm": false,
+  "top5": [],
+  "seconds": 0.0
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b122": {
+  "facts": [
+   false
+  ],
+  "score": 0,
+  "noise": false,
+  "reason": "Answer does not provide the required fact."
+ },
+ "baseline|14be5898|b115": {
+  "answer": "В методичках Urpaq нет ответа на этот вопрос. Я отвечаю только по материалам треков школы.",
+  "used_llm": true,
+  "top5": [
+   "gamedev/15",
+   "web/16",
+   "gamedev/9",
+   "gamedev/9",
+   "gamedev/9"
+  ],
+  "seconds": 3.7
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b115": {
+  "facts": [
+   false,
+   false,
+   false
+  ],
+  "score": 0,
+  "noise": false,
+  "reason": "Answer does not provide any of the required facts."
+ },
+ "v4_graph_tuned|14be5898|b115": {
+  "answer": "В 9‑м уроке трека **Game Dev (Scratch)** домашнее задание — озвучить свою игру:\n\n1. Добавить **четыре звука** к четырём игровым событиям (сбор предмета, столкновение, победа, проигрыш).  \n2. Добавить **фон‑музыку** и установить её громкость на 30 %.  \n3. Сделать **как минимум один звук самостоятельно** – с помощью ИИ или записав его микрофоном.  \n4. Протестировать игру — поиграть минуту и убедиться, что звук не раздражает.  \n\nМинимум требований: два звука из библиотеки Scratch. Ментор проверяет, что звуки находятся на своих местах и музыка не заглушает эффекты.  \n\nИсточник: [1].",
+  "used_llm": true,
+  "top5": [
+   "gamedev/9",
+   "gamedev/9",
+   "gamedev/9",
+   "gamedev/0",
+   "gamedev/0"
+  ],
+  "seconds": 16.1
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b115": {
+  "facts": [
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "Answer includes all required facts and nothing else."
+ },
+ "baseline|14be5898|b119": {
+  "answer": "В уроке 4 трека **AI‑творчество** есть тест из 4 вопросов [3].",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/16",
+   "ai-creativity/7",
+   "ai-creativity/4",
+   "ai-creativity/4",
+   "ai-creativity/4"
+  ],
+  "seconds": 19.0
+ },
+ "judge|openai/gpt-oss-20b|baseline|14be5898|b119": {
+  "facts": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "score": 0,
+  "noise": false,
+  "reason": "Answer does not contain any of the required key facts."
+ },
+ "v4_graph_tuned|14be5898|b119": {
+  "answer": "В уроке 4 трека **AI‑творчество** есть тест из 4 вопросов [1]:\n\n1. Что нужно, чтобы три картинки выглядели как из одной книжки? → Одинаковая фраза про стиль во всех запросах.  \n2. Какой стиль подойдёт для игры‑платформера? → Пиксель‑арт.  \n3. Как изменится картинка, если заменить «тёплый свет» на «холодный лунный»? → Изменится настроение сцены.  \n4. Стиль влияет только на красоту? → Нет, стиль подбирают под задачу.",
+  "used_llm": true,
+  "top5": [
+   "ai-creativity/4",
+   "ai-creativity/4",
+   "ai-creativity/4",
+   "ai-creativity/15",
+   "ai-creativity/15"
+  ],
+  "seconds": 19.7
+ },
+ "judge|openai/gpt-oss-20b|v4_graph_tuned|14be5898|b119": {
+  "facts": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "score": 5,
+  "noise": false,
+  "reason": "All key facts are correctly stated and no unrelated content is present."
+ }
+}

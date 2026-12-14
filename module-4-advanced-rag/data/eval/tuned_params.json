@@ -1,0 +1,28 @@
+{
+ "chosen": "2026-12-14 12:25",
+ "commit": "18c1c0d",
+ "rule": "max CP@5 on dev s.t. Recall@5 >= baseline-0.03 and Acc@1 >= baseline",
+ "params": {
+  "aggregation": "rank",
+  "confident_ratio": 1.5,
+  "lesson_slots": [
+   3,
+   2
+  ],
+  "confident_slots": [
+   5
+  ]
+ },
+ "dev": {
+  "acc1": 0.7666666666666667,
+  "cp5": 0.78,
+  "r5": 0.8666666666666667,
+  "mrr10": 0.8009259259259259
+ },
+ "dev_baseline": {
+  "acc1": 0.5333333333333333,
+  "cp5": 0.47333333333333333,
+  "r5": 0.8333333333333334,
+  "mrr10": 0.6425925925925926
+ }
+}
