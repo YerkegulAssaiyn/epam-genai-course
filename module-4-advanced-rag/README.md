@@ -11,7 +11,7 @@ Kazakh and English, using only the real track guides of the Urpaq online school 
 - **Research report:** [REPORT.md](REPORT.md). It goes from the product's value and a requirements
   analysis to the metrics, the research setup, every iteration and the conclusions, plus a
   measurement log that the evaluation scripts append automatically.
-- **Video demo:** _link will be added_
+- **Video demo (2:58, with voice):** https://youtu.be/lJPPMXw9IVw
 
 ## Result
 
