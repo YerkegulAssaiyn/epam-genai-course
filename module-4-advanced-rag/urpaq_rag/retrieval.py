@@ -234,7 +234,10 @@ class Retriever:
         best_score = max(scores.values(), default=1.0)
         if lesson is not None:
             for t in (named_tracks or tracks or ["web", "gamedev", "ai-creativity"]):
-                scores[(t, lesson)] = scores.get((t, lesson), 0.0) + best_score
+                # "+ best_score + 1e-6", not "+ best_score": when search found no chunk of the named
+                # lesson, the prior only TIED the best lesson and the tie went to the other lesson
+                # (found in the live demo on 14 Dec, see REPORT 7.4)
+                scores[(t, lesson)] = scores.get((t, lesson), 0.0) + best_score + 1e-6
         elif named_tracks:
             for key in list(scores):
                 if key[0] in named_tracks:

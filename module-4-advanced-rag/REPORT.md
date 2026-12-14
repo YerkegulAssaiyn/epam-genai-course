@@ -476,6 +476,29 @@ Worse answers. In both cases all 5 context chunks came from the correct lesson:
 assumption, "right chunks on top + no noise chunks → good answer", holds for this system. The Recall@5
 drop does not show up as worse answers: false refusals fell, and fact recall grew in every language.
 
+### 7.4 Live demo found a bug: tie in the named-lesson prior (Run 3)
+
+While recording the demo on 14 Dec, the live app with `v4_graph_tuned` answered «Что задают на дом в 9
+уроке гейм дева?» with "not found". The benchmark had scored this question 5/5.
+
+**Cause.** The "Lesson graph" panel showed web/18 and gamedev/9 with the **same score, 1.024**.
+- In the live chat the LLM rewrite came out slightly different from the cached one (temperature 0.2).
+  With that rewrite, search returned no chunk of lesson 9.
+- The named-lesson prior adds the best lesson's score, so lesson 9 only **tied** with the best lesson,
+  and the tie went to the lesson inserted first, web/18.
+
+**Fix.** The prior is now `best + 1e-6`, so the lesson named in the question always wins.
+`tests/test_module4.py::test_named_lesson_wins_even_without_search_evidence` reproduces the case. It
+fails before the fix and passes after it.
+
+**Re-measurement (Run 3):** _see the measurement log_.
+
+**Lesson learned.**
+- Caching the rewrites makes runs reproducible, but it hides the variability of the rewrite that real
+  users see.
+- Next step: measure the run-to-run fluctuation with several fresh rewrites per question, or use
+  temperature 0 for the rewrite call.
+
 ## 8. Conclusions
 
 1. **Task criterion met.** The target metric CP@5 grew by **+43%** on the held-out test split. The 95%

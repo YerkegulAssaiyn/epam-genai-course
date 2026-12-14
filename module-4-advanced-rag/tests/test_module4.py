@@ -155,6 +155,21 @@ def test_lesson_graph_puts_the_named_lesson_first(pipeline):
         assert all(lesson_key(h) == ("gamedev", 9) for h in out.hits)
 
 
+def test_named_lesson_wins_even_without_search_evidence(pipeline):
+    """Regression test for the live-demo bug: search returned only web/18 chunks, the question names
+    Game Dev lesson 9 -> lesson 9 must still be first (before the fix it tied and lost)."""
+    from urpaq_rag.retrieval import Retriever
+    pipeline.set_mode("v4_graph_tuned")
+    retriever: Retriever = pipeline.retriever
+    web18 = [h for h in pipeline.store.search(pipeline.embedder.embed_query("защита проекта сертификат"),
+                                              top_k=20, min_score=0.0, tracks=["web"], lessons=[18])]
+    fused = [(h, 1 / (60 + i)) for i, h in enumerate(web18, start=1)]
+    question = "Что задают на дом в 9 уроке гейм дева?"
+    hits, debug = retriever._lesson_graph(question, [question], fused, 5, None, None)
+    assert debug["lesson_scores"][0]["lesson"] == "gamedev/9"
+    assert lesson_key(hits[0]) == ("gamedev", 9)
+
+
 def test_answer_pipeline_runs_and_keeps_debug(pipeline):
     pipeline.set_mode("v4_graph_tuned")
     result = pipeline.answer("Сколько баллов нужно для зачёта мини-проекта игры на два уровня?")
