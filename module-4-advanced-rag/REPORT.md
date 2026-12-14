@@ -247,3 +247,66 @@ _Written after the last iteration._
 ## Measurement log (auto-generated)
 
 <!-- New runs are appended below by `python -m urpaq_rag.benchmark` and `python -m urpaq_rag.answer_eval`. Do not edit by hand. -->
+
+### Run 2026-12-14 07:45 — Run 1
+
+Commit `9e3c117` · embeddings `intfloat/multilingual-e5-small` · rewrite LLM `openai/gpt-oss-120b` (cached) · top-k 5 · 122 answerable questions (dev 30 / test 92) + 10 out-of-scope.
+
+**Test split, rewrite ON**
+
+| System | Acc@1 | CP@5 | Recall@5 | MRR@10 | Recall@10 | ms/query |
+|---|---|---|---|---|---|---|
+| baseline | 0.71 | 0.55 | 0.91 | 0.78 | 0.92 | 66 |
+| v1_hybrid | 0.66 | 0.55 | 0.89 | 0.75 | 0.91 | 71 |
+| v2_crosslingual | 0.74 | 0.60 | 0.95 | 0.81 | 0.98 | 86 |
+| v3_lesson_graph | 0.70 | 0.50 | 0.87 | 0.75 | 0.97 | 84 |
+
+Change vs baseline (rewrite ON), relative, with 95% bootstrap CI:
+
+| System | Acc@1 test | Acc@1 dev | CP@5 test | CP@5 dev |
+|---|---|---|---|---|
+| v1_hybrid | -6% [-17%, +7%] | +12% [-15%, +54%] | +0% [-7%, +9%] | +1% [-15%, +20%] |
+| v2_crosslingual | +5% [-8%, +20%] | +31% [+0%, +92%] | +8% [-0%, +18%] | +17% [+0%, +39%] |
+| v3_lesson_graph | -2% [-16%, +15%] | +62% [+25%, +133%] | -10% [-18%, -1%] | +15% [-2%, +42%] |
+
+Acc@1 by question type (dev + test, rewrite ON):
+
+| System | direct | paraphrase | typo | kk | kk_plain | en | lesson_ref |
+|---|---|---|---|---|---|---|---|
+| baseline | 0.92 | 0.80 | 0.67 | 0.60 | 0.10 | 0.70 | 0.00 |
+| v1_hybrid | 1.00 | 0.80 | 0.78 | 0.60 | 0.40 | 0.45 | 0.00 |
+| v2_crosslingual | 0.96 | 0.84 | 0.89 | 0.73 | 0.50 | 0.64 | 0.00 |
+| v3_lesson_graph | 0.79 | 0.80 | 0.89 | 0.60 | 0.50 | 0.73 | 0.83 |
+
+Questions per type: direct 24, paraphrase 25, typo 9, kk 15, kk_plain 10, en 33, lesson_ref 6
+
+**Test split, rewrite OFF**
+
+| System | Acc@1 | CP@5 | Recall@5 | MRR@10 | Recall@10 | ms/query |
+|---|---|---|---|---|---|---|
+| baseline | 0.79 | 0.62 | 0.93 | 0.84 | 0.95 | 29 |
+| v1_hybrid | 0.76 | 0.62 | 0.90 | 0.82 | 0.96 | 31 |
+| v2_crosslingual | 0.76 | 0.62 | 0.90 | 0.82 | 0.96 | 31 |
+| v3_lesson_graph | 0.76 | 0.52 | 0.86 | 0.80 | 0.96 | 30 |
+
+Change vs baseline (rewrite OFF), relative, with 95% bootstrap CI:
+
+| System | Acc@1 test | Acc@1 dev | CP@5 test | CP@5 dev |
+|---|---|---|---|---|
+| v1_hybrid | -4% [-13%, +4%] | +6% [-11%, +29%] | -0% [-7%, +6%] | +4% [-8%, +18%] |
+| v2_crosslingual | -4% [-13%, +4%] | +6% [-11%, +29%] | -0% [-7%, +6%] | +4% [-8%, +18%] |
+| v3_lesson_graph | -4% [-14%, +6%] | +28% [+6%, +64%] | -17% [-23%, -10%] | +3% [-14%, +30%] |
+
+Acc@1 by question type (dev + test, rewrite OFF):
+
+| System | direct | paraphrase | typo | kk | kk_plain | en | lesson_ref |
+|---|---|---|---|---|---|---|---|
+| baseline | 1.00 | 0.84 | 1.00 | 0.67 | 0.30 | 0.70 | 0.17 |
+| v1_hybrid | 1.00 | 0.88 | 0.89 | 0.67 | 0.50 | 0.58 | 0.17 |
+| v2_crosslingual | 1.00 | 0.88 | 0.89 | 0.67 | 0.50 | 0.58 | 0.17 |
+| v3_lesson_graph | 0.92 | 0.84 | 1.00 | 0.53 | 0.50 | 0.70 | 0.83 |
+
+Questions per type: direct 24, paraphrase 25, typo 9, kk 15, kk_plain 10, en 33, lesson_ref 6
+
+Out-of-scope gate (vector similarity < 0.81, same for every system): refused 5/10 out-of-scope questions, false refusals 8/122 answerable questions.
+

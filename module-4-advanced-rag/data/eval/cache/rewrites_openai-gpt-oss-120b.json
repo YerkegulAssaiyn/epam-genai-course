@@ -1,0 +1,978 @@
+{
+ "93ac38f62d052862adf92cd61524a300e192ff7e": {
+  "prompt": "Question: Со скольки лет можно записаться на веб-разработку?",
+  "answer": "Веб-разработка: возрастные требования, с какого возраста можно записаться на курс веб‑разработки, условия приема, минимальный возраст, запись на занятия."
+ },
+ "c6e4934c8b5a4c5917d2b18a8cd417bb78a60e6a": {
+  "prompt": "Question: How many lessons out of 18 must be passed to get the web development certificate?",
+  "answer": "Track: Web development (HTML/CSS/JavaScript); Lesson topic: certificate requirements; Key terms: lessons, total 18, must be passed, pass threshold, certification, requirement, eligibility, passing criteria."
+ },
+ "e486e89f6eae4838b30345870cda02c9ef79adde": {
+  "prompt": "Question: че делаем на самом первом уроке по сайтам",
+  "answer": "Web development track, первый вводный урок по созданию сайтов: основы HTML и CSS, структура страницы, основные теги и элементы, начальное задание/домашнее задание, тест и получение сертификата."
+ },
+ "746c39a4c3ae13ecdee88b1365310df7a348f912": {
+  "prompt": "Question: Веб багытында бiрiншi сабактын уй тапсырмасы кандай?",
+  "answer": "Веб‑разработкa, первый урок, домашнее задание: запрос о том, какое задание (task, exercise, project, homework) даётся в первой теме курса веб‑багытында."
+ },
+ "2d1ddc43d05d30a3b1360cb242f89f8609aa249d": {
+  "prompt": "Question: Как разбить текст на сайте на разделы, как в настоящей статье?",
+  "answer": "Web development track – lesson on structuring article content: как разбить текст на сайте на разделы, как в настоящей статье; ключевые термины: headings, <section>, <article>, <h1>-<h6>, semantic HTML, CSS styling, layout, anchor links, подзаголовки, секции, разбивка текста, структура статьи."
+ },
+ "2ce5892da678045be2f310291a1b7157d5f2b884": {
+  "prompt": "Question: How do I split my page into sections with subheadings?",
+  "answer": "Web development track – lesson on structuring a page with sections and subheadings; keywords: HTML5 semantic tags (section, article, header, h1‑h6), CSS layout, div, headings, page layout, content organization, splitting page, sectioning, subheadings."
+ },
+ "e37f27b7c38c70b22736c360e15f38d1a2b839fa": {
+  "prompt": "Question: Почему на моей странице вместо картинки пустой значок?",
+  "answer": "Web development track – урок о работе с изображениями в HTML/CSS/JavaScript, тема «Пустой значок вместо картинки», ключевые термины: тег <img>, атрибут src, путь к файлу, alt‑текст, ошибка загрузки, проверка пути, относительные/абсолютные ссылки, кеш браузера, тест, домашнее задание, сертификат."
+ },
+ "abc459af98613a3149d8297c9f12d16976b37e32": {
+  "prompt": "Question: Екі бетті сілтеме арқылы қалай байланыстырамын?",
+  "answer": "Web development track – lesson on linking two pages with a hyperlink; keywords: anchor tag, href attribute, navigation, cross‑page linking, URL reference, connect pages, hyperlink syntax, linking HTML documents."
+ },
+ "e30976f4b915ac9266d95bdbd5754820814f62b3": {
+  "prompt": "Question: Как подключить CSS и поменять цвет фона страницы?",
+  "answer": "Web development track – урок по подключению CSS (external stylesheet, link tag, inline style) и изменению цвета фона страницы (background‑color, цвет фона, стиль body); ключевые теги: подключить CSS, подключение стилей, ссылка на CSS, изменить фон, CSS‑правила, homework, test, certificate."
+ },
+ "bbdf795aafb3234d37498c589bdf93aef538d201": {
+  "prompt": "Question: How can AI help me choose a color palette for my website?",
+  "answer": "Track: Web development; Lesson topic: Using AI for color palette selection; Key terms: AI, color palette, website design, color scheme generator, design assistance, visual styling, automated palette suggestions, creative tools, UI/UX, design workflow."
+ },
+ "202d8d467e10cfd80462bb1b71602e86231d3935": {
+  "prompt": "Question: Google Fonts шрифтын сайтка калай косамын?",
+  "answer": "Web development track – тема урока: подключение Google Fonts к сайту; ключевые термины: Google Fonts, шрифт, подключить, @import, <link>, CSS, font-family, стили, HTML‑head, подключение шрифта, пример кода."
+ },
+ "2f0dbb6fb4f58b741420642452b85bc3871282fe": {
+  "prompt": "Question: Чем отличаются padding и margin?",
+  "answer": "Web development track – CSS lesson on the box model: difference between padding and margin, CSS spacing, layout, padding vs margin, box model concepts, styling properties."
+ },
+ "dac2d15b3a4a2479a41ac795668471daefca667c": {
+  "prompt": "Question: как сделать карточку с тенью и скруглеными углами",
+  "answer": "Web development track – CSS lesson on creating a карточка с тенью и скругленными углами; ключевые термины: box‑shadow, border‑radius, CSS‑стили, HTML‑разметка, дизайн‑карточки, практическое задание, домашнее задание, сертификат."
+ },
+ "cd7b2b02b3e786a6fbd3869ef735ed3a7438bd96": {
+  "prompt": "Question: Карточкаға көлеңке мен дөңгелек бұрыштарды қалай жасаймын?",
+  "answer": "Web development track, CSS lesson on styling карточка: қалай жасау box-shadow (көлеңке) және border-radius (дөңгелек бұрыштар) қолдану, CSS қасиеттер, HTML элемент, стильдеу, тест, үй тапсырмасы, сертификат."
+ },
+ "1ba5811349e802724aa230a721dee18e4cd45093": {
+  "prompt": "Question: Как выложить сайт, чтобы его могли открыть друзья?",
+  "answer": "Веб‑разработка: как разместить готовый сайт в интернете, чтобы друзья могли открыть его (размещение, публикация, хостинг, загрузка файлов, FTP, GitHub Pages, Netlify, домен, публикация проекта, тестирование доступа)."
+ },
+ "e823f56b68793179510490a680fbb81f46f0b007": {
+  "prompt": "Question: Какие частые ошибки бывают при публикации сайта?",
+  "answer": "Веб‑разработка: публикация сайта — частые ошибки при деплое, настройке хостинга, домена, SSL‑сертификата, SEO и кросс‑браузерности; теги — публикация, ошибки, деплой, хостинг, домен, SSL, тестирование, оптимизация, сертификат."
+ },
+ "98271e236aa276331286e68a4ab3fd27f263cadd": {
+  "prompt": "Question: In which lesson do students choose the topic of their final website?",
+  "answer": "Web development track – lesson about selecting the final website project topic; keywords: lesson, choose topic, final website, project selection, assignment, final project, certificate."
+ },
+ "dd3d42ef3a1d8cd688373cdb6ae5961de188ddb9": {
+  "prompt": "Question: Как сделать таблицу на сайте?",
+  "answer": "Веб‑разработка: урок по созданию таблицы на сайте (HTML‑таблица, теги <table>, <tr>, <td>, стилизация CSS, адаптивность), ключевые слова: таблица, разметка, стили, верстка, пример кода, практическое задание, тест, домашнее задание, сертификат."
+ },
+ "6fce9135e53ca770ec3f36ed3e8e28ea6f0117d3": {
+  "prompt": "Question: What are header, main and footer used for on a page?",
+  "answer": "Web development track – lesson on semantic HTML page structure: purpose and usage of header, main, footer tags (semantic elements, layout sections, HTML5 structure, page sections, document outline, header/footer navigation, main content area)."
+ },
+ "4f4e3165fbba4a5255f67583ab96fbb2e867ce5f": {
+  "prompt": "Question: Сайтта тiзiм калай жасаймын?",
+  "answer": "Web development track – lesson on creating lists in HTML/CSS/JavaScript; keywords: list, ul, li, ordered list, unordered list, HTML list tags, CSS styling of lists, JavaScript DOM manipulation, list creation tutorial."
+ },
+ "651c63636e58d3a4bdfae5984b8b00db4e46c7b6": {
+  "prompt": "Question: Как поставить логотип слева, а меню справа в шапке сайта?",
+  "answer": "Web development track – lesson on header layout: как разместить логотип слева и меню справа в шапке сайта, используя CSS (flexbox, grid, float), HTML‑структуру навигации, стилизация, адаптивность, позиционирование и выравнивание элементов."
+ },
+ "d98479d336b41b743e5d4d0588ac072d96b776b6": {
+  "prompt": "Question: What do justify-content and align-items do?",
+  "answer": "Web development track – CSS Flexbox lesson: explain the purpose and effect of the justify-content and align-items properties (alignment, distribution, flex container, CSS layout, flexbox tutorial, examples, practice exercises)."
+ },
+ "d4ddd99f42abae28a67f874a67c90d71ef752c72": {
+  "prompt": "Question: Сайт телефонда дұрыс көрінбейді, не істеу керек?",
+  "answer": "Web development track, lesson on responsive design and mobile layout; keywords: \"мобильді көрініс\", \"responsive\", \"media queries\", \"viewport\", \"CSS\", \"breakpoints\", \"қателерді түзету\", \"тест\", \"үй тапсырмасы\", \"сертификат\"."
+ },
+ "ad788ff94214102c410ad841c3ce7e0aa57c3608": {
+  "prompt": "Question: сайт на телефоне вылазит за край экрана что делать",
+  "answer": "Web development track – lesson on responsive design and mobile layout issues; keywords: экран выходит за пределы, мобильный сайт, overflow, viewport meta tag, media queries, CSS адаптивность, фиксированная ширина, тест, домашнее задание, сертификат."
+ },
+ "6208ae267a4931f03be46f4c78ba9520e224d5f8": {
+  "prompt": "Question: Why do I need the meta viewport tag?",
+  "answer": "Track: Web development with HTML/CSS/JavaScript; Lesson topic: Meta viewport tag and responsive design; Key terms: meta viewport, viewport tag, responsive layout, mobile view, HTML head, CSS media queries, device-width, initial-scale, test, homework, certificate; Synonyms: viewport meta tag, responsive meta tag, mobile viewport, scaling tag."
+ },
+ "74aaad6af746d60388b58323e3453f60003524ff": {
+  "prompt": "Question: Как сделать, чтобы кнопка меняла цвет, когда на неё наводишь мышку?",
+  "answer": "Трек: Web development (HTML/CSS/JavaScript); тема урока: изменение цвета кнопки при наведении мыши; ключевые термины: CSS‑hover, button, hover effect, change color, mouseover, style, interactive element, пример кода, практическое задание, тест, домашнее задание, сертификат."
+ },
+ "8113f533a9c5bbe60d552756e96e25ba899ddcda": {
+  "prompt": "Question: How do I make gallery cards lift up smoothly on hover?",
+  "answer": "Track: Web development (HTML/CSS/JavaScript); Lesson topic: CSS hover effects for gallery cards; Key terms: gallery, cards, lift, smooth transition, hover animation, transform, translateY, transition, CSS3, responsive layout, interactive UI, homework, test, certificate."
+ },
+ "340d78741ceb3958555de7d34b0d337def59a01b": {
+  "prompt": "Question: Сколько баллов нужно, чтобы зачли мини-проект сайт-визитку?",
+  "answer": "Web development track – мини‑проект «сайт‑визитка», сколько баллов требуется для зачёта (оценка, проходной балл, критерии оценки, тест, домашнее задание, сертификат)."
+ },
+ "8e557d556c5c20b0e27af93cf18b8bea45c1b94a": {
+  "prompt": "Question: What does the mentor write to parents after the two-page business card project?",
+  "answer": "Web development track – lesson on the two‑page business card project – mentor’s written update to parents (parent communication, project summary, feedback, homework, certification)."
+ },
+ "b81255b8c0f332c00ca664f02858552f81932339": {
+  "prompt": "Question: Как сделать, чтобы при нажатии на кнопку менялся текст на странице?",
+  "answer": "Web development track – lesson on handling button click events to change page text; keywords: button, onclick, event listener, JavaScript, DOM manipulation, innerHTML, textContent, HTML, CSS, update content, click event, dynamic text change."
+ },
+ "c5170f8c97d1046958ec936fbe6312aad3882e9d": {
+  "prompt": "Question: Консольдегі қызыл қатені түсіну үшін ЖИ-ден қалай сұраймын?",
+  "answer": "AI креативтілік трегі, консольдегі қызыл қатені түсіну және оны түзету үшін ЖИ-ге қалай дұрыс сұрау (prompt) жасау, қате хабарламасын талдау, дебаг, тест, үй тапсырмасы, сертификат."
+ },
+ "6afa8eef1d897cc0a0bbfcc833fc48e7f930edc1": {
+  "prompt": "Question: What is addEventListener used for?",
+  "answer": "Web development track – lesson on JavaScript DOM events: “addEventListener usage”, covering event handling, listener functions, syntax, examples, practice test, homework, and certification keywords."
+ },
+ "3de80b6b908a6ba7380af8bdccdd3d2bf9941c96": {
+  "prompt": "Question: Как сделать конвертер тенге в доллары на JavaScript?",
+  "answer": "Трек: Web development (HTML/CSS/JavaScript); тема урока: создание валютного конвертера (тенге → доллары) на JavaScript; ключевые термины: конвертер, курс валют, API, fetch, async/await, обработка ввода, событие click, функция расчёта, DOM‑манипуляция, пример кода, домашнее задание, тест, сертификат; синонимы: валютный калькулятор, перевод валют, обменный курс."
+ },
+ "8ab6359934a1998c17c169d216a7e2c5dc6b6707": {
+  "prompt": "Question: почему число из поля ввода складывается как строка",
+  "answer": "Трек: Web development (HTML/CSS/JavaScript); тема урока: сложение чисел из поля ввода, проблема конкатенации строк; ключевые термины: input, value, string, number, + оператор, типовое приведение, parseInt, Number, type coercion, JavaScript, тест, домашнее задание, сертификат."
+ },
+ "075b12b9ec15fe13be8680f5868d51657eca3bde": {
+  "prompt": "Question: Как сделать на сайте игру, где компьютер загадывает число?",
+  "answer": "Трек: Web development (HTML/CSS/JavaScript); тема урока: создание игры «Угадай число» на сайте; ключевые термины: JavaScript, random, prompt, input, button, event listener, DOM‑манипуляции, проверка ответа, генерация числа, интерактивный элемент, тестовое задание, домашнее задание, сертификат."
+ },
+ "1bf0822f763026ce63495ccacd52f00bce5d627a": {
+  "prompt": "Question: JavaScript та егер-онда шартын калай жазамын?",
+  "answer": "Web development (JavaScript) – lesson on if‑else шартын жазу, JavaScript if else оператор, шартты оператор синтаксис, if, else, шарт, код, тапсырма, үйрену."
+ },
+ "81c440847c962e61c4f8bd9a0cd5d34ac387bd2c": {
+  "prompt": "Question: How do I show a random fact from a list when a button is clicked?",
+  "answer": "Web development track – JavaScript lesson on button click events and random selection: “How to display a random fact from an array/list when a button is clicked using event listeners, Math.random, DOM manipulation (innerHTML/textContent), functions, and click handlers.”"
+ },
+ "51e7f6f18e09814b81f44f5f76e0903b724dd8b5": {
+  "prompt": "Question: Что делать, когда кнопка «Следующий» дошла до конца списка?",
+  "answer": "Web development track – lesson on handling pagination or list navigation in JavaScript; keywords: кнопка «Следующий», конец списка, pagination, массив, массивы, обработка событий, отключение кнопки, переход к последнему элементу, цикл, wrap‑around, проверка индекса, условие, UI/UX, тест, домашнее задание, сертификат."
+ },
+ "15af95f119a2534ec0fe076c80c3692745bb0b3b": {
+  "prompt": "Question: Как правильно спросить ИИ, почему мой код не работает?",
+  "answer": "AI creativity track, lesson on формулирование запросов к ИИ для отладки кода, ключевые термины: запрос, промпт, ИИ, код, ошибка, почему не работает, как спросить, отладка, подсказки, тест, домашнее задание, сертификат."
+ },
+ "5b07c2599167762e733375c3557713eb019c58ff": {
+  "prompt": "Question: ЖИ ұсынған өзгерісті түсінбесем, оны кодқа қосу керек пе?",
+  "answer": "AI creativity track, lesson on interpreting and implementing AI (ЖИ) suggested changes in code, keywords: ЖИ, өзгеріс, түсіну, кодқа қосу, test, homework, certificate."
+ },
+ "7d041265f4070293232f052d4de4c7f7e3636ee5": {
+  "prompt": "Question: Что написать в README финального проекта сайта?",
+  "answer": "Web development track, lesson on creating a README for the final website project; keywords: README, final project, site, documentation, project description, GitHub, instructions, overview, guide, project summary."
+ },
+ "ddaaa983cc92d924d5eacbbfd39786116dffbc35": {
+  "prompt": "Question: Сколько минут выступает ученик на защите сайта?",
+  "answer": "Web development track, lesson on site presentation defense: сколько минут выступает ученик на защите сайта, время выступления, защита проекта, презентация сайта, продолжительность защиты, тест, домашнее задание, сертификат."
+ },
+ "ff534a621ec67c3698c6c24e28d2b53dd9325a4d": {
+  "prompt": "Question: How many pages must the final website have?",
+  "answer": "Web development track, final project lesson: “How many pages must the final website have?” – keywords: final website, page count, project requirements, assignment, homework, certificate."
+ },
+ "367b0166e7c02df20d2bde7c069ee452d1e1dd08": {
+  "prompt": "Question: Веб-әзірлеу бағытында сертификат алу үшін не керек?",
+  "answer": "Веб-әзірлеу бағыты, сертификат алу талаптары: сертификат, талаптар, курс аяқтау, тест, үй тапсырмасы, бағалау, сертификат алу шарттары."
+ },
+ "07e191b6998cadb25df2e6c43d22ff0a10970e26": {
+  "prompt": "Question: С какого возраста ребёнку подходит Game Dev?",
+  "answer": "Game Dev track, возраст ребёнка, подходящий возраст, рекомендации, возрастные ограничения, начальный уровень, вводный курс, Scratch, детская программа."
+ },
+ "0526522690faa724c9a600d19df22458e8753cfd": {
+  "prompt": "Question: Why does the game development track use Scratch instead of real code?",
+  "answer": "Track: Game Development in Scratch; Topic: Rationale for using Scratch versus text-based programming; Keywords: Scratch, visual blocks, drag‑and‑drop, real code, programming language, learning objectives, curriculum choice, beginner-friendly, coding concepts, educational design."
+ },
+ "cd70b7c1b37f1f49b8299da57ae902ff91fd7d4e": {
+  "prompt": "Question: какую игру делают на самом первом уроке скретча",
+  "answer": "Трек: Game Dev в Scratch; тема урока: первый проект в Scratch, создание простой игры; ключевые термины: «первый урок», «создание игры», «Scratch», «проект», «урок», «инструкция», «задание», «домашнее задание», «тест», «сертификат», синонимы: «начальная игра», «первая игра», «проект урока 1»."
+ },
+ "d66737594d84b7f9772de282faf23126b231ce9a": {
+  "prompt": "Question: Scratch-та алғашқы ойынды қалай жасаймын?",
+  "answer": "Scratch-та алғашқы ойынды жасау, Game Dev (Scratch) трегі, тақырып: алғашқы ойын құру, кілт сөздер: Scratch, ойын, блоктар, спрайттар, оқиғалар, скрипттер, тест, үй тапсырмасы, сертификат."
+ },
+ "db4242496a8461bef9d4dd6a9186bd3625393f9d": {
+  "prompt": "Question: Как сделать, чтобы персонаж не убегал за край экрана?",
+  "answer": "Game Dev (Scratch) – урок по ограничению перемещения персонажа, как не дать спрайту выйти за край экрана; ключевые термины: границы, край экрана, блок «if on edge», «bounce», «stop», «контроль границ», «условие», «скрипт», «тест», «домашнее задание», «сертификат»."
+ },
+ "12e7b25dc76a7a91a6bbafbca1f486fd80febc15": {
+  "prompt": "Question: What are the x and y limits of the Scratch stage?",
+  "answer": "Game Dev in Scratch: lesson on stage dimensions and coordinate system, focusing on x‑axis and y‑axis limits, stage size, sprite positioning boundaries, coordinate limits, stage coordinates, stage boundaries."
+ },
+ "d760182523e2331f429f2254639737ea60500a64": {
+  "prompt": "Question: Как нарисовать своего героя для игры с помощью нейросети?",
+  "answer": "AI‑креативность: Как создать персонажа для игры с помощью нейросети — генерация изображения, подбор prompt, настройка параметров, примеры работ, тестовое задание, домашнее задание, получение сертификата."
+ },
+ "64ec0ee84b63d216cd1bb613617b0130dabb947e": {
+  "prompt": "Question: Ойынга оз кейипкеримди ЖИ мен калай жасаймын?",
+  "answer": "Track: AI creativity; Lesson topic: Creating custom game characters using artificial intelligence; Key terms: character generation, AI art, prompt engineering, image synthesis, export to game, integration, tutorial, homework, certificate; Synonyms: AI‑generated avatar, AI‑driven character design, AI‑based sprite creation."
+ },
+ "dad71abc07b206c8c9303752bc83769e55e935bd": {
+  "prompt": "Question: Почему касание предмета не срабатывает без блока «всегда»?",
+  "answer": "Трек: Game Dev в Scratch; тема урока: обработка касаний и блок «всегда»; ключевые термины: касание предмета, блок «всегда», блок «если», событие «когда», сенсор «touching», скрипт, условие, тест, домашнее задание, сертификат, синтаксис Scratch."
+ },
+ "cadca578992c4ed1d74a0987b35f2e9c4b8cd5d3": {
+  "prompt": "Question: How do I make an item disappear when the player touches it?",
+  "answer": "Game Dev (Scratch) – lesson on collision detection and hiding sprites: “how to make an item disappear when the player touches it” – keywords: hide, when touching, if touching, sprite, item, collision, sensing blocks, control blocks, broadcast, event, test, homework, certificate."
+ },
+ "607c304be8a1d0225038009edd0ee5be9768d0e3": {
+  "prompt": "Question: Как добавить в игру счёт и таймер?",
+  "answer": "Игровая разработка в Scratch: как добавить в игру счёт и таймер, используя переменные, блоки «изменить переменную», «ждать», «если», «событие», с примерами тестов, домашнего задания и получения сертификата."
+ },
+ "75cb0391029dcb019c5a7cafde1025cdfa8fd8fd": {
+  "prompt": "Question: счет не обнуляется при новой игре продолжаеться со старого",
+  "answer": "Трек: Game Dev в Scratch; тема урока: сброс счёта/переменной при начале новой игры; ключевые термины: переменная счёт, обнуление, «when green flag clicked», инициализация, старт игры, «reset score», «new game», «начало игры», «обновление переменной», «начальное значение»."
+ },
+ "ba86b94f0363d1a1ec8c7a0796f18b0c790d4fca": {
+  "prompt": "Question: Ойында ұпайды қалай санаймын?",
+  "answer": "Ойында ұпайды қалай санаймын? – Game Dev (Scratch) трегі, ұпайды есептеу (score) сабағы, кілт сөздер: ұпай, санау, score, variable, блок, \"change score by\", \"when green flag clicked\", \"if\", тест, үй тапсырмасы, сертификат."
+ },
+ "47c52c23de02988410095878db571c24ba514a3f": {
+  "prompt": "Question: When do students choose the world for their game?",
+  "answer": "Game Dev (Scratch) – lesson on world/level selection in a game, focusing on choosing the world/backdrop for the game (stage, level design, world picker, scene selection), including related tags like “world”, “level”, “stage”, “backdrop”, “sprite”, “game flow”, “choose world”, “level selection”, plus typical lesson elements such as prompts, blocks, homework, test, certificate."
+ },
+ "98e437c06a724690f7c2756efb2783872e7c1a37": {
+  "prompt": "Question: Как сделать врага, который сам ходит туда-сюда?",
+  "answer": "Трек: Game Dev в Scratch; тема урока: создание врага, который автоматически перемещается туда‑сюда; ключевые термины: враг, спрайт, движение, автоматическое перемещение, «вперед‑назад», «повторять», «вечно», «скользить», «изменить направление», «блок управления», «блок движения», «скрипт», «тест», «домашнее задание», «сертификат», синонимы: противник, автоматический ход, патрулирование, колебание."
+ },
+ "7eda18857039af56a17a235d7bf4785b1b46e6b1": {
+  "prompt": "Question: Скретчте жау калай жасаймын?",
+  "answer": "Scratch ойын жасаудың жолы, Scratch трегі, жауап (жау) жасау, блоктар, скрипт, жобаны аяқтау, тест, үй тапсырмасы, сертификат."
+ },
+ "4fb0d06d784ec66ceb432ca7bdfcf36a869191ed": {
+  "prompt": "Question: How do I stop the player from losing all three lives at once?",
+  "answer": "Game Dev (Scratch) – troubleshooting player lives loss; lesson on managing lives/health variables, collision detection and conditional scripts to prevent the player from losing all three lives at once; keywords: lives, health, player, lose, variable, if‑else, broadcast, game over, reset, death, counter."
+ },
+ "871693074e2d84c3374861b0dbeea59bd68608c2": {
+  "prompt": "Question: Как сделать экран «Игра окончена»?",
+  "answer": "Трек: Game Dev в Scratch; тема урока: создание экрана «Игра окончена»; ключевые термины: экран, «Game Over», спрайт, фон, broadcast, событие «when I receive», показать/скрыть, скрипт, условие, проверка, тестовое задание, домашнее задание, сертификат."
+ },
+ "f3738a827a7ec18b46af8a50568a48d2145f378f": {
+  "prompt": "Question: На какую громкость ставить фоновую музыку в игре?",
+  "answer": "Трек: Game Dev в Scratch; тема урока: настройка громкости фоновой музыки в игре; ключевые термины: громкость, фоновая музыка, звук, уровень звука, volume, audio, блоки Scratch «set volume to», «change volume by», «play sound», «sound settings», «audio control», «регулировка звука», «настройка аудио», «тест», «домашнее задание», «сертификат»."
+ },
+ "b582260401087bd037433cc3d328106fcdbb365c": {
+  "prompt": "Question: Ойынға дыбыстар қалай қосамын?",
+  "answer": "Ойынға дыбыстар қалай қосамын? – Game Dev (Scratch) трегі, дыбыстарды қосу (play sound) тақырыбы, кілт сөздер: дыбыстар, Scratch, блоктар, “play sound”, “when flag clicked”, тест, үй тапсырмасы, сертификат."
+ },
+ "07152f8a2d4df1695a5cbf08bce250d3a9d1da8c": {
+  "prompt": "Question: Как сделать, чтобы персонаж шевелился, когда идёт?",
+  "answer": "Трек: Game Dev в Scratch; тема урока: анимация движения персонажа; ключевые термины: персонаж, шевелится, движение, скрипты, блоки «when flag clicked», «forever», «move», «next costume», «if», «touching», «animation», «costume change», «test», «домашнее задание», «сертификат»."
+ },
+ "5d509615bc7ad5ccb6a39aae51849a8515eae11c": {
+  "prompt": "Question: Why does my sprite walk upside down when it turns left?",
+  "answer": "Game Dev in Scratch: troubleshooting sprite movement – why does my sprite walk upside down when it turns left? (keywords: sprite, walk, upside down, turn left, rotation, direction, facing, costume, motion blocks, orientation, flip, invert, script, test, homework)."
+ },
+ "4d27a83694b464311bfa987d1048e963845e4a78": {
+  "prompt": "Question: Как перейти на второй уровень в Scratch?",
+  "answer": "Game Dev in Scratch: как перейти на второй уровень в Scratch, переход на уровень 2, продвижение по уровням, управление уровнями, переход между уровнями, уровень 2 в проекте Scratch."
+ },
+ "45b947c92db95e7ec929a880f0ce9ba61233240e": {
+  "prompt": "Question: What are broadcast messages used for in Scratch?",
+  "answer": "Game Dev in Scratch – lesson on broadcast messages (using “broadcast”/“when I receive” blocks for sprite communication), key terms: broadcast, message, event, signal, send broadcast, when I receive, test, homework, certificate."
+ },
+ "9311a0220a8f18415724affd42546c2028417764": {
+  "prompt": "Question: Сколько баллов нужно для зачёта мини-проекта игры на два уровня?",
+  "answer": "Game Dev (Scratch) — мини‑проект игры на два уровня: сколько баллов требуется для зачёта, критерии оценки, тест/домашнее задание, требования к сертификату и связанные теги (баллы, оценка, проект, уровни, прохождение)."
+ },
+ "7827174e047146d68bc7a89d008b55589ec7ebd2": {
+  "prompt": "Question: Как сделать в игре стартовое меню с кнопкой «Играть»?",
+  "answer": "Game Dev (Scratch) – урок по созданию стартового меню с кнопкой «Играть»: стартовое меню, кнопка Играть, спрайт, событие «when this sprite clicked», broadcast, переключение сцен, интерфейс, скрипты, блоки управления, тест, домашнее задание, сертификат."
+ },
+ "d0b8562806d2ab617038806f4545a727b0d35b59": {
+  "prompt": "Question: Ойынга бастапкы мазир калай жасаймын?",
+  "answer": "Ойынның бастапқы деңгейіндегі (бастапқы) лабиринт (maze) қалай жасауға болады? – Game Dev (Scratch) трегі, тақырып: лабиринт құру, кілт сөздер: Scratch блоктары, спрайт, скрипт, деңгей дизайны, бастау, тест, үй тапсырмасы, сертификат."
+ },
+ "b11757bd2f24907856aa3db3bf17e916ee9d9a61": {
+  "prompt": "Question: Как понять, не слишком ли сложная моя игра?",
+  "answer": "Game Dev (Scratch) — оценка сложности игры, тестирование и балансирование уровня; ключевые термины: сложность, тест, проверка, баланс, уровень, оценка, обратная связь, домашнее задание, сертификат."
+ },
+ "ec37703a9126c70d389eb891f079061899783567": {
+  "prompt": "Question: How many testers should play my game for the balance homework?",
+  "answer": "Track: Game Dev in Scratch; Lesson topic: Balance testing homework; Key terms: testers, playtest, balance, homework, test, number of players, evaluation, gameplay testing, assignment, certificate. Query: \"Game Dev Scratch balance homework: how many testers should play my game for the balance test assignment?\""
+ },
+ "035ac48bc39ab61bceac49e933a3d29d32cc3d55": {
+  "prompt": "Question: Как с помощью ИИ придумать новую механику для игры?",
+  "answer": "Трек: AI‑креативность; тема урока: создание новой игровой механики с помощью ИИ; ключевые термины: ИИ, генерация идей, промпт, креативный процесс, механика игры, тест, домашнее задание, сертификат, синтез концепций."
+ },
+ "a95f07fd5a61d3e124f718121f6e69803a2bd464": {
+  "prompt": "Question: How can AI help me come up with a name for my game?",
+  "answer": "AI Creativity track – lesson on using AI to generate game titles, covering prompts, brainstorming, name generation techniques, AI tools, creative naming exercises, homework assignment, and certification keywords."
+ },
+ "4931c0415e9b9fa31677537b78d15a0f7e88c084": {
+  "prompt": "Question: Что такое метод трёх вопросов при поиске багов?",
+  "answer": "Трек: Web development; тема урока: метод трёх вопросов при поиске багов; ключевые термины: метод, три вопроса, поиск багов, отладка, тестирование, баг‑репорт, QA, диагностика, исправление ошибок, проверка кода."
+ },
+ "9b574848cdfe3ddbc31604bfc668e310ca2ba9c0": {
+  "prompt": "Question: Ойындағы қатені қалай тауып, түзетемін?",
+  "answer": "Ойындағы қатені (баг, ақауды) қалай тауып, түзетуге (жөндеуге) болады? – Scratch ойын әзірлеу трегі, қателерді анықтау және түзету сабағы, кілт сөздер: қате, ақау, баг, дебаг, тест, үй тапсырмасы, сертификат, синапс, блоктар, логика."
+ },
+ "e14761f92a8f0d8a8d8581d5ed442c72c364e62d": {
+  "prompt": "Question: игра глючит как найти причину а не тыкать наугад",
+  "answer": "Игра глючит: как найти причину ошибки в Scratch (отладка, поиск бага, тестирование, домашнее задание, сертификат), синонимы — глюк, баг, сбой, неисправность."
+ },
+ "40f15459f7696268edd8042a80ccc7c06076914c": {
+  "prompt": "Question: Сколько уровней должно быть в финальной игре?",
+  "answer": "Трек: Game Dev в Scratch; тема урока: количество уровней в финальной игре; ключевые термины: уровни, финальная игра, количество уровней, тест, задание, домашнее задание, сертификат, количество, уровней в игре."
+ },
+ "e3d289fe19265d4c578d3c215e65c98b25086c4b": {
+  "prompt": "Question: How long does each student present at the game showcase?",
+  "answer": "Game Dev track – lesson on game showcase presentation: “presentation duration”, “student showcase time”, “game demo schedule”, “time limit per student”, “showcase event timing”, “presentation guidelines”."
+ },
+ "52e81023e647fa14b3838055661bd83a7b18ba86": {
+  "prompt": "Question: Для какого возраста трек AI-творчество?",
+  "answer": "Трек: AI‑творчество; возрастная группа; ключевые термины: возраст, целевая аудитория, возрастные категории, возрастные рекомендации, возрастные ограничения, возрастные группы."
+ },
+ "31a16b11d6d1408129b7ec003536c8b6b8a18efd": {
+  "prompt": "Question: ЖИ шығармашылығы бағыты қанша сабақтан тұрады?",
+  "answer": "AI шығармашылығы бағытының жалпы сабақ саны, сабақтар саны, курс құрылымы, сертификат алу шарттары."
+ },
+ "def9df000660d5cec0e42579bda875fd4b0fa157": {
+  "prompt": "Question: Which track is the starting track of the school?",
+  "answer": "Track: introductory/overview, Lesson topic: school’s starting track or introductory curriculum, Key terms: “starting track”, “introductory track”, “beginner course”, “overview”, “curriculum”, “enrollment”, “certificate”, synonyms: “first track”, “initial program”, “foundation track”."
+ },
+ "173f81fc0ddbeca56d9a91ce9f75b449bffba37b": {
+  "prompt": "Question: Can I ask the AI to rewrite its story to make it funnier?",
+  "answer": "AI Creativity track – lesson on prompting AI to rewrite a story for humor; keywords: AI, prompt, rewrite, story, funny, humor, creative writing, test, homework, certificate."
+ },
+ "ce13f472233ac313d07534eb87ee2b34c0e91e41": {
+  "prompt": "Question: Что ребёнок делает на самом первом занятии с ИИ?",
+  "answer": "AI creativity track, первый урок с ИИ – вводное занятие, знакомство с искусственным интеллектом, базовые понятия, первые запросы (prompt), простые тесты, домашнее задание, получение сертификата."
+ },
+ "a3c863682454c5d7b260e9bcb4b5780b4e05c80b": {
+  "prompt": "Question: What are the four parts of a good prompt?",
+  "answer": "AI creativity track – lesson on “Four parts of a good prompt” – keywords: prompt structure, prompt components, prompt design, prompt guidelines, prompt elements, prompt building, prompt creation, prompt tips, prompt exercise, homework, test, certificate."
+ },
+ "22d53b9a33a79205464c88cab1f251802850d9ec": {
+  "prompt": "Question: Жаксы сурау калай курастырылады?",
+  "answer": "AI creativity track, lesson on “How to construct a good question/prompt”, keywords: prompt, question formulation, effective questioning, query design, homework, test, certificate, synonyms: ask well, build strong query, create clear prompt."
+ },
+ "b213333146806771d880f2a6985759be8bb46335": {
+  "prompt": "Question: Как описать картинку, чтобы ИИ нарисовал именно то, что я хочу?",
+  "answer": "AI‑креативность: как правильно формировать запрос‑промпт для генерации изображения ИИ, ключевые термины – prompt, описание, ключевые слова, детали, стиль, параметры, примеры, тестовое задание, домашнее задание, сертификат."
+ },
+ "56a5a598e8930691297ba1d7337d37a6c879e46f": {
+  "prompt": "Question: Как сделать несколько картинок в одном стиле, как из одной книжки?",
+  "answer": "Веб‑разработка: как создать несколько изображений в едином стиле, как иллюстрации из одной книги; ключевые термины — CSS‑стили, единый визуальный стиль, графика, фильтры, SVG, спрайты, дизайн‑консистентность, адаптивные изображения, урок по стилизации картинок."
+ },
+ "ca05854c5865415859a364231c384c157ceda7f8": {
+  "prompt": "Question: Бір стильдегі үш суретті қалай жасаймын?",
+  "answer": "Web development track – lesson on creating three images with a consistent style; keywords: HTML, CSS, image layout, classes, styling, responsive design, grid/flexbox, tutorial, example, homework, certificate."
+ },
+ "71c40ee7c9020eb21d2a2052b3599c973bf4d78a": {
+  "prompt": "Question: Как придумать своего героя: имя, характер, внешность?",
+  "answer": "Трек: Game Dev в Scratch; тема урока: создание персонажа (имя, характер, внешность); ключевые термины: персонаж, имя героя, характер героя, внешний вид, дизайн персонажа, блоки создания, задания, тест, домашнее задание, сертификат."
+ },
+ "7f650e1e08aa28a2462225473208fc5446fb092e": {
+  "prompt": "Question: What goes on a character card?",
+  "answer": "Game Dev in Scratch – lesson on designing a character card, covering sprite attributes, costumes, variables, card template layout, properties, tags like “character card”, “sprite details”, “costume design”, “attributes”, “card template”, “homework”, “test”, “certificate”."
+ },
+ "5c7c4cae6f1984c67c8af38397c38ac4c965d9fb": {
+  "prompt": "Question: Кейіпкерім әр суретте басқаша шығады, не істеймін?",
+  "answer": "Track: Game Dev in Scratch; Lesson topic: sprite costumes and appearance consistency; Key terms: sprite, costume, \"switch costume\", \"next costume\", looks blocks, \"change costume\", \"costume number\", \"duplicate costume\", \"fix costume\", \"character appearance\", \"image variation\", \"test\", \"homework\", \"certificate\". Rewrite query: \"Кейіпкерім әр суретте басқаша шығады, не істеймін? – Scratch ойын жасауда спрайттың киімдерін (costume) тұрақты ету, «switch costume», «next costume», «change costume» блоктарын қалай дұрыс қолдану, киімдерді қайталау немесе түзету бойынша нұсқаулық.\""
+ },
+ "766f0941a91a2785dc011555f5b42e2f8211423c": {
+  "prompt": "Question: герой на каждой картинке выходит разный как сделать одинаковым",
+  "answer": "Трек: Game Dev в Scratch; тема урока: одинаковый герой на всех кадрах/картинках; ключевые термины: спрайт, костюм, блоки «switch costume», «next costume», «set costume to», «изменить образ», «одинаковый персонаж», «повторять», «картинка», «анимация», «тест», «домашнее задание», «сертификат»."
+ },
+ "e0a34e9659c7c253c765f93415ce4da2e95f41b5": {
+  "prompt": "Question: Из каких пяти частей состоит история?",
+  "answer": "Game Dev in Scratch; тема урока «Структура истории: из каких пяти частей состоит история»; ключевые термины: части истории, сюжетные элементы, пять частей, структура сюжета, сюжетные блоки, тест, домашнее задание, сертификат."
+ },
+ "68df01e0db63fbc378f86cbb87457f275ca74ffc": {
+  "prompt": "Question: Why does a story need a problem for the hero?",
+  "answer": "Track: AI creativity – Lesson on narrative structure and conflict; query: “story problem hero conflict narrative arc lesson tags: story, problem, hero, conflict, plot, narrative structure, storytelling, homework, test, certificate”."
+ },
+ "6e0e3083c57030bf2c45de6c752d997f7b8ebfdb": {
+  "prompt": "Question: Сколько кадров должно быть в комиксе?",
+  "answer": "Трек: Game Dev в Scratch; тема урока: «Создание комикса», ключевые термины: количество кадров, кадры в комиксе, количество панелей, количество сцен, количество фреймов, задание, тест, домашнее задание, сертификат, синонимы: панель, сцена, фрейм."
+ },
+ "7b3adf348929d54b13edd5d11368b91dc6fa6c8d": {
+  "prompt": "Question: Комиксты калай жасаймыз?",
+  "answer": "Game Dev in Scratch – lesson on “Creating comics” (how to make comics), keywords: sprites, costumes, broadcast messages, scripts, dialogues, storyboard, blocks, test, homework, certificate."
+ },
+ "b24b341ff2a8a35e53810f5a563d93676c89ef1b": {
+  "prompt": "Question: Как подобрать голос для своего персонажа?",
+  "answer": "Трек: Game Dev в Scratch; тема урока: подбор и настройка голоса персонажа; ключевые термины: голос, персонаж, звук, блок «записать звук», «воспроизвести звук», «настройка громкости», «тест», «домашнее задание», «сертификат», синонимы: озвучивание, аудиоэффекты, голосовой модуль."
+ },
+ "91c3c7949914860fe839f9031f8e1e3186594e05": {
+  "prompt": "Question: Should a big bear and a small bird have different voices?",
+  "answer": "Track: Game Dev in Scratch; Lesson topic: assigning distinct voice/audio clips to different sprites (big bear vs. small bird); Key terms: sprites, sounds, voice variation, audio blocks, “when green flag clicked”, “play sound until done”, “broadcast”, “costumes”, “test”, “homework”, “certificate”, synonyms: character voices, sound effects, audio cues."
+ },
+ "261642164e378ed854181a117466917342762518": {
+  "prompt": "Question: Как подобрать музыку под настроение сцены?",
+  "answer": "Трек: Game Dev в Scratch; тема урока: подбор музыки под настроение сцены; ключевые термины: музыка, настроение, сцена, аудио, звуковой фон, подбор, звуковые эффекты, теги, блоки, тест, домашнее задание, сертификат."
+ },
+ "2dd7db06eb1c3dfc0403d94045df7810bf302743": {
+  "prompt": "Question: Әңгімеме музыканы қалай таңдаймын?",
+  "answer": "Game Development (Scratch) – lesson on how to choose music for a story; keywords: музыка, дыбыс, таңдау, “play sound” блок, “when flag clicked”, “choose music” prompt, тест, үй тапсырмасы, сертификат."
+ },
+ "2a2b2aa83ee461c29d0e1511aeb2063e5fb1357d": {
+  "prompt": "Question: Как сделать из картинки короткое видео?",
+  "answer": "AI creativity track, lesson on creating short videos from images, keywords: image‑to‑video, animation, frames, timeline, rendering, export, video generation, tutorial, homework, certificate."
+ },
+ "30fa43df34eb2efa8ab5ab566f81d30015fb031d": {
+  "prompt": "Question: How can I animate a still picture with AI?",
+  "answer": "Track: AI creativity; Lesson topic: animating a still picture with AI; Key terms: animate, still image, AI animation, generative AI, motion synthesis, video generation, prompt engineering, AI tools, homework, test, certificate."
+ },
+ "0607e10dc41c4d15efa87104106ee7abcdc6f528": {
+  "prompt": "Question: Какие бывают виды ИИ-инструментов?",
+  "answer": "AI creativity track, урок «Виды ИИ‑инструментов», ключевые термины: типы ИИ‑инструментов, классификация, примеры, применение, инструменты машинного обучения, генеративные модели, нейросети, чат‑боты, визуальные генераторы, тест, домашнее задание, сертификат."
+ },
+ "f62d036ba8da0912f84c58ca18097997e9b91b4c": {
+  "prompt": "Question: Видео жасау үшін қандай ЖИ құралын таңдаймын?",
+  "answer": "AI Creativity track – lesson on selecting an AI tool for video creation; keywords: AI tool, video generation, генеративті ИИ, видео жасау, құрал таңдау, AI video editor, AI video generator, таңдау критерийлері, тест, үй тапсырмасы."
+ },
+ "596cb62fd42fbc37440ce26a00343408910a52d2": {
+  "prompt": "Question: How can I tell if a photo was made by AI?",
+  "answer": "AI creativity track – lesson on detecting AI‑generated images: how to identify if a photo was made by AI, using detection methods, authenticity tests, visual cues, and verification tools; tags: AI‑generated, image detection, authenticity test, homework, certificate."
+ },
+ "a2ac1c1b68617993967298f015f1c2312f9b388e": {
+  "prompt": "Question: Суреттi ЖИ жасаганын калай билемин?",
+  "answer": "AI creativity track – lesson on detecting AI‑generated images; keywords: AI‑generated, image detection, deepfake, prompt, test, homework, certificate, how to tell if a picture was created by AI."
+ },
+ "5c79bb002429a5fa2266a15e39bf2d58b42f602d": {
+  "prompt": "Question: как понять что фотка фейк",
+  "answer": "Трек: AI‑креативность; тема урока: определение поддельных изображений (фейковых фото); ключевые термины: фейк, подделка, проверка подлинности, анализ изображения, детекция deepfake, алгоритмы распознавания, тест, домашнее задание, сертификат."
+ },
+ "45524a39afa37694b068494f06f9fcd0062b760c": {
+  "prompt": "Question: Может ли ИИ выдумывать факты и как это проверить?",
+  "answer": "AI‑креативность: ИИ и выдумывание фактов — проверка достоверности (hallucinations), методы тестирования, задания/домашка, сертификат."
+ },
+ "27ef10a041ca724a428b255c34a39ba1e2f41c0f": {
+  "prompt": "Question: How do I check the facts that AI gave me?",
+  "answer": "AI Creativity track – lesson on fact‑checking AI responses; keywords: verify facts, AI output validation, prompt evaluation, test accuracy, homework exercise, certification criteria, synonyms: confirm information, cross‑check data, validate results."
+ },
+ "c63621ad6c80bd847b03905701002ee162f02001": {
+  "prompt": "Question: Как сделать афишу к своей истории?",
+  "answer": "Трек: Web development (HTML/CSS); тема урока: создание афиши к своей истории; ключевые термины: афиша, история, дизайн, макет, HTML‑разметка, CSS‑стили, визуальное оформление, проект, задание, домашнее задание, сертификат, шаблон, адаптивность."
+ },
+ "f1000d169f8c6838ede22f6c68c1e3832c8f0483": {
+  "prompt": "Question: Что происходит на показе работ в конце AI-творчества?",
+  "answer": "AI creativity track, lesson about the final showcase of student projects (показ работ, демонстрация, презентация, финальный проект), including terms like итоговый проект, демонстрация работ, сертификат, домашнее задание, тест, оценка."
+ },
+ "e744bd4347e105b9e763d098c4a699eee32d187a": {
+  "prompt": "Question: How long does each child talk about their project at the final show?",
+  "answer": "Game Dev track – lesson on final project showcase presentation duration, keywords: “final show”, “project presentation”, “talk time”, “child presentation length”, “showcase duration”, “assessment”, “homework”, “certificate”, “presentation guidelines”, “project demo timing”."
+ },
+ "fc6a1d807e4e7439829c11ccd1d4db683c767600": {
+  "prompt": "Question: Что задают на дом в 9 уроке гейм дева?",
+  "answer": "Гейм‑дев (Scratch), 9‑й урок, домашнее задание: запрос о том, какое задание (домашняя работа, тест, проект, упражнение) задают на 9‑м уроке курса гейм‑дева."
+ },
+ "88bb07c7a76e6c4fd97e53ca67c7861926515f8a": {
+  "prompt": "Question: О чём 13-й урок веб-разработки?",
+  "answer": "Веб‑разработка, 13‑й урок: тема урока, ключевые термины (теги, блоки, задания, тест, домашнее задание, сертификат) и их синонимы."
+ },
+ "2973f077891f37bed702b3c375d2bb3be052269c": {
+  "prompt": "Question: AI-шығармашылық 5-сабағында не істейміз?",
+  "answer": "AI шығармашылық трегі, 5‑ші сабақтың мазмұны, іс‑әрекеттері, тапсырмалары, тесті, үй тапсырмасы және сертификатқа қатысты кілт сөздер."
+ },
+ "a5bd08f15ba1b57e8404048fa81c27f0283fcc1c": {
+  "prompt": "Question: What is the homework in lesson 7 of the web track?",
+  "answer": "Web development track, lesson 7 homework, assignment, practice task, exercise, completion requirements, certificate preparation."
+ },
+ "c431d3ff270edba2a7e61985b1248c7901752473": {
+  "prompt": "Question: Какой тест в 4 уроке AI-творчества?",
+  "answer": "AI-творчество, 4‑й урок, тест, проверка знаний, задания, оценка, сертификат."
+ },
+ "09917412004cc71ee73fa948c31a3cc2073f94c2": {
+  "prompt": "Question: What do we build in Game Dev lesson 2?",
+  "answer": "Game Dev track, Lesson 2, building project, project description, what we create, game development activity, lesson objective, assignment, build, construct, develop, create."
+ },
+ "347b53447488622e3bb6523fe6576f8b5014b63d": {
+  "prompt": "Question: Обучение в Urpaq платное?",
+  "answer": "Трек: все направления Urpaq; тема урока: стоимость обучения, платные/бесплатные курсы; ключевые термины: цена, оплата, тариф, подписка, бесплатный доступ, стоимость курса, платный/бесплатный, условия оплаты, сертификат, тесты, домашние задания."
+ },
+ "b96e4a7d641a13955d98ef6b540f964135965987": {
+  "prompt": "Question: How many students are in one group?",
+  "answer": "Track: All tracks (Web development, Game Dev, AI creativity); Lesson topic: group size / class enrollment; Key terms: students, group, count, number of learners, cohort size, class capacity, enrollment numbers, group composition."
+ },
+ "d209620c377040519a514abd0b86709ba423f1fe": {
+  "prompt": "Question: Со скольки лет можно записаться на веб-разработку?",
+  "answer": "Q: веб-разработка возраст минимальный запись на курс с какого возраста, условия поступления, требования к ученикам\nRU: веб‑разработка возраст минимальный запись на курс с какого возраста, условия поступления, требования к ученикам"
+ },
+ "4860ebf58213935d98970b9b75c38d80c3f66d13": {
+  "prompt": "Question: How many lessons out of 18 must be passed to get the web development certificate?",
+  "answer": "Q: web development track certificate requirement lessons out of 18 must be passed how many lessons needed for certification\nRU: сколько уроков из 18 нужно пройти для получения сертификата по веб‑разработке?>"
+ },
+ "f20875e95619b6d09dcf0f6c9546f3a77bde1711": {
+  "prompt": "Question: че делаем на самом первом уроке по сайтам",
+  "answer": "Q: веб-разработка вводный первый урок по созданию сайта что делаем на первом занятии основы HTML CSS знакомство с проектом\nRU: веб-разработка вводный первый урок по созданию сайта что делаем на первом занятии основы HTML CSS знакомство с проектом"
+ },
+ "cd8f21a5d45e2e6dcf2150dd51c8fea8c67725e6": {
+  "prompt": "Question: Веб багытында бiрiншi сабактын уй тапсырмасы кандай?",
+  "answer": "Q: Веб дамыту бірінші сабақ үй тапсырмасы, HTML негіздері, тапсырма сипаттамасы  \nRU: Веб-разработка первый урок домашнее задание, основы HTML, описание задания"
+ },
+ "ef1eb709e3905c7237c9d33698d03a35da1ae408": {
+  "prompt": "Question: Как разбить текст на сайте на разделы, как в настоящей статье?",
+  "answer": "Q: Как разбить текст на сайте на разделы как в статье, использовать теги section article заголовки h1‑h6, якорные ссылки, оглавление, стили CSS для разделов, навигация по странице, структура контента в веб‑разработке  \nRU: Как разбить текст на сайте на разделы как в статье, использовать теги section, article, заголовки h1‑h6, якорные ссылки, оглавление, стили CSS для разделов, навигацию по странице, структуру контента."
+ },
+ "da278df1c8ca0dce51f24ed60dc99bd688f7c5ce": {
+  "prompt": "Question: How do I split my page into sections with subheadings?",
+  "answer": "Q: split page into sections with subheadings HTML CSS layout sections headings tutorial  \nRU: как разделить страницу на секции с подзаголовками в HTML и CSS, создание разделов и заголовков, верстка блоков"
+ },
+ "1522815c3de32acd74d83d07ccfca362e9acf412": {
+  "prompt": "Question: Почему на моей странице вместо картинки пустой значок?",
+  "answer": "Q: Почему на моей странице вместо картинки пустой значок? – веб‑разработка, HTML/CSS, проблема с отображением изображения, тег <img>, атрибут src, путь к файлу, относительный и абсолютный путь, расширение файла, alt‑текст, ошибка загрузки, пустой значок, не найдено изображение\nRU: Почему на моей странице вместо картинки пустой значок? – веб‑разработка, HTML/CSS, проблема с отображением изображения, тег <img>, атрибут src, путь к файлу, относительный и абсолютный путь, расширение файла, alt‑текст, ошибка загрузки, пустой значок, не найдено изображение"
+ },
+ "c1ab45fdf82e9871ce6c7173b5276ebbedcbfefb": {
+  "prompt": "Question: Екі бетті сілтеме арқылы қалай байланыстырамын?",
+  "answer": "Q: Web development, HTML, екі бетті сілтеме арқылы байланыстыру, <a> тегі, href атрибуты, беттер арасындағы навигация, сілтеме жасау, гиперсілтеме\nRU: Веб-разработка, HTML, как связать две страницы с помощью ссылки, тег <a>, атрибут href, навигация между страницами, создание гиперссылки."
+ },
+ "64bb9349fca2cc93ef1422a687105c6aa3966ea2": {
+  "prompt": "Question: Как подключить CSS и поменять цвет фона страницы?",
+  "answer": "Q: веб-разработка подключение CSS файл изменение цвета фона страницы стилизация HTML элемент background-color\nRU: веб-разработка подключение CSS изменение цвета фона страницы стилизация background-color HTML CSS guide"
+ },
+ "9c9f9580f17387fdcad9e68ece4a717dc8eb9d95": {
+  "prompt": "Question: How can AI help me choose a color palette for my website?",
+  "answer": "Q: AI creativity track, lesson on using artificial intelligence for design, how AI can generate or suggest color palettes for website design, keywords: AI color palette generation, machine learning color selection, neural network design tools, automated color scheme recommendation, creative AI tools for web design\nRU: Трек AI‑креативность, урок по использованию искусственного интеллекта в дизайне, как AI может генерировать или предлагать цветовые палитры для веб‑сайта, ключевые слова: генерация цветовых палитр ИИ, подбор цветов машинным обучением, нейронные сети в дизайне, автоматические рекомендации цветовых схем, креативные AI‑инструменты для веб‑дизайна"
+ },
+ "11ff3127aaa0130be27550ab2b4551ee827077bd": {
+  "prompt": "Question: Google Fonts шрифтын сайтка калай косамын?",
+  "answer": "Q: Web-razrabotka, Google Fonts shriftin saytka qoshu, shriftti qoshu, @font-face, head te link, CSS import, shriftti styl'de qoldanu  \nRU: Веб-разработка, как подключить шрифт Google Fonts к сайту, подключение шрифтов, @font-face, ссылка в head, импорт CSS, использование шрифта в стиле."
+ },
+ "39d0936cb1b2a20e3ccfc020cba61f032dbcd73a": {
+  "prompt": "Question: Чем отличаются padding и margin?",
+  "answer": "Q: Web development, CSS, различия между padding и margin, свойства отступов, внутренний отступ, внешний отступ, box model, как работают padding и margin, примеры использования  \nRU: веб-разработка, CSS, различия padding и margin, свойства отступов, внутренний отступ, внешний отступ, модель коробки, как работают padding и margin, примеры применения"
+ },
+ "bfbfa98b327912cc25b818777def9e7c10859078": {
+  "prompt": "Question: как сделать карточку с тенью и скруглеными углами",
+  "answer": "Q: как сделать карточку с тенью и скругленными углами в HTML/CSS, box-shadow, border-radius, стилизация карточки, пример кода\nRU: как создать карточку с тенью и скругленными углами в HTML и CSS, использовать свойства box-shadow и border-radius, пример оформления карточки"
+ },
+ "9478cedf82b4d4d15129c71335c62b4d7d19df38": {
+  "prompt": "Question: Карточкаға көлеңке мен дөңгелек бұрыштарды қалай жасаймын?",
+  "answer": "Q: Web development, CSS, карточкаға көлеңке (box‑shadow) және дөңгелек бұрыш (border‑radius) қалай қосу, стильдер, қасиеттер, мысалдар  \nRU: Веб‑разработка, CSS, как добавить тень (box‑shadow) и скруглённые углы (border‑radius) к карточке, свойства стилей, примеры"
+ },
+ "ff535efb01b52679a9e07307d642127675c78c1d": {
+  "prompt": "Question: Как выложить сайт, чтобы его могли открыть друзья?",
+  "answer": "Q: веб-разработка размещение сайта публикация сайта как опубликовать сайт чтобы друзья могли открыть, хостинг, загрузка файлов, FTP, GitHub Pages, Netlify, домен, сервер\nRU: веб-разработка размещение сайта публикация сайта как опубликовать сайт чтобы друзья могли открыть, хостинг, загрузка файлов, FTP, GitHub Pages, Netlify, домен, сервер"
+ },
+ "7bd1bb31d8f910c12900cdb98b1a161e84db54cc": {
+  "prompt": "Question: Какие частые ошибки бывают при публикации сайта?",
+  "answer": "Q: Web development, публикация сайта, частые ошибки при публикации, типичные проблемы при загрузке сайта, ошибки хостинга, проблемы с доменом, FTP‑ошибки, деплой, настройка сервера\nRU: Веб‑разработка, публикация сайта, частые ошибки при публикации сайта, типичные проблемы при загрузке сайта, ошибки хостинга, проблемы с доменом, FTP‑ошибки, деплой, настройка сервера"
+ },
+ "65f8db94d2c979e4923f506a3901e7b7c2428eab": {
+  "prompt": "Question: In which lesson do students choose the topic of their final website?",
+  "answer": "Q: Web development track lesson where students select the topic for their final website project, final site topic choice, project planning lesson  \nRU: Урок веб‑разработки, где ученики выбирают тему финального сайта, выбор темы проекта, планирование финального сайта"
+ },
+ "a6086fd234638f35955589dcf53a3ac825bf12dc": {
+  "prompt": "Question: Как сделать таблицу на сайте?",
+  "answer": "Q: создание таблицы в HTML, теги table, tr, td, оформление таблицы CSS, пример кода, адаптивная таблица на сайте  \nRU: создание таблицы в HTML, теги table, tr, td, стилизация таблицы CSS, пример кода, адаптивная таблица на сайте"
+ },
+ "bde33ded017ff2d9ac5e7227a45561e4b60938a5": {
+  "prompt": "Question: What are header, main and footer used for on a page?",
+  "answer": "Q: web development HTML CSS lesson about header main footer purpose sections layout semantics page structure elements header main footer usage\nRU: урок по веб-разработке HTML CSS о назначении элементов header, main, footer, их роли в структуре страницы и семантике разметки"
+ },
+ "736d9487559faca5823d2201195e648b619975f8": {
+  "prompt": "Question: Сайтта тiзiм калай жасаймын?",
+  "answer": "Q: сайт жасау web development тізім жасау HTML ul li CSS стиль қосу қалай  \nRU: создание списка на сайте web development как сделать список HTML ul li добавить стиль CSS"
+ },
+ "eee2d4ae6c2c2cce4e80db96b7f8947ee246b179": {
+  "prompt": "Question: Как поставить логотип слева, а меню справа в шапке сайта?",
+  "answer": "Q: Как разместить логотип слева и меню справа в шапке сайта, HTML CSS позиционирование flexbox grid выравнивание элементов навигации\nRU: Как разместить логотип слева и меню справа в шапке сайта, HTML CSS позиционирование flexbox grid выравнивание элементов навигации"
+ },
+ "30e916bb46fa3286ba18400abe5be5882300ae1b": {
+  "prompt": "Question: What do justify-content and align-items do?",
+  "answer": "Q: CSS Flexbox layout justify-content align-items properties explanation usage examples  \nRU: CSS Flexbox макет свойства justify-content и align-items описание применение примеры"
+ },
+ "922e24de203a05f868f5f0ccc59476fd8cb02368": {
+  "prompt": "Question: Сайт телефонда дұрыс көрінбейді, не істеу керек?",
+  "answer": "Q: telefon ekranynda sayt durys korinbeydi, ne isteu kerek? adaptivti dizayn, media sorau, viewport, CSS, ekran ölshemi, mobil'naâ versiya  \nRU: сайт не отображается правильно на телефоне как исправить адаптивный дизайн медиа запросы viewport CSS экранный размер мобильная версия"
+ },
+ "e40285addb0e42ece9ab7f2040bd55be4d01d7f6": {
+  "prompt": "Question: сайт на телефоне вылазит за край экрана что делать",
+  "answer": "Q: сайт на телефоне вылазит за край экрана что делать, адаптивный дизайн, мобильные устройства, meta viewport, overflow, ширина контейнера, медиа‑запросы, фиксированная ширина, CSS‑решения  \nRU: сайт выходит за пределы экрана мобильного телефона как исправить адаптивный дизайн meta viewport overflow ширина контейнера медиа‑запросы CSS решения"
+ },
+ "7a1a008b41af39a477cb819b691232b188a5a4a6": {
+  "prompt": "Question: Why do I need the meta viewport tag?",
+  "answer": "Q: Web development lesson about meta viewport tag importance, responsive design, mobile view, viewport meta element, why use it, page scaling, device-width, initial-scale  \nRU: Урок по веб‑разработке о важности тега meta viewport, адаптивном дизайне, мобильном отображении, элементе viewport, зачем использовать, масштабирование страницы, ширина устройства, начальный масштаб"
+ },
+ "3d8909317237813ee5a6f4f8325219bf920c7efc": {
+  "prompt": "Question: Как сделать, чтобы кнопка меняла цвет, когда на неё наводишь мышку?",
+  "answer": "Q: Web development, CSS, как изменить цвет кнопки при наведении мыши, псевдокласс :hover, стили кнопки, изменение фона и текста, переходы, анимация\nRU: веб-разработка CSS как изменить цвет кнопки при наведении мыши псевдокласс :hover стили кнопки изменение фона текста переходы анимация"
+ },
+ "dfde5e5962888114def6f30b4bf1def47452d06c": {
+  "prompt": "Question: How do I make gallery cards lift up smoothly on hover?",
+  "answer": "Q: web development CSS hover effect smooth lift gallery cards transition transform animation on hover  \nRU: веб-разработка CSS эффект наведения плавный подъём карточек галереи переход transform анимация при наведении"
+ },
+ "a1fd38e7fc06de35c93dc372fdd2cb2137d9a4ce": {
+  "prompt": "Question: Сколько баллов нужно, чтобы зачли мини-проект сайт-визитку?",
+  "answer": "Q: мини‑проект сайт‑визитка сколько баллов требуется для зачёта, критерии оценки, проходные баллы, оценивание проекта\nRU: мини‑проект сайт‑визитка сколько баллов нужно для зачёта, критерии оценки, проходные баллы, оценивание проекта"
+ },
+ "e24338e20ce2556fe8844a95631a8e0a85043a41": {
+  "prompt": "Question: What does the mentor write to parents after the two-page business card project?",
+  "answer": "Q: mentor message to parents after two‑page business card project web development lesson HTML CSS assignment feedback  \nRU: сообщение наставника родителям после проекта «двухстраничная визитка» по веб‑разработке (HTML/CSS) — отзыв, рекомендации, оценка."
+ },
+ "bb515e8fdb2bdf6eb45e78e2f2e8775e604939b6": {
+  "prompt": "Question: Как сделать, чтобы при нажатии на кнопку менялся текст на странице?",
+  "answer": "Q: Web development, JavaScript lesson, как изменить текст на странице при нажатии кнопки, обработка событий click, изменение innerHTML, DOM‑манипуляция, динамический контент\nRU: Веб‑разработка, урок JavaScript: как изменить текст на странице при нажатии кнопки, обработка события click, изменение innerHTML, манипуляция DOM, динамический контент"
+ },
+ "c3b1f39ae64aa0d4025256f8f7d67f1f7d0f9ee1": {
+  "prompt": "Question: Консольдегі қызыл қатені түсіну үшін ЖИ-ден қалай сұраймын?",
+  "answer": "Q: AI креативтілік: консольдегі қызыл қатені түсіндіру үшін ЖИ-ге қалай сұрау жіберу керек, қате туралы түсініктеме, диагностика, шешім жолдары  \nRU: ИИ креативность: как задать запрос ИИ для объяснения красной ошибки в консоли, описание ошибки, диагностика, варианты решения"
+ },
+ "f8a97024212f37c8735c89aff632ec95fccaf1c9": {
+  "prompt": "Question: What is addEventListener used for?",
+  "answer": "Q: JavaScript addEventListener usage event handling DOM listeners tutorial  \nRU: JavaScript addEventListener использование обработка событий DOM слушатели урок"
+ },
+ "76a0716b412c7d8fef58bd07297f8bae9b4a1d46": {
+  "prompt": "Question: Как сделать конвертер тенге в доллары на JavaScript?",
+  "answer": "Q: конвертер валют JavaScript курс тенге доллар как реализовать онлайн перевод валюты веб‑страница пример кода\nRU: конвертер валют JavaScript курс тенге доллар как реализовать онлайн перевод валюты веб‑страница пример кода"
+ },
+ "6651061e4da97d036566c7665136b0175ef961cb": {
+  "prompt": "Question: почему число из поля ввода складывается как строка",
+  "answer": "Q: Web development JavaScript ввод значения из поля input складывается как строка конкатенация parseInt Number приведение типов\nRU: Веб-разработка JavaScript ввод значения из поля input складывается как строка конкатенация parseInt Number приведение типов"
+ },
+ "b7aa1a6f0932b698e44918140cb43554f4154894": {
+  "prompt": "Question: Как сделать на сайте игру, где компьютер загадывает число?",
+  "answer": "Q: Как создать игру «Угадай число» на сайте с использованием JavaScript: генерация случайного числа, ввод пользователя, проверка ответа, обновление DOM, обработка событий, HTML‑форма, CSS‑оформление  \nRU: Как создать игру «Угадай число» на сайте с использованием JavaScript: генерация случайного числа, ввод пользователя, проверка ответа, обновление DOM, обработка событий, HTML‑форма, CSS‑оформление"
+ },
+ "8914358dcf8ee7ff298598f154e805f637fb1832": {
+  "prompt": "Question: JavaScript та егер-онда шартын калай жазамын?",
+  "answer": "Q: JavaScript if else шартын қалай жазу, шартты оператор, if else синтаксис, шартты операторлар, Web development сабақтары\nRU: JavaScript условный оператор if else как написать, условный оператор, синтаксис if else, условия в JavaScript, веб‑разработка уроки"
+ },
+ "4b5aa042fc8f45fae3ad5eee9fd46d3adc1c3e0a": {
+  "prompt": "Question: How do I show a random fact from a list when a button is clicked?",
+  "answer": "Q: JavaScript random fact button click event listener array Math.random display list item on click web development lesson  \nRU: JavaScript случайный факт при нажатии кнопки обработчик события массив Math.random вывод элемента списка урок веб‑разработки"
+ },
+ "6bb91ecf46ca641d79093bd3faaeec9a08eb3fc4": {
+  "prompt": "Question: Что делать, когда кнопка «Следующий» дошла до конца списка?",
+  "answer": "Q: Web development pagination кнопка «Следующий» конец списка обработка перехода, отключение, проверка индекса, JavaScript событие next button end of list\nRU: веб‑разработка пагинация кнопка «Следующий» конец списка обработка перехода отключение проверка индекса JavaScript событие next button конец списка"
+ },
+ "7fe269292a4414fbf2f4e5eecb230fce5a51db2f": {
+  "prompt": "Question: Как правильно спросить ИИ, почему мой код не работает?",
+  "answer": "Q: AI creativity track, lesson on prompting AI for code debugging, keywords: как правильно спросить ИИ, почему код не работает, запрос к ИИ, отладка кода, формулировка вопроса, подсказка, исправление ошибок, prompt engineering\nRU: AI creativity, как правильно задать вопрос ИИ о неработающем коде, запрос к ИИ «почему мой код не работает», формулировка запроса, отладка кода, исправление ошибок, подсказка, prompt engineering."
+ },
+ "7a2ec0dddfde7153d9d1e8b44692e8921046e8ee": {
+  "prompt": "Question: ЖИ ұсынған өзгерісті түсінбесем, оны кодқа қосу керек пе?",
+  "answer": "Q: AI креативтілік, кодқа AI ұсынған өзгерісті түсіну, оны енгізу керек пе, шешім қабылдау, нұсқаулық\nRU: ИИ креативность, понимание предложенных ИИ изменений в коде, следует ли внедрять, руководство"
+ },
+ "4d66f8084e23296236bd656e1330d2f63cb5ac0d": {
+  "prompt": "Question: Что написать в README финального проекта сайта?",
+  "answer": "Q: веб-разработка финальный проект сайта README как написать структура содержание рекомендации примеры\nRU: веб-разработка финальный проект сайта README как написать структура содержания рекомендации примеры"
+ },
+ "d25012aef7c6295029ec44e1139418c42e0a7c1d": {
+  "prompt": "Question: Сколько минут выступает ученик на защите сайта?",
+  "answer": "Q: защита сайта ученика время выступления минут презентация проекта веб‑разработка урок  \nRU: защита сайта ученика время выступления минут презентация проекта веб‑разработка урок"
+ },
+ "4547483b61cbad5999d6dd8716657152b8ec52bd": {
+  "prompt": "Question: How many pages must the final website have?",
+  "answer": "Q: Web development lesson website project final website required number of pages layout design count pages needed for the final site  \nRU: Веб‑разработка урок проект сайта сколько страниц должно быть в финальном сайте количество страниц в финальном сайте"
+ },
+ "9e1478ce00e9ef483a43b3d2f905f8f17d7e6a54": {
+  "prompt": "Question: Веб-әзірлеу бағытында сертификат алу үшін не керек?",
+  "answer": "Q: Веб-әзірлеу бағытында сертификат алу үшін қажетті құжаттар, талаптар, онлайн курс аяқтау, портфолио, тестілеу, сертификат алу процесі  \nRU: Что нужно для получения сертификата по направлению веб‑разработки: необходимые документы, требования, завершение онлайн‑курса, портфолио, сдача тестов, процесс получения сертификата"
+ },
+ "0762e43b368cca8245a5c954b5c2fe63e7fd05a0": {
+  "prompt": "Question: С какого возраста ребёнку подходит Game Dev?",
+  "answer": "Q: Game Dev возраст ребёнка подходящий, минимальный возраст для курса Game Development, рекомендации по возрасту, обучение в Scratch  \nRU: Game Dev возраст ребёнка подходящий, минимальный возраст для курса Game Development, рекомендации по возрасту, обучение в Scratch"
+ },
+ "266d7e1f9951bec02bc6853ed31f3813a4a33c0c": {
+  "prompt": "Question: Why does the game development track use Scratch instead of real code?",
+  "answer": "Q: Game development track Scratch why use block-based visual programming instead of text code benefits beginner learning educational reasons  \nRU: Трек разработки игр Scratch почему используется блочный визуальный язык вместо текстового кода преимущества для начинающих обучение"
+ },
+ "a5735d7ce881b1e891e51082f91173b9cde5f172": {
+  "prompt": "Question: какую игру делают на самом первом уроке скретча",
+  "answer": "Q: скретч первый урок игра создать простая игра на первом уроке курса Scratch\nRU: скретч первый урок игра создать простая игра на первом уроке курса Scratch"
+ },
+ "19baefa28a9e60eb970e66cddc5d218ee40e1b0a": {
+  "prompt": "Question: Scratch-та алғашқы ойынды қалай жасаймын?",
+  "answer": "Q: Scratch-та алғашқы ойын қалай жасау, бірінші ойын жобасын құру, спрайттар, скрипттер, қозғалыс, оқиғалар, Scratch бағдарламасы, ойын жасау сабақтары\nRU: Scratch создание первой игры как сделать, урок по созданию первой игры в Scratch, спрайты, скрипты, события, движение, курс по разработке игр в Scratch"
+ },
+ "ce6da81e302da2cc3432f623f832d77f2100bf33": {
+  "prompt": "Question: Как сделать, чтобы персонаж не убегал за край экрана?",
+  "answer": "Q: Game Dev Scratch, как ограничить движение персонажа, чтобы он не выходил за край экрана, проверка координат, границы экрана, условие «если», блок «добавить к», скрипт ограничения движения  \nRU: Game Dev Scratch, как ограничить движение персонажа, чтобы он не выходил за край экрана, проверка координат, границы экрана, условие «если», блок «добавить к», скрипт ограничения движения"
+ },
+ "246e2073eee97177e5c1c4acb117f8550ed7a221": {
+  "prompt": "Question: What are the x and y limits of the Scratch stage?",
+  "answer": "Q: Scratch game development stage limits x and y coordinates stage size boundaries  \nRU: Scratch границы сцены x и y координаты пределы сцены размер"
+ },
+ "a70a85e81e997e52e00c76d60137219b3d414b48": {
+  "prompt": "Question: Как нарисовать своего героя для игры с помощью нейросети?",
+  "answer": "Q: AI creativity, создание персонажа для игры с помощью нейросети, генерация изображения героя, нейросетевые модели, Stable Diffusion, Midjourney, промпты, настройка стиля, искусственный интеллект в геймдизайне\nRU: AI‑креативность, создание персонажа для игры с помощью нейросети, генерация изображения героя, нейросетевые модели (Stable Diffusion, Midjourney), написание промптов, настройка стиля, искусственный интеллект в геймдизайне"
+ },
+ "9291f9d8283f21e9ed5eca6ab261b68c04a882e4": {
+  "prompt": "Question: Ойынга оз кейипкеримди ЖИ мен калай жасаймын?",
+  "answer": "Q: Ойынға өз кейіпкерлерімді ЖИ арқылы қалай жасау, Scratch, жасанды интеллектпен персонаж генерациясы, графика, кодтау  \nRU: Как создать персонажей для игры с помощью ИИ в Scratch, генерация персонажей искусственным интеллектом, графика и программирование"
+ },
+ "b2ba2824b386049fc513afd12ff4e05cec66899a": {
+  "prompt": "Question: Почему касание предмета не срабатывает без блока «всегда»?",
+  "answer": "Q: Почему в Scratch касание предмета не срабатывает без использования блока «всегда» – причины, условия столкновения, проверка касания, цикл постоянного контроля, блок «если» и «когда» в игровом проекте\nRU: Почему в Scratch касание предмета не работает без блока «всегда» – причины, условия столкновения, проверка касания, постоянный цикл, блоки «если», «когда» в проекте игры"
+ },
+ "8306bb32c1b16c339b3319773a6e447b77e054cd": {
+  "prompt": "Question: How do I make an item disappear when the player touches it?",
+  "answer": "Q: Game Development Scratch lesson how to make an item disappear when player sprite touches it, hide sprite on collision, delete object on contact, disappear on touch, Scratch hide block, when touching, remove sprite  \nRU: Урок по разработке игр в Scratch как сделать объект исчезающим при касании игроком, скрыть спрайт при столкновении, удалить объект при контакте, использовать блок hide при касании."
+ },
+ "842093eccc7d2bd2605501bbfdf326b045592d7a": {
+  "prompt": "Question: Как добавить в игру счёт и таймер?",
+  "answer": "Q: Game Development Scratch добавить счёт в игру таймер переменные блоки скрипт отсчёт времени очки  \nRU: Scratch игровой проект добавить счёт и таймер с помощью переменных, блоков «изменить переменную», «таймер», «отсчёт», «очки», «счётчик»"
+ },
+ "44bad183001d54d7e9d0ddc09c1e0a5cd5966d91": {
+  "prompt": "Question: счет не обнуляется при новой игре продолжаеться со старого",
+  "answer": "Q: счет не обнуляется при новой игре Scratch переменные сброс значения при старте игры скрипт \"when green flag clicked\" очистка счета\nRU: счет не обнуляется при новой игре Scratch переменные сброс значения при старте игры скрипт \"when green flag clicked\" очистка счета"
+ },
+ "4cce280b95acd59c25a3e2cb4e30fdbfbd06452f": {
+  "prompt": "Question: Ойында ұпайды қалай санаймын?",
+  "answer": "Q: Scratch ойынында ұпайды санау, балл жүйесі, айнымалы арқылы ұпайды есептеу, скрипт пен бақылау  \nRU: Счёт в игре Scratch, как считать очки, система баллов, переменные для подсчёта очков, скрипт подсчёта"
+ },
+ "b027028f965417cb8e06e0d1444f940869fda324": {
+  "prompt": "Question: When do students choose the world for their game?",
+  "answer": "Q: Game Development Scratch lesson choosing world for game level design world selection\nRU: Урок разработки игр в Scratch выбор мира для игры дизайн уровня выбор мира"
+ },
+ "e5bd36ecd59a018381715eb405f39aacb1e09aa7": {
+  "prompt": "Question: Как сделать врага, который сам ходит туда-сюда?",
+  "answer": "Q: Game Dev Scratch, создание врага, автоматическое движение туда-сюда, скрипт перемещения, цикл, условие, блоки «идти», «повторять», «если», «добавить»  \nRU: Game Dev Scratch, создание врага, автоматическое движение туда-сюда, скрипт перемещения, цикл, условие, блоки «идти», «повторять», «если», «добавить»"
+ },
+ "9b7ac51b7ebfa6bdd59378dc129e040e2e04d71c": {
+  "prompt": "Question: Скретчте жау калай жасаймын?",
+  "answer": "Q: Scratch-те жау қалай жасау, спрайт құру, қозғалыс, код блоктары, ойын объектісі, анимация\nRU: Как создать собаку в Scratch, спрайт, движение, блоки кода, объект игры, анимация"
+ },
+ "17865f8e659f4a1e57efb3bf0ea9091c8d42f8d3": {
+  "prompt": "Question: How do I stop the player from losing all three lives at once?",
+  "answer": "Q: Game Development Scratch tutorial stop player losing all three lives at once life loss condition reset lives single death handling\nRU: Учебник по разработке игр в Scratch как предотвратить одновременную потерю всех трех жизней игроком, условие потери жизни, управление жизнями, отдельная смерть игрока"
+ },
+ "8d2d485778b6609623e523d93d52bfbad0ffde59": {
+  "prompt": "Question: Как сделать экран «Игра окончена»?",
+  "answer": "Q: Game Dev in Scratch, создание экрана «Игра окончена», как оформить финальный экран, вывод текста «Game Over», оформление сцены завершения, добавление спрайта и скриптов для окончания игры, условия завершения, отображение сообщения, настройка фона и кнопки перезапуска\nRU: Game Dev in Scratch, создание экрана «Игра окончена», как оформить финальный экран, вывод текста «Game Over», оформление сцены завершения, добавление спрайта и скриптов для окончания игры, условия завершения, отображение сообщения, настройка фона и кнопки перезапуска"
+ },
+ "d726349c2267c2ba0402fac385e9b3b8e845d494": {
+  "prompt": "Question: На какую громкость ставить фоновую музыку в игре?",
+  "answer": "Q: настройка громкости фоновой музыки в игре Scratch, уровень звука, баланс аудио, параметры звука, как установить громкость фоновой музыки в проекте игры\nRU: настройка громкости фоновой музыки в игре Scratch, уровень звука, баланс аудио, параметры звука, как установить громкость фоновой музыки в проекте игры"
+ },
+ "e8ed00a2290bd276ca9fccfdc3544ab1c19f9b1e": {
+  "prompt": "Question: Ойынға дыбыстар қалай қосамын?",
+  "answer": "Q: Scratch ойынға дыбыстар қалай қосу, дыбыс блоктары, ойынға эффект қосу, дыбысты басқару, скрипт арқылы дыбыс ойнату  \nRU: Как добавить звуки в игру Scratch, звуковые блоки, добавление звуков в игру, управление звуком, воспроизведение звука скриптом"
+ },
+ "2f64e2bb6615f8b0873d3bf08e7d1b9e53845cbb": {
+  "prompt": "Question: Как сделать, чтобы персонаж шевелился, когда идёт?",
+  "answer": "Q: Game Dev Scratch как заставить персонажа шевелиться при ходьбе анимация движения, спрайт, скрипты, события, управление клавишами  \nRU: Game Dev Scratch как заставить персонажа шевелиться при ходьбе анимация движения спрайт скрипты события управление клавишами"
+ },
+ "39246715b741e63b419c118f3f821343d199cf40": {
+  "prompt": "Question: Why does my sprite walk upside down when it turns left?",
+  "answer": "Q: Game Dev Scratch sprite movement upside down when turning left orientation rotation script  \nRU: разработка игр Scratch спрайт движение вверх ногами при повороте влево ориентация вращение скрипт"
+ },
+ "75259dd7a7ceca4fead8ce83ec6f5d41c79944c4": {
+  "prompt": "Question: Как перейти на второй уровень в Scratch?",
+  "answer": "Q: Scratch, переход на второй уровень, как открыть второй уровень, переход к уровню 2, инструкции по уровню в Scratch  \nRU: Scratch, переход на второй уровень, как открыть второй уровень, переход к уровню 2, инструкции по уровню в Scratch"
+ },
+ "6ca6e1e4bb88a14664487c49d3db4f0f03af3613": {
+  "prompt": "Question: What are broadcast messages used for in Scratch?",
+  "answer": "Q: Scratch broadcast messages purpose usage communication between sprites scripts broadcast and receive blocks how to send messages between sprites in Scratch lesson guide  \nRU: Scratch broadcast сообщения назначение использование связь между спрайтами скрипты broadcast и receive блоки как отправлять сообщения между спрайтами в уроке по Scratch"
+ },
+ "d38d89a44ba214489c2f30fc31297d0abc5fdfac": {
+  "prompt": "Question: Сколько баллов нужно для зачёта мини-проекта игры на два уровня?",
+  "answer": "Q: количество баллов для получения зачёта мини‑проекта игры с двумя уровнями в курсе Game Dev Scratch, критерии оценки, требования к баллам\nRU: количество баллов для получения зачёта мини‑проекта игры с двумя уровнями в курсе Game Dev на Scratch, критерии оценки, требования к баллам"
+ },
+ "0e97e5d245e9bd67bbe00d5178f068d2835cddcf": {
+  "prompt": "Question: Как сделать в игре стартовое меню с кнопкой «Играть»?",
+  "answer": "Q: Game Dev Scratch создание стартового меню с кнопкой «Играть», как сделать кнопку запуска игры, спрайт меню, событие при нажатии, переход к игре\nRU: Создание стартового меню в Scratch, кнопка «Играть», как реализовать меню запуска игры, спрайт кнопки, обработка клика, переход к игровой сцене"
+ },
+ "3639d97ee44f869dd5569eb4eb863adc2a964ab8": {
+  "prompt": "Question: Ойынга бастапкы мазир калай жасаймын?",
+  "answer": "Q: Ойынның бастапқы лабиринтін Scratch-та қалай жасау, бастауыш деңгей, лабиринт құрастыру, қозғалыс, спрайт, код жазу, оқиға блоктары  \nRU: Как создать начальный лабиринт в Scratch, начальный уровень, построение лабиринта, движение, спрайт, написание кода, блоки событий"
+ },
+ "00b5e1ef390000528e76b98be87d4c31c3776e2b": {
+  "prompt": "Question: Как понять, не слишком ли сложная моя игра?",
+  "answer": "Q: Как понять, не слишком ли сложная моя игра? – игровой дизайн, оценка сложности, баланс уровней, тестирование игры, подбор сложности, геймплей, уровень сложности, критерии сложности, адаптивность, Scratch, создание игр, геймдизайн для детей  \nRU: Как понять, не слишком ли сложная моя игра? – игровой дизайн, оценка сложности, баланс уровней, тестирование игры, подбор сложности, геймплей, уровень сложности, критерии сложности, адаптивность, Scratch, создание игр, геймдизайн для детей"
+ },
+ "a5c4d20cb425ea31c9fa92812ac947555c81c158": {
+  "prompt": "Question: How many testers should play my game for the balance homework?",
+  "answer": "Q: Game Development Scratch track, lesson on playtesting and game balance, how many testers needed for balance homework, number of playtesters, testing participants, game balancing assignment  \nRU: Разработка игр в Scratch, урок по тестированию и балансировке игры, сколько тестеров нужно для домашнего задания по балансу, количество игроков для тестирования, тестирование игрового баланса"
+ },
+ "8ac07c764d4d307731f66ad279d9c5f4c0748169": {
+  "prompt": "Question: Как с помощью ИИ придумать новую механику для игры?",
+  "answer": "Q: AI creativity, как придумать новую игровую механику с помощью искусственного интеллекта, генерация идей, креативные алгоритмы, нейросети для дизайна геймплея, примеры и методики\nRU: AI creativity, как придумать новую игровую механику с помощью искусственного интеллекта, генерация идей, креативные алгоритмы, нейросети для дизайна геймплея, примеры и методики"
+ },
+ "2b638b0bdf3d112c1264a7b7f195e7c48c0845d3": {
+  "prompt": "Question: How can AI help me come up with a name for my game?",
+  "answer": "Q: AI creativity track, lesson on generating game titles, how artificial intelligence can suggest names for games, using keywords like \"AI-generated game name ideas\", \"creative naming with AI\", \"machine learning for game title brainstorming\"\nRU: Трек AI‑креативность, урок по генерации названий для игр с помощью искусственного интеллекта, как ИИ предлагает идеи названий игр, ключевые слова: «генерация названий игр ИИ», «креативное название с помощью ИИ», «машинное обучение для придумывания названий игр»"
+ },
+ "55eaea8ba4aed47c9a82fbcea599d7eacae3c823": {
+  "prompt": "Question: Что такое метод трёх вопросов при поиске багов?",
+  "answer": "Q: метод трёх вопросов при поиске багов веб‑разработка JavaScript отладка поиск ошибок техника вопросов  \nRU: метод трёх вопросов при поиске багов веб‑разработка JavaScript отладка поиск ошибок техника вопросов"
+ },
+ "68d06e2aa2cda1be273f0568d7bb0c0a2421cdf1": {
+  "prompt": "Question: Ойындағы қатені қалай тауып, түзетемін?",
+  "answer": "Q: Ойындағы қателерді қалай анықтап, Scratch-та түзету, дебаг, блоктардағы қате, скриптті тексеру  \nRU: Как найти и исправить ошибки в игре в Scratch, отладка, поиск багов, проверка скриптов, исправление блоков"
+ },
+ "3c5f4813781c81e8515d031ff817b33e00a80272": {
+  "prompt": "Question: игра глючит как найти причину а не тыкать наугад",
+  "answer": "Q: игра глючит как найти причину отладка скриптов Scratch поиск ошибок трассировка логирование событий\nRU: игра глючит как найти причину отладка скриптов Scratch поиск ошибок трассировка логирование событий"
+ },
+ "dd09c0753cf2b6188080910e516a74d8eb2e6da2": {
+  "prompt": "Question: Сколько уровней должно быть в финальной игре?",
+  "answer": "Q: количество уровней в финальной игре Scratch игровой разработки, сколько уровней должно быть, планирование уровней, структура финального проекта\nRU: количество уровней в финальной игре Scratch, сколько уровней должно быть, планирование уровней, структура финального проекта"
+ },
+ "8c1273af65405ffa3f676081e3175bcddf9339a5": {
+  "prompt": "Question: How long does each student present at the game showcase?",
+  "answer": "Q: Game Development track, Scratch lessons, duration of student presentations at the game showcase, presentation time per student, how long each student presents, showcase schedule  \nRU: Трек разработки игр, уроки Scratch, продолжительность выступлений учеников на демонстрации игр, время презентации каждого ученика, сколько времени отводится каждому ученику на показ."
+ },
+ "079b4fb1297f8bd0b31a31205dbe65f63082f6e3": {
+  "prompt": "Question: Для какого возраста трек AI-творчество?",
+  "answer": "Q: AI‑творчество возраст целевая аудитория трек для детей, подходящий возраст, возрастные группы, ученики начальной и средней школы  \nRU: AI‑творчество возраст целевая аудитория трек для детей, подходящий возраст, возрастные группы, ученики начальной и средней школы"
+ },
+ "421c80503317a99fc4b5c6d8f1378871c6840da4": {
+  "prompt": "Question: ЖИ шығармашылығы бағыты қанша сабақтан тұрады?",
+  "answer": "Q: AI шығармашылығы бағытының сабақ саны, жалпы сабақтар саны, оқу бағдарламасы, бөлімдер, сабақтардың құрылымы\nRU: Сколько уроков в направлении AI творчества, общее количество занятий, учебная программа, разделы, структура уроков"
+ },
+ "57c26aaaedde498a3381ec1df5d36666b1e04ae4": {
+  "prompt": "Question: Which track is the starting track of the school?",
+  "answer": "Q: starting track of Urpaq school introductory overview track, introductory lesson, school orientation, first course, entry track\nRU: стартовый трек школы Урпак вводный обзорный курс, вводный урок, ориентация в школе, первый курс, вводный трек"
+ },
+ "ed5ce3b0f75d70366a31c461afbfb48bc8bff24b": {
+  "prompt": "Question: Can I ask the AI to rewrite its story to make it funnier?",
+  "answer": "Q: AI creativity track, lesson on prompting AI, how to ask AI to rewrite a story to be funnier, humor enhancement, comedic tone, rewrite request, making story more amusing\nRU: Трек AI‑творчество, урок по работе с запросами к ИИ, как попросить ИИ переписать рассказ, сделать его смешнее, добавить юмор, улучшить комический тон, запрос на переписывание истории."
+ },
+ "43fddd9419bc2f397b4d48c2a43c0648105bccf5": {
+  "prompt": "Question: Что ребёнок делает на самом первом занятии с ИИ?",
+  "answer": "Q: Что ребёнок делает на самом первом занятии с ИИ? вводное занятие, знакомство с искусственным интеллектом, базовые понятия, простые эксперименты, генерация текста, создание простого проекта, практические задания для детей\nRU: Что ребёнок делает на самом первом занятии с ИИ? вводное занятие, знакомство с искусственным интеллектом, базовые понятия, простые эксперименты, генерация текста, создание простого проекта, практические задания для детей"
+ },
+ "5175df72096f6afa74118276b249ec47053cf0b5": {
+  "prompt": "Question: What are the four parts of a good prompt?",
+  "answer": "Q: AI creativity track, lesson on prompt engineering, “four parts of a good prompt”, components, structure, elements, how to craft effective prompts  \nRU: Трек AI‑творчество, урок по инженерии запросов, «четыре части хорошего промпта», компоненты, структура, элементы, как составить эффективный запрос"
+ },
+ "922c3133a60ac1e45784b27b4226b3220389757d": {
+  "prompt": "Question: Жаксы сурау калай курастырылады?",
+  "answer": "Q: Жақсы сұрақ қалай құрастырылады? – AI креативтілік трегі, сұрақ қою техникасы, тиімді сұрақтар, сұрақтың құрылымы, мысалдар, нұсқаулық\nRU: Как составить хороший вопрос? – трек AI креативность, техника постановки вопросов, эффективные вопросы, структура вопроса, примеры, руководство"
+ },
+ "a32a39f792d4feee621be6e995e0e76f9235c3bd": {
+  "prompt": "Question: Как описать картинку, чтобы ИИ нарисовал именно то, что я хочу?",
+  "answer": "Q: AI‑творчество, как правильно описать изображение для ИИ, формулировка промпта, детали, стили, ключевые слова, примеры запросов для генерации картинок  \nRU: Как правильно описать изображение для ИИ, формулировка промпта, детали и стили, ключевые слова, примеры запросов для генерации картинок (Stable Diffusion, Midjourney)"
+ },
+ "132935c6c1841ff0c3d7c1e27a47d6624fc6d83b": {
+  "prompt": "Question: Как сделать несколько картинок в одном стиле, как из одной книжки?",
+  "answer": "Q: Как создать набор изображений в едином стиле, похожем на иллюстрации из одной книги, рекомендации по подбору цветовой палитры, линий, текстур и использования графических редакторов в курсе «AI креативность» или «Веб‑дизайн»  \nRU: Как создать набор изображений в едином стиле, похожем на иллюстрации из одной книги, подбор цветовой палитры, линий, текстур, использование графических редакторов в курсе AI креативность или веб‑дизайн."
+ },
+ "203f357fbcfef2d93101c9f1cae193d8b888645b": {
+  "prompt": "Question: Бір стильдегі үш суретті қалай жасаймын?",
+  "answer": "Q: Web development, CSS, бір стильдегі үш суретті жасау, үш сурет, бірдей стиль, CSS flexbox, grid, responsive design, суреттерді орналастыру\nRU: Веб‑разработка, CSS, как создать три изображения в одном стиле, три картинки, одинаковый стиль, CSS flexbox, grid, адаптивный дизайн, размещение изображений"
+ },
+ "9a0d5cc1ae3e849726296a2932ef0df65da59d93": {
+  "prompt": "Question: Как придумать своего героя: имя, характер, внешность?",
+  "answer": "Q: Как придумать своего героя: имя, характер, внешность? – поиск по урокам по созданию персонажа в Scratch, разработка героя, имя персонажа, характер героя, внешний вид, дизайн персонажа, описание персонажа, свойства героя\nRU: Как придумать своего героя: имя, характер, внешность – уроки по созданию персонажа в Scratch, разработка героя, имя персонажа, характер героя, внешний вид, дизайн персонажа, описание персонажа, свойства героя"
+ },
+ "d5a20fae2cd73a15aaf7c3b985f17c549144e50a": {
+  "prompt": "Question: What goes on a character card?",
+  "answer": "Q: Game Development Scratch track, lesson on creating character cards, what elements to include on a character card, sprite attributes, variables, costumes, stats, description, abilities, inventory, design guidelines  \nRU: Трек разработки игр в Scratch, урок по созданию карточки персонажа: какие элементы включать в карточку персонажа, свойства спрайта, переменные, костюмы, характеристики, описание, способности, инвентарь, рекомендации по дизайну"
+ },
+ "49aff4c7bf5fbc383e54bbdbc2fab325628df298": {
+  "prompt": "Question: Кейіпкерім әр суретте басқаша шығады, не істеймін?",
+  "answer": "Q: Scratch oyun jasau, sprite kostyumdar, birdey korsetilu, suretterde keipker birdey bolu  \nRU: Поиск уроков по Scratch, спрайт, костюмы, одинаковое отображение персонажа, разные изображения."
+ },
+ "263001afd928a9e1b1e88d5ab33fd164a2630a02": {
+  "prompt": "Question: герой на каждой картинке выходит разный как сделать одинаковым",
+  "answer": "Q: Scratch как сделать одинакового героя на каждой картинке, одинаковый спрайт во всех сценах, изменить персонажа одинаково, синхронные изменения героя\nRU: Scratch как сделать одинакового героя на каждой картинке, одинаковый спрайт во всех сценах, изменить персонажа одинаково, синхронные изменения героя"
+ },
+ "ebdd198aacc61118250d41e281d9288e1ed223be": {
+  "prompt": "Question: Из каких пяти частей состоит история?",
+  "answer": "Q: история пять частей составление, элементы повествования, ввод, развитие, кульминация, развязка, заключение, структура рассказа, части сюжета\nRU: история пять частей составление, элементы повествования, ввод, развитие, кульминация, развязка, заключение, структура рассказа, части сюжета"
+ },
+ "5b5eaf975deedd0797c06dd1c361b7fea99b3a5e": {
+  "prompt": "Question: Why does a story need a problem for the hero?",
+  "answer": "Q: story hero problem conflict narrative structure lesson guide why hero needs a problem  \nRU: рассказ герой проблема конфликт повествование зачем нужен конфликт герой урок"
+ },
+ "faf05d8a88f07b0b6001f3d6c6384713b574fdd2": {
+  "prompt": "Question: Сколько кадров должно быть в комиксе?",
+  "answer": "Q: количество кадров в комиксе создание комикса Scratch количество панелей storyboard кадры в комиксе урок\nRU: количество кадров в комиксе создание комикса Scratch количество панелей storyboard кадры в комиксе урок"
+ },
+ "1b6fca45040b9c95ccae8e9cb57ba67709867170": {
+  "prompt": "Question: Комиксты калай жасаймыз?",
+  "answer": "Q: Комикстерді қалай жасау, Scratch-та анимация, комикс панельдері, кейіпкерлер, сахналар, код блоктары, оқиғалар, интерактивті комикс жасау  \nRU: Как создать комиксы в Scratch, анимация, панели комикса, персонажи, сцены, блоки кода, события, интерактивный комикс."
+ },
+ "d6952a94481495d8bf498e67aa8645348f29662e": {
+  "prompt": "Question: Как подобрать голос для своего персонажа?",
+  "answer": "Q: подбор голоса для персонажа в Scratch, как выбрать и настроить озвучку, звуковые эффекты, синтез речи, запись голоса, редактирование звука, урок по Game Dev в Scratch\nRU: подбор голоса для персонажа в Scratch, как выбрать и настроить озвучку, звуковые эффекты, синтез речи, запись голоса, редактирование звука, урок по Game Dev в Scratch"
+ },
+ "5428c058fa0caffed70206553713a0cb9076aecb": {
+  "prompt": "Question: Should a big bear and a small bird have different voices?",
+  "answer": "Q: Scratch game development characters big bear small bird different voice settings voice variation audio clips\nRU: Разработка игры в Scratch персонажи большой медведь маленькая птица разные голоса настройка звуковых эффектов"
+ },
+ "096b54f30311e2602d7e92eb70d8ef94c6459423": {
+  "prompt": "Question: Как подобрать музыку под настроение сцены?",
+  "answer": "Q: подбор музыки под настроение сцены, выбор саундтрека, музыкальное сопровождение, эмоциональное соответствие, советы по выбору треков\nRU: подбор музыки под настроение сцены, выбор саундтрека, музыкальное сопровождение, эмоциональное соответствие, советы по выбору треков"
+ },
+ "d967b34280615fbe453d0a85b455f1835583f782": {
+  "prompt": "Question: Әңгімеме музыканы қалай таңдаймын?",
+  "answer": "Q: AI креативтілік трегі, әңгіме жасау сабағы, музыканы таңдау, фондық музыка, эмоцияға сәйкес трек, дыбыс эффектілері, қалай таңдау\nRU: Трек AI креативности, урок создания рассказа, выбор музыки, фоновая музыка, подбор трека по настроению, звуковые эффекты, как выбрать"
+ },
+ "0376d75e2fab4310582df763038c9e173c12bb70": {
+  "prompt": "Question: Как сделать из картинки короткое видео?",
+  "answer": "Q: Как сделать из картинки короткое видео? – поиск урока по созданию короткого видеоролика из статического изображения, анимация фото, видеомонтаж, преобразование картинки в видео, добавление музыки, экспорт в MP4, использование онлайн‑сервисов и программ (Canva, Adobe Premiere, After Effects, AI‑инструменты)  \nRU: Как сделать из картинки короткое видео? – урок по анимации изображения, созданию видеоролика из фотографии, видеомонтажу, добавлению звука, экспорту в MP4, использованию онлайн‑сервисов и программ (Canva, Premiere, After Effects, AI‑инструменты)"
+ },
+ "69d38efb83a51555407bbd90948f625eb7e01de3": {
+  "prompt": "Question: How can I animate a still picture with AI?",
+  "answer": "Q: AI creativity track, lesson on animating static images using artificial intelligence, techniques for AI-driven image animation, neural network animation, motion synthesis, deep learning video generation, AI tools for picture animation\nRU: Трек AI креативность, урок по анимации статических изображений с помощью искусственного интеллекта, техники AI‑анимации изображений, нейронные сети для анимации, синтез движения, генерация видео с помощью глубокого обучения, инструменты ИИ для анимации картинок"
+ },
+ "3772b670ba889e7713df8841de450e4585801484": {
+  "prompt": "Question: Какие бывают виды ИИ-инструментов?",
+  "answer": "Q: виды ИИ‑инструментов, классификация искусственного интеллекта, типы AI‑инструментов, генеративные модели, нейронные сети, машинное обучение, чат‑боты, компьютерное зрение, обработка естественного языка, AI‑творчество, урок по ИИ‑инструментам\nRU: виды ИИ‑инструментов, классификация искусственного интеллекта, типы AI‑инструментов, генеративные модели, нейронные сети, машинное обучение, чат‑боты, компьютерное зрение, обработка естественного языка, урок по ИИ‑инструментам"
+ },
+ "3e7bf51f4677e5f841b6f7df8cdb3f089984584b": {
+  "prompt": "Question: Видео жасау үшін қандай ЖИ құралын таңдаймын?",
+  "answer": "Q: AI креативтілік трегі, видео жасауға арналған ЖИ құралдарын таңдау, AI video generator, контент генерациясы, видеоны синтездеу, құралдардың салыстырмалы талдауы  \nRU: ИИ креативность, выбор инструментов ИИ для создания видео, генерация видео, AI video generator, создание контента, синтез видео, сравнение инструментов"
+ },
+ "fb7442976d0b3adbdd82aed13f73eb58be7e7df3": {
+  "prompt": "Question: How can I tell if a photo was made by AI?",
+  "answer": "Q: AI creativity track, lesson on detecting AI-generated images, how to identify AI-made photos, signs of synthetic images, detection methods, tools and techniques  \nRU: Трек AI‑креативность, урок по определению изображений, созданных ИИ, как распознать фото, сгенерированные искусственным интеллектом, признаки синтетических изображений, методы и инструменты обнаружения."
+ },
+ "9e52a21407e9444a6b7e5ae5697b6a27a7211acf": {
+  "prompt": "Question: Суреттi ЖИ жасаганын калай билемин?",
+  "answer": "Q: AI креативтілік, ЖИ арқылы сурет жасау, жасалғанын қалай анықтау, жасанды интеллект, генеративті модельдер, визуалды контент тексеру\nRU: AI креативность, создание изображений ИИ, как определить, что изображение сгенерировано, искусственный интеллект, генеративные модели, проверка визуального контента"
+ },
+ "24c3c51e53e2acd7d43815dad26a3791414d754a": {
+  "prompt": "Question: как понять что фотка фейк",
+  "answer": "Q: как понять что фотка фейк, методы определения поддельных изображений, анализ фотографий, признаки фейка, алгоритмы обнаружения, искусственный интеллект в проверке подлинности  \nRU: как понять что фотка фейк, методы определения поддельных изображений, анализ фотографий, признаки фейка, алгоритмы обнаружения, искусственный интеллект в проверке подлинности"
+ },
+ "24dc7ec13f1ddc971ab464a1b27d03bbd396b885": {
+  "prompt": "Question: Может ли ИИ выдумывать факты и как это проверить?",
+  "answer": "Q: ИИ креативность, генерация вымышленных фактов, проверка достоверности, фактчекинг, методы верификации, «галлюцинации» нейросетей, как обнаружить выдуманные данные  \nRU: ИИ креативность, генерация вымышленных фактов, проверка достоверности, фактчекинг, методы верификации, «галлюцинации» нейросетей, как обнаружить выдуманные данные"
+ },
+ "7dded26217faf6f61a9e446e1ab77e2aa4c3ef2d": {
+  "prompt": "Question: How do I check the facts that AI gave me?",
+  "answer": "Q: AI creativity lesson how to verify facts given by AI, fact‑checking, source validation, reliability assessment, information verification techniques  \nRU: Как проверить факты, полученные от ИИ, фактчекинг, верификация информации, проверка достоверности, источники, оценка надёжности ИИ."
+ },
+ "1a1cccab990c5ab2857cb6479070b88e4eae646c": {
+  "prompt": "Question: Как сделать афишу к своей истории?",
+  "answer": "Q: Как сделать афишу к своей истории в веб-разработке, HTML, CSS, дизайн афиши, шаблоны, стилизация, верстка, визуальное оформление\nRU: Как сделать афишу к своей истории в веб‑разработке, HTML, CSS, дизайн афиши, шаблоны, стилизация, верстка, визуальное оформление"
+ },
+ "12336f149843a1b2853ad260065560a8652c65a4": {
+  "prompt": "Question: Что происходит на показе работ в конце AI-творчества?",
+  "answer": "Q: AI‑творчество финальный показ работ, итоговая выставка проектов, демонстрация результатов, презентация AI‑творческих работ\nRU: AI‑творчество финальный показ работ, итоговая выставка проектов, демонстрация результатов, презентация AI‑творческих работ"
+ },
+ "9f43c39131b467eed7ef6f5ae086a1a26c59323a": {
+  "prompt": "Question: How long does each child talk about their project at the final show?",
+  "answer": "Q: How long does each child talk about their project at the final show, duration of student presentations, final showcase time allocation, project presentation length in the final exhibition, Scratch game development final demo, AI creativity final presentation timing  \nRU: Какова продолжительность выступления каждого ребёнка с рассказом о своём проекте на финальном показе, длительность презентации проекта, время выступления на финальном шоу, сроки выступления в демонстрации проекта, время презентации в финальном мероприятии."
+ },
+ "34f04eff52cb0948231ededd6a8dde1d1296b388": {
+  "prompt": "Question: Что задают на дом в 9 уроке гейм дева?",
+  "answer": "Q: Game Dev Scratch lesson 9 homework assignment tasks, домашнее задание, 9‑й урок, гейм‑дев, Scratch, практические задания  \nRU: домашнее задание 9 урок гейм девелопмент Scratch, задачи, практические упражнения, проект, задания на дом"
+ },
+ "1c5efc8c008cc40aa2ec1a88cd0c1f1dfd0aad10": {
+  "prompt": "Question: О чём 13-й урок веб-разработки?",
+  "answer": "Q: веб-разработка 13‑й урок тема, содержание, основные понятия, практические задания, HTML CSS JavaScript основы  \nRU: веб‑разработка 13‑й урок тема, содержание, основные понятия, практические задания, основы HTML, CSS, JavaScript"
+ },
+ "49c6df8b851efcd5b97cd8402f17dafd248a5914": {
+  "prompt": "Question: AI-шығармашылық 5-сабағында не істейміз?",
+  "answer": "Q: AI шығармашылық 5-ші сабақ не істейміз, сабақтың тақырыбы, тапсырма, жоба, модель жасау, креативті ИИ қолдану  \nRU: ИИ творчество урок 5 что делаем, тема занятия, задание, проект, создание модели, креативное использование ИИ"
+ },
+ "dcd8b3c067284bf5447640be82b015b5454d71e3": {
+  "prompt": "Question: What is the homework in lesson 7 of the web track?",
+  "answer": "Q: web development track lesson 7 homework assignment details, tasks, what to do, practice exercise, project brief\nRU: домашнее задание урока 7 веб‑трека, задания, практические задачи, проектное задание, детали выполнения"
+ },
+ "3803513a91849d8f82065a55431b7186e280c3f1": {
+  "prompt": "Question: Какой тест в 4 уроке AI-творчества?",
+  "answer": "Q: AI‑творчество 4‑й урок тест название проверка знаний\nRU: AI‑творчество 4‑й урок тест название проверка знаний"
+ },
+ "5f53aa5a63549354a54882da31df43d76fc829e5": {
+  "prompt": "Question: What do we build in Game Dev lesson 2?",
+  "answer": "Q: Game Dev track, lesson 2, what we build, Scratch project, game creation, second lesson activity, building a simple game, basic gameplay elements  \nRU: Разработка игр, урок 2, что создаём, проект в Scratch, создание простой игры, второй урок, построение базовой игровой механики"
+ },
+ "9ad3dcf547cb1129849ac0b025942999fe592743": {
+  "prompt": "Question: Обучение в Urpaq платное?",
+  "answer": "Q: Urpaq обучение стоимость платное цены подписка обучение в Urpaq платно\nRU: Urpaq обучение стоимость платное цены подписка обучение в Urpaq платно"
+ },
+ "40a67f907ffdcf311c775d7240a86301d21f766d": {
+  "prompt": "Question: How many students are in one group?",
+  "answer": "Q: group size number of students in a class, how many students per group, class composition, student count per group, lesson group size\nRU: количество учеников в группе, сколько учеников в одной группе, размер группы, число студентов в группе, состав класса"
+ }
+}
