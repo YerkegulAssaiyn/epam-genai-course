@@ -11,11 +11,11 @@ of a word, so "картинки", "картинку" and "картинка" beco
 from __future__ import annotations
 
 import json
+import math
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-
-from rank_bm25 import BM25Okapi
 
 from .vector_store import SearchHit
 
@@ -70,12 +70,39 @@ class _Doc:
     metadata: dict
 
 
+class BM25:
+    """Okapi BM25 (k1 = 1.5, b = 0.75) with the always-positive idf used by Lucene:
+    idf = ln(1 + (N - df + 0.5) / (df + 0.5)). Pure Python: 659 chunks need no library."""
+
+    def __init__(self, corpus: list[list[str]], k1: float = 1.5, b: float = 0.75):
+        self.k1, self.b = k1, b
+        self.tf = [Counter(doc) for doc in corpus]
+        self.len = [len(doc) for doc in corpus]
+        self.avgdl = sum(self.len) / max(1, len(corpus))
+        df = Counter(term for doc in self.tf for term in doc)
+        n = len(corpus)
+        self.idf = {t: math.log(1 + (n - d + 0.5) / (d + 0.5)) for t, d in df.items()}
+
+    def get_scores(self, query: list[str]) -> list[float]:
+        scores = [0.0] * len(self.tf)
+        for term in set(query):
+            idf = self.idf.get(term)
+            if idf is None:
+                continue
+            for i, tf in enumerate(self.tf):
+                f = tf.get(term)
+                if f:
+                    norm = self.k1 * (1 - self.b + self.b * self.len[i] / self.avgdl)
+                    scores[i] += idf * f * (self.k1 + 1) / (f + norm)
+        return scores
+
+
 class BM25Index:
     """In-memory BM25 over data/processed/chunks.jsonl (written by ingest, same chunks as Qdrant)."""
 
     def __init__(self, docs: list[_Doc]):
         self.docs = docs
-        self.bm25 = BM25Okapi([tokenize(d.text) for d in docs])
+        self.bm25 = BM25([tokenize(d.text) for d in docs])
 
     @classmethod
     def from_jsonl(cls, path: Path) -> "BM25Index":

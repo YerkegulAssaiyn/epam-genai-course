@@ -4,4 +4,3 @@ openai>=1.40
 python-dotenv>=1.0
 streamlit>=1.38
 pypdfium2>=4.30
-rank-bm25>=0.2

@@ -42,5 +42,5 @@ streamlit run app.py                            # chat UI; choose the system in 
 
 ## Stack
 
-Qdrant (embedded) · `intfloat/multilingual-e5-small` embeddings · BM25 (`rank-bm25`) · Groq
+Qdrant (embedded) · `intfloat/multilingual-e5-small` embeddings · BM25 (own implementation in `lexical.py`) · Groq
 `openai/gpt-oss-120b` · Streamlit.

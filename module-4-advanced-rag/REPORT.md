@@ -202,8 +202,8 @@ Module 3 system exactly as submitted: system `baseline` in `retrieval.py`.
 3. **Exact terms.** Words such as `padding`, `flexbox`, «всегда» and «Угадай число» are matched better
    by keywords than by a small embedding model.
 4. **Kazakh without special letters.** «сабак» vs «сабақ», or Latin «i» instead of «і», break keyword
-   and vector matching. In the BM25 probe, normalising these letters raised Acc@1 from 0.30 to 0.50 for
-   kk_plain and from 0.40 to 0.53 for kk.
+   and vector matching. In the BM25 probe, normalising these letters raised Acc@1 for kk_plain from
+   0.30 to 0.50, with no loss for normal Kazakh (0.60 both ways).
 5. **One chunk is weak evidence.** A lesson's evidence is spread over its sections (goal, task, test,
    homework) and over two languages. Ranking single chunks ignores that several chunks of one lesson
    matched, and it fills the context with neighbours from other lessons, which is noise.
