@@ -75,6 +75,19 @@ def test_named_track_and_lesson_are_extracted(question, tracks, lesson):
     assert found_lesson == lesson and set(tracks) <= set(found_tracks)
 
 
+@pytest.mark.xfail(strict=True, reason="known limitation found in the live demo: «задают на дом» is not recognised "
+                                      "as a homework request (only домашн/дз/үй тапсырма/homework). See REPORT 7.4.")
+def test_everyday_homework_phrase_is_recognised():
+    from urpaq_rag.rag import extract_sections
+    assert "homework" in extract_sections("Что задают на дом в 9 уроке гейм дева?")
+
+
+def test_homework_section_is_recognised():
+    from urpaq_rag.rag import extract_sections
+    assert "homework" in extract_sections("Какое домашнее задание в 9 уроке гейм дева?")
+    assert "homework" in extract_sections("What is the homework in lesson 7 of the web track?")
+
+
 def test_language_detection_handles_kazakh_without_letters():
     assert detect_language("Скретчте жау калай жасаймын?") == "kk"
     assert detect_language("Как сделать таблицу на сайте?") == "ru"

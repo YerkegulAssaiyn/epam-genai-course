@@ -491,7 +491,23 @@ While recording the demo on 14 Dec, the live app with `v4_graph_tuned` answered 
 `tests/test_module4.py::test_named_lesson_wins_even_without_search_evidence` reproduces the case. It
 fails before the fix and passes after it.
 
-**Re-measurement (Run 3):** _see the measurement log_.
+**Re-measurement, Run 3** (same cached rewrites):
+- the numbers are identical to Run 2 in every cell, and per-question results are identical for all
+  122 questions;
+- no benchmark question hit the tie, so the headline result is unaffected;
+- the regression test now guards the case.
+
+**Live re-check after the fix.**
+- Fixed: gamedev/9 is now the top lesson in the Lesson-graph panel.
+- Not fixed: with that live rewrite, the answer was still "not found".
+  - Search found no chunk of lesson 9 itself, so its chunks were fetched through the lesson relation
+    by similarity, and the homework section was evidently not among them.
+  - The section parser knows «домашн / дз / үй тапсырма / homework», but not the everyday phrase
+    «задают на дом», so the homework-section preference did not switch on.
+  - With «Какое домашнее задание в 9 уроке…» the section filter works.
+- This is a second limitation found only by live use. It is documented as an expected-failure test
+  (`test_everyday_homework_phrase_is_recognised`) and as a next step: more homework phrasings, and
+  fetch the asked section even when a lesson was chosen only by the prior.
 
 **Lesson learned.**
 - Caching the rewrites makes runs reproducible, but it hides the variability of the rewrite that real

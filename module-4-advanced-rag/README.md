@@ -62,7 +62,7 @@ streamlit run app.py                            # chat UI; choose the system in 
 
 ```bash
 pip install pytest
-python -m pytest -q        # 24 tests, ~3 s, offline: no internet, API keys or model downloads
+python -m pytest -q        # 27 tests, ~3 s, offline: no internet, API keys or model downloads
 ```
 
 - **What the tests run:** the real chunks of the guides, a hashing embedder instead of the neural model
@@ -74,8 +74,11 @@ python -m pytest -q        # 24 tests, ~3 s, offline: no internet, API keys or m
   - the metric formulas and the bootstrap;
   - the consistency of the test sets (every expected lesson exists, ids are unique);
   - every retrieval system end to end, including that the lesson graph puts a named lesson first.
-- **Known limitation:** one test is marked as an expected failure. It found a real limitation (Kazakh
-  «5-сабағында» is not recognised as a lesson number), described in REPORT section 8.
+- **Known limitations:** two tests are marked as expected failures. They found real limitations,
+  described in REPORT 7.4 and 8:
+  - «5-сабағында» is not recognised as a lesson number;
+  - «задают на дом» is not recognised as a homework question.
+- **Regression test:** one test keeps the tie bug from the live demo fixed.
 - **CI:** GitHub Actions runs the tests on every push (badge above).
 
 ## Stack
