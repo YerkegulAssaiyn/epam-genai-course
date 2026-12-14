@@ -235,8 +235,130 @@ Rules:
 
 ## 7. Iteration log
 
-_Filled in after each measurement: what changed, the numbers on dev and test, the error analysis and the
-conclusion._
+All numbers in this section are from the measurement log. The main condition is the **test split with
+the LLM rewrite ON**, because that is how the system is deployed. Relative changes are given with 95%
+bootstrap intervals.
+
+### 7.0 Run 1: baseline and iterations 1–3 (measured together)
+
+| System (test, rewrite ON) | Acc@1 | CP@5 | Recall@5 | MRR@10 | Recall@10 | ms |
+|---|---|---|---|---|---|---|
+| baseline (Module 3) | 0.71 | 0.55 | 0.91 | 0.78 | 0.92 | 66 |
+| v1_hybrid | 0.66 | 0.55 | 0.89 | 0.75 | 0.91 | 71 |
+| v2_crosslingual | **0.74** | **0.60** | **0.95** | **0.81** | **0.98** | 86 |
+| v3_lesson_graph | 0.70 | 0.50 | 0.87 | 0.75 | 0.97 | 84 |
+
+The run was repeated twice with identical per-question results. Retrieval is deterministic and the
+rewrites are cached, so the remaining "normal fluctuation" is the sampling of questions, which the
+bootstrap intervals cover.
+
+**Baseline findings** (the harder set shows what the 25-question Module 3 set could not):
+
+- **The Module 3 query rewrite hurts.** With the rewrite OFF the same baseline reaches Acc@1 0.79,
+  instead of 0.71.
+  - Over all 122 questions the rewrite broke 13 correct answers and fixed only 3.
+  - The rewrite appends generic words such as "тест, проект, сертификат, критерии оценки". Those words
+    pull the search toward overviews and final-project lessons.
+  - For example, «Сколько баллов нужно для зачёта мини-проекта…» was rewritten with "requirements to
+    the certificate" added.
+- **Questions that name the lesson number fail.**
+  - Acc@1 for lesson_ref questions is **0.00**.
+  - Module 3 puts the lesson-filtered chunks at the *tail* of the context. The right lesson is in the
+    context, but never as source [1].
+- **Kazakh typed without special letters fails:** Acc@1 is **0.10**.
+- **The out-of-scope gate is weak in both directions.**
+  - It refused only 5 of 10 out-of-scope questions and wrongly refused 8 of 122 answerable ones.
+  - The threshold 0.81 was chosen on the easy Module 3 set.
+  - The gate is identical for all systems, so this is not a regression. It is a finding for the next
+    module (section 8).
+
+#### Iteration 1: hybrid BM25 + vector (`v1_hybrid`)
+
+**Result:** Acc@1 −6% [−17%, +7%], CP@5 ±0%. **Not accepted.**
+
+Where it helped:
+- direct 0.92 → **1.00**;
+- typo 0.67 → 0.78;
+- kk_plain 0.10 → **0.40**, thanks to the Kazakh-letter normalisation.
+
+Where it hurt: **English questions dropped from 0.70 to 0.45.** An English query matches English words
+inside the code examples of unrelated lessons, such as Scratch block names or HTML tags. RRF then gives
+these keyword hits the same weight as the vector hits.
+- Example: "How many testers should play my game…" returned Game Dev lesson 1 instead of lesson 14.
+
+The weakness is the query language, not BM25 itself. The keyword search needs a query in the language
+of the documents. → Iteration 2.
+
+#### Iteration 2: cross-lingual query rewriting (`v2_crosslingual`)
+
+**Result:**
+- test: Acc@1 **+5%** [−8%, +20%], CP@5 **+8%** [−0%, +18%], Recall@5 0.91 → **0.95**,
+  Recall@10 0.92 → **0.98**;
+- dev: Acc@1 +31% [+0%, +92%].
+
+The rewrite call now also returns a Russian search query. It is still one LLM call. Example: «Веб
+багытында бiрiншi сабактын уй тапсырмасы кандай?» → `RU: Веб-разработка первый урок домашнее задание,
+основы HTML`.
+
+By question type (dev + test):
+
+| Type | v1 | v2 |
+|---|---|---|
+| en | 0.45 | 0.64 |
+| kk | 0.60 | 0.73 |
+| typo | 0.78 | 0.89 |
+| kk_plain | 0.40 | 0.50 |
+
+- It is the best system so far and improves every metric.
+- But the gain is far from +30%, and the lesson_ref problem (0.00) is still there.
+
+**Accepted as the base for the next step.**
+
+#### Iteration 3: lesson graph (`v3_lesson_graph`)
+
+**Result:**
+- test: Acc@1 −2% [−16%, +15%], CP@5 **−10%** [−18%, −1%];
+- dev: Acc@1 **+62%** [+25%, +133%].
+
+**Not accepted.** The dev and test splits disagree.
+
+What worked:
+- lesson_ref 0.00 → **0.83**: the named-lesson prior works;
+- English questions 0.64 → 0.73.
+
+Error analysis of the **13 questions where v2 is right and v3 is wrong:**
+- **In all 13, the correct lesson was ranked 2nd.**
+- First place went to a "hub" lesson: a final project (Game Dev 18, AI 16), a mini-project (Web 11,
+  Game Dev 12) or the AI-tools lessons (AI 12, Game Dev 15). These lessons recap many topics and exist
+  in RU and KK, so they collect many weak matches.
+
+Root cause, part 1: the lesson score `s1 + 0.5·s2 + 0.25·s3` was built from **RRF scores**, and RRF
+scores are almost flat. With `1/(60 + rank)`, rank 1 and rank 10 differ by only about 15%. The sum
+therefore counted *how many* chunks of a lesson matched, not *how well* the best one did.
+
+Root cause, part 2 (why CP@5 fell): the fixed context of 3 chunks from the best lesson + 2 from the
+second-best lesson **caps CP@5 at 0.6**, even when the best lesson is right.
+
+Why dev showed +62%: dev holds only 30 questions, including 2 of the 6 lesson-number questions, which v3
+fixes completely. This is why the success criterion is checked on test.
+
+### 7.1 Iteration 4: rank-weighted lesson graph with adaptive context (`v4_graph_tuned`)
+
+The plan, written before the measurement and based on the error analysis above:
+
+1. **Evidence by rank, not by RRF score.** A chunk at fused rank *r* adds `1/r` to its lesson:
+   1, 0.5, 0.33, … The lesson holding the best match wins unless another lesson has several strong
+   matches. Three weak matches at ranks 8–10 add only about 0.17.
+2. **Adaptive context.**
+   - If the best lesson's score is ≥ *R* × the second-best, it is a confident case: the context takes
+     5 chunks from that lesson (or 4 plus the best remaining chunk). The LLM then sees the whole lesson:
+     goal, task, test and homework.
+   - Otherwise the context mixes the two best lessons (3 + 2 or 4 + 1).
+3. **Tuning on dev only, by a rule fixed in advance** (`python -m urpaq_rag.tune`): maximise CP@5 on dev
+   subject to Recall@5 ≥ baseline − 0.03 and Acc@1 ≥ baseline. The grid and the choice are appended to
+   the measurement log, and the chosen parameters are saved in `data/eval/tuned_params.json`.
+
+_Results: see 7.2._
 
 ## 8. Conclusions
 
