@@ -40,4 +40,4 @@ cd /workspaces/epam-genai-course/module-4-advanced-rag
 streamlit run app.py
 ```
 
-Слева в меню можно выбрать систему: `baseline` (Module 3) или `v3_lesson_graph` (улучшенная).
+Слева в меню можно выбрать систему: `baseline` (Module 3) или `v4_graph_tuned` (итоговая улучшенная).

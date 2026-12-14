@@ -188,7 +188,8 @@ before the first measurement (commit `9c76e57`).
 ```bash
 python -m urpaq_rag.ingest                                           # once: PDFs -> chunks -> Qdrant
 python -m urpaq_rag.benchmark --label "..."                          # retrieval metrics, all systems
-python -m urpaq_rag.answer_eval --systems baseline,v3_lesson_graph   # end-to-end answer metrics
+python -m urpaq_rag.tune                                            # dev-split tuning of the lesson graph
+python -m urpaq_rag.answer_eval --systems baseline,v4_graph_tuned   # end-to-end answer metrics
 ```
 
 - Both evaluation scripts **append their results to this file** and save per-question JSON to
@@ -236,7 +237,7 @@ cumulative. None of them adds an LLM call; that is the cost constraint.
 | 1 | `v1_hybrid` | **Hybrid search:** BM25 (Kazakh-letter normalisation, light stemming) + vector, fused with Reciprocal Rank Fusion | hypotheses 3, 4 | *How to Improve RAG Performance: 5 Key Techniques*, *Better RAG 1* |
 | 2 | `v2_crosslingual` | **Cross-lingual query rewriting:** the one rewrite call also returns the query in Russian, the language all guides exist in; both queries are searched | hypothesis 1 | lecture: a query in another language "should be transferred to a format acceptable for your documents"; *Better RAG 3: the text is your friend* |
 | 3 | `v3_lesson_graph` | **Lesson graph** (details below) | hypotheses 2, 5 | *GraphRAG*, *Graph-based metadata filtering*, *Knowledge Graphs for RAG*; the task text: "fetch documents by relations with top findings" |
-| 4 (optional) | `v4_rerank` | a multilingual cross-encoder re-scores the top 20 before the graph step | ranking errors that remain | *A Hands-on Guide to Enhance RAG with Re-Ranking* |
+| 4 (optional) | `v5_rerank` | a multilingual cross-encoder re-scores the top 20 before the graph step | ranking errors that remain | *A Hands-on Guide to Enhance RAG with Re-Ranking* |
 
 How the lesson graph in step 3 works:
 - **Nodes and edges:** each chunk links to its lesson node, and the RU and KK versions of a lesson are
@@ -245,6 +246,10 @@ How the lesson graph in step 3 works:
   prior.
 - **Context:** the context is filled from the best lessons, and the lesson relation fetches the missing
   neighbour chunks.
+
+_Note added after Run 1: the error analysis of step 3 led to an extra step, `v4_graph_tuned`
+(section 7.1). It came before re-ranking, so re-ranking was renamed `v5_rerank`. It is implemented but
+was not measured, because the target was reached without it._
 
 Rules:
 - Parameters (RRF weights, lesson slots, TOC weight) may be changed only after looking at the **dev**
