@@ -11,6 +11,21 @@ Kazakh and English, using only the real track guides of the Urpaq online school 
   measurement log that the evaluation scripts append automatically.
 - **Video demo:** _link will be added_
 
+## Result
+
+Test split, 92 questions, deployed configuration:
+
+| | Module 3 (baseline) | Module 4 (`v4_graph_tuned`) | Change |
+|---|---|---|---|
+| **Context Precision@5** (target) | 0.55 | **0.78** | **+43%**, 95% CI [+28%, +58%] |
+| Lesson Accuracy@1 | 0.71 | 0.79 | +12% |
+| Key-fact recall of answers (32 SME questions) | 0.69 | 0.88 | +27% |
+| SME score of answers (0–5) | 3.72 | 4.50 | +21% |
+| Acceptable answers (score ≥ 4) | 69% | 84% | |
+| Recall@5 (guard) | 0.91 | 0.83 | −0.08, see REPORT 7.2 |
+
+The full story — requirements, metrics, iterations that failed and why — is in [REPORT.md](REPORT.md).
+
 ## What is new compared with Module 3
 
 | Part | File | What it does |
@@ -19,7 +34,8 @@ Kazakh and English, using only the real track guides of the Urpaq online school 
 | Answer verification set | `data/eval/build_answer_set.py` → `answer_set.jsonl` | 32 test questions with expected answers written as key facts by the SME, with guide pages |
 | End-to-end answer evaluation | `urpaq_rag/answer_eval.py` | The full system answers, then a second LLM judges each key fact and gives a 0–5 SME-style score. Also checks noise, answer language and false refusals. Appends results to `REPORT.md`. |
 | Automated benchmark | `urpaq_rag/benchmark.py` | Measures Acc@1, Context Precision@5, Recall@5/10, MRR@10, latency and out-of-scope refusals, by question type and with the LLM rewrite on and off. Computes bootstrap confidence intervals and appends the run to `REPORT.md`. |
-| Switchable retrieval systems | `urpaq_rag/retrieval.py` | `baseline` (Module 3), `v1_hybrid` (BM25 + vectors, RRF), `v2_crosslingual` (extra Russian search query), `v3_lesson_graph` (lesson-level evidence, links from tables of contents to lessons), `v4_rerank` (cross-encoder, optional) |
+| Switchable retrieval systems | `urpaq_rag/retrieval.py` | `baseline` (Module 3), `v1_hybrid` (BM25 + vectors, RRF), `v2_crosslingual` (extra Russian search query), `v3_lesson_graph` (lesson-level evidence, links from tables of contents to lessons), **`v4_graph_tuned`** (rank-weighted lesson evidence, adaptive lesson-coherent context; final), `v5_rerank` (cross-encoder, optional, not measured) |
+| Tuning on dev | `urpaq_rag/tune.py` | Grid search on the dev split with a selection rule fixed in advance; writes `data/eval/tuned_params.json` and appends the grid to `REPORT.md` |
 | Keyword search | `urpaq_rag/lexical.py` | BM25 with Kazakh-letter normalisation («сабак» = «сабақ») and light stemming |
 | App | `app.py` | Lets you choose the retrieval system and shows the lesson graph scores for each answer |
 

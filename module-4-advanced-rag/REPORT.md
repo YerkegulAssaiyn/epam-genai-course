@@ -3,6 +3,24 @@
 **Author:** Yerkegul Assaiyn · **System:** Urpaq Assistant from [Module 3](../module-3-rag/README.md), a
 multilingual (RU / KK / EN) RAG assistant over the real track guides of the Urpaq online school.
 
+> **Result.** The target metric **Context Precision@5** grew from **0.55 to 0.78 (+43%,
+> 95% CI [+28%, +58%])** on the 92-question test split. Lesson Accuracy@1 grew from 0.71 to 0.79 (+12%).
+>
+> The end-to-end check on 32 expert-labelled questions confirms the gain:
+> - key-fact recall 0.69 → **0.88** (+27%);
+> - SME score 3.72 → **4.50** out of 5;
+> - acceptable answers 69% → **84%**;
+> - noisy answers halved: 12% → 6%;
+> - false "not found" answers 12% → 3%.
+>
+> What made the difference:
+> - a Russian search query produced by the existing rewrite call, so English and Kazakh questions find
+>   Russian-only guides;
+> - a lesson graph that ranks lessons by their strongest evidence;
+> - an adaptive context: when one lesson clearly wins, the model gets that whole lesson.
+>
+> The price: Recall@5 fell from 0.91 to 0.83 (section 7.2). No LLM calls were added.
+
 How this report is organised:
 - **Sections 1–5** are the kick-off. They go from the product's value to requirements, metrics and the
   research setup, and were written **before** any enhancement was measured.
@@ -358,11 +376,136 @@ The plan, written before the measurement and based on the error analysis above:
    subject to Recall@5 ≥ baseline − 0.03 and Acc@1 ≥ baseline. The grid and the choice are appended to
    the measurement log, and the chosen parameters are saved in `data/eval/tuned_params.json`.
 
-_Results: see 7.2._
+### 7.2 Run 2: results of iteration 4
+
+**Tuning on dev.** The grid is in the measurement log ("Tuning on dev").
+- The rule chose **R = 1.5, context 5 chunks from the winning lesson, otherwise 3 + 2, rank-weighted
+  evidence**.
+- On dev: Acc@1 0.77, CP@5 0.78, Recall@5 0.87. The baseline on dev: 0.53 / 0.47 / 0.83.
+- Every rank-weighted variant on dev had the same Acc@1 (0.77). The ratio *R* and the context shape
+  only change which chunks fill the context, not which one is first.
+
+**Test, rewrite ON** (Run 2, same rewrites as Run 1):
+
+| System | Acc@1 | CP@5 | Recall@5 | MRR@10 | Recall@10 | ms |
+|---|---|---|---|---|---|---|
+| baseline (Module 3) | 0.71 | 0.55 | 0.91 | 0.78 | 0.92 | 68 |
+| v2_crosslingual | 0.74 | 0.60 | 0.95 | 0.81 | 0.98 | 89 |
+| **v4_graph_tuned** | **0.79** | **0.78** | 0.83 | **0.82** | 0.97 | 86 |
+
+| Change of v4 vs baseline | test (92 q.) | dev (30 q.) |
+|---|---|---|
+| **CP@5** | **+43% [+28%, +58%]** | +65% [+37%, +105%] |
+| Acc@1 | +12% [−1%, +31%] | +44% [+5%, +118%] |
+
+Acc@1 by question type (dev + test):
+
+| | direct | paraphrase | typo | kk | kk_plain | en | lesson_ref |
+|---|---|---|---|---|---|---|---|
+| baseline | 0.92 | 0.80 | 0.67 | 0.60 | 0.10 | 0.70 | 0.00 |
+| v4_graph_tuned | 0.96 | 0.84 | **1.00** | **0.73** | **0.50** | 0.67 | **0.83** |
+
+- **The rank weighting fixed the hub-lesson problem.** Direct questions went back from 0.79 in v3 to
+  0.96, and v4 keeps the lesson-number fix (0.83).
+- **With the rewrite OFF** (LLM unavailable), CP@5 still grows by +24% [+13%, +36%] and Acc@1 does not
+  drop.
+
+**Guard metrics:**
+
+| Guard | baseline | v4 | Verdict |
+|---|---|---|---|
+| Recall@5 (≥ baseline − 0.03) | 0.91 | 0.83 | **failed: −0.08** |
+| Recall@10 | 0.92 | 0.97 | better |
+| Retrieval latency ≤ 300 ms | 68 ms | 86 ms | ok |
+| LLM calls per question | 2 | 2 | ok, unchanged |
+| Out-of-scope gate | 5/10 refused | 5/10 refused | unchanged: the same gate for all systems |
+
+**Why Recall@5 fell and why it passed on dev.** In a confident case all 5 chunks come from one lesson.
+When that lesson is wrong (about 1 question in 5), the right lesson is no longer in the context. The
+right lesson is still in the top 10 (Recall@10 0.97), so it is a ranking problem, not a lost document.
+The guard passed on dev (0.87 vs 0.83) because the dev baseline's Recall@5 is unusually low; on test
+the baseline reaches 0.91. The rule "baseline − 0.03" compared with a weak reference.
+
+Next attempt, not run on test, so the test split stays a clean referee: keep one slot for the
+runner-up even in confident cases (`confident_slots=(4,)`). On dev this kept Recall@5 at 0.90, but
+CP@5 fell to 0.68.
+
+### 7.3 End-to-end validation: do the answers really get better?
+
+`python -m urpaq_rag.answer_eval` on the 32-question answer set, baseline vs v4. Answers come from
+`gpt-oss-120b`; the judge is `gpt-oss-20b`.
+
+| Metric | baseline | v4_graph_tuned | Change |
+|---|---|---|---|
+| **Key-fact recall** | 0.69 | **0.88** | +27% [+4%, +66%] |
+| **SME score (0–5)** | 3.72 | **4.50** | +21% [+4%, +47%] |
+| Acceptable answers (score ≥ 4) | 69% | **84%** | +15 points |
+| Answers with noise from other topics | 12% | **6%** | halved |
+| False "not found" | 12% | **3%** | 4 → 1 of 32 |
+| Answer in the question's language | 100% | 97% | 1 Kazakh-without-letters question answered in Russian |
+
+Key-fact recall by language:
+
+| Language | baseline | v4 |
+|---|---|---|
+| RU | 0.72 | **0.94** |
+| KK | 0.71 | **0.90** |
+| EN | 0.62 | **0.75** |
+
+Per question: 8 answers got better, 2 got worse, 22 stayed the same.
+
+Better answers:
+- «Что задают на дом в 9 уроке гейм дева?» and «Какой тест в 4 уроке AI-творчества?» went from
+  "not found" or wrong to 5/5. The lesson-number prior and the whole-lesson context did this.
+- «Ойындағы қатені қалай тауып, түзетемін?» went from 1 to 5.
+- «Обучение в Urpaq платное?» went from a refusal to 5.
+
+Worse answers. In both cases all 5 context chunks came from the correct lesson:
+- **Background music volume.** The answer gives the right 30% but is shorter and omits "quieter than
+  the effects". This is generation brevity, not retrieval.
+- **Number of testers.** The answer says "three people", as the homework says, and adds the lesson's
+  pass minimum: "at least one tester and one change". The judge read that as a contradiction. This is
+  a strictness error of the judge, and a reminder that an LLM judge also needs spot checks by the SME.
+
+**Conclusion.** The answer-level metrics move in the same direction as CP@5 and Acc@1. The course's
+assumption, "right chunks on top + no noise chunks → good answer", holds for this system. The Recall@5
+drop does not show up as worse answers: false refusals fell, and fact recall grew in every language.
 
 ## 8. Conclusions
 
-_Written after the last iteration._
+1. **Task criterion met.** The target metric CP@5 grew by **+43%** on the held-out test split. The 95%
+   bootstrap interval is [+28%, +58%], well above zero, so the gain is larger than question-sampling
+   noise. Retrieval runs are bit-for-bit reproducible: three repeated runs gave identical results.
+2. **The improvement is qualitative.** It is not a parameter tweak:
+   - **cross-lingual query rewriting:** one call gives the same query in the language of the documents;
+   - **a lesson graph:** RU and KK chunks of one lesson form one node, TOC rows link to lessons, a named
+     lesson is a prior;
+   - **rank-weighted evidence;**
+   - **an adaptive, lesson-coherent context.**
+3. **Requirement view.**
+   - *Quality & Accuracy:* acceptable answers went from 69% to 84%, noise was halved, false refusals
+     went from 12% to 3%.
+   - *Multilanguage:* Kazakh fact recall went from 0.71 to 0.90, English from 0.62 to 0.75, and Kazakh
+     typed without special letters from Acc@1 0.10 to 0.50.
+   - *Cost:* still 1 rewrite + 1 answer call, about 20 ms more retrieval.
+   - *Portability:* the golden sets and scripts re-check quality after any model or provider change.
+4. **What did not work, and what was learned.**
+   - **Plain hybrid search** hurt English questions: keyword search needs queries in the documents'
+     language.
+   - **The first lesson graph** summed nearly flat RRF scores and favoured hub lessons.
+   - **Dev and test disagreed strongly in v3** (+62% vs −2%): 30 dev questions are too few to decide.
+   - **The Module 3 rewrite** actually *lowered* Acc@1 (0.79 → 0.71). A harder test set was needed to
+     see it.
+5. **Open issues and next steps.**
+   - **Recall@5 −0.08:** keep a runner-up slot (dev: Recall@5 0.90 at CP@5 0.68), or pass 6 chunks
+     when unsure.
+   - **Out-of-scope gate:** only 5/10 refused. Replace the fixed similarity threshold with LLM intent
+     routing, which can share the existing rewrite call.
+   - **Kazakh without special letters** is still the weakest type (0.50). Next: normalise the query
+     before the vector search too, and add Kazakh queries to the rewrite.
+   - **Evaluation:** grow the answer set beyond 32 questions. Before the next model change, put a
+     sample of the judge's scores in front of mentors, as in the course's "work with SME" process.
+   - **Data readiness:** add the 4th Urpaq track and a Kazakh Game Dev guide.
 
 ---
 
