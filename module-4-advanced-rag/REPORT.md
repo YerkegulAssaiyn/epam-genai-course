@@ -505,6 +505,12 @@ fails before the fix and passes after it.
   - The section parser knows «домашн / дз / үй тапсырма / homework», but not the everyday phrase
     «задают на дом», so the homework-section preference did not switch on.
   - With «Какое домашнее задание в 9 уроке…» the section filter works.
+- In the second live session (20:47, used in the demo video):
+  - with the wording «Какое домашнее задание…» and the Kazakh bug question, v4 answered correctly;
+  - the English question "How do I stop the player from losing all three lives at once?" returned
+    "not found", although the cached benchmark run scored it 5/5.
+  - This is more evidence that the live variability of the rewrite matters and must be measured
+    (section 8).
 - This is a second limitation found only by live use. It is documented as an expected-failure test
   (`test_everyday_homework_phrase_is_recognised`) and as a next step: more homework phrasings, and
   fetch the asked section even when a lesson was chosen only by the prior.
