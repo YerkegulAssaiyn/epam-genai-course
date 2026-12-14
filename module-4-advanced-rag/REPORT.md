@@ -733,3 +733,60 @@ Key-fact recall by question language:
 | KK (kk, kk_plain) | 8 | 0.71 | 0.90 |
 | EN | 8 | 0.62 | 0.75 |
 
+
+### Run 2026-12-14 15:41 — Run 3: tie-break fix
+
+Commit `c9fc37f` · embeddings `intfloat/multilingual-e5-small` · rewrite LLM `openai/gpt-oss-120b` (cached) · top-k 5 · 122 answerable questions (dev 30 / test 92) + 10 out-of-scope.
+
+**Test split, rewrite ON**
+
+| System | Acc@1 | CP@5 | Recall@5 | MRR@10 | Recall@10 | ms/query |
+|---|---|---|---|---|---|---|
+| baseline | 0.71 | 0.55 | 0.91 | 0.78 | 0.92 | 112 |
+| v2_crosslingual | 0.74 | 0.60 | 0.95 | 0.81 | 0.98 | 89 |
+| v4_graph_tuned | 0.79 | 0.78 | 0.83 | 0.82 | 0.97 | 84 |
+
+Change vs baseline (rewrite ON), relative, with 95% bootstrap CI:
+
+| System | Acc@1 test | Acc@1 dev | CP@5 test | CP@5 dev |
+|---|---|---|---|---|
+| v2_crosslingual | +5% [-8%, +20%] | +31% [+0%, +92%] | +8% [-0%, +18%] | +17% [+0%, +39%] |
+| v4_graph_tuned | +12% [-1%, +31%] | +44% [+5%, +118%] | +43% [+28%, +58%] | +65% [+37%, +105%] |
+
+Acc@1 by question type (dev + test, rewrite ON):
+
+| System | direct | paraphrase | typo | kk | kk_plain | en | lesson_ref |
+|---|---|---|---|---|---|---|---|
+| baseline | 0.92 | 0.80 | 0.67 | 0.60 | 0.10 | 0.70 | 0.00 |
+| v2_crosslingual | 0.96 | 0.84 | 0.89 | 0.73 | 0.50 | 0.64 | 0.00 |
+| v4_graph_tuned | 0.96 | 0.84 | 1.00 | 0.73 | 0.50 | 0.67 | 0.83 |
+
+Questions per type: direct 24, paraphrase 25, typo 9, kk 15, kk_plain 10, en 33, lesson_ref 6
+
+**Test split, rewrite OFF**
+
+| System | Acc@1 | CP@5 | Recall@5 | MRR@10 | Recall@10 | ms/query |
+|---|---|---|---|---|---|---|
+| baseline | 0.79 | 0.62 | 0.93 | 0.84 | 0.95 | 29 |
+| v2_crosslingual | 0.76 | 0.62 | 0.90 | 0.82 | 0.96 | 36 |
+| v4_graph_tuned | 0.79 | 0.77 | 0.80 | 0.82 | 0.95 | 31 |
+
+Change vs baseline (rewrite OFF), relative, with 95% bootstrap CI:
+
+| System | Acc@1 test | Acc@1 dev | CP@5 test | CP@5 dev |
+|---|---|---|---|---|
+| v2_crosslingual | -4% [-13%, +4%] | +6% [-11%, +29%] | -0% [-7%, +6%] | +4% [-8%, +18%] |
+| v4_graph_tuned | +0% [-9%, +10%] | +17% [-5%, +50%] | +24% [+13%, +36%] | +45% [+19%, +80%] |
+
+Acc@1 by question type (dev + test, rewrite OFF):
+
+| System | direct | paraphrase | typo | kk | kk_plain | en | lesson_ref |
+|---|---|---|---|---|---|---|---|
+| baseline | 1.00 | 0.84 | 1.00 | 0.67 | 0.30 | 0.70 | 0.17 |
+| v2_crosslingual | 1.00 | 0.88 | 0.89 | 0.67 | 0.50 | 0.58 | 0.17 |
+| v4_graph_tuned | 1.00 | 0.88 | 1.00 | 0.67 | 0.50 | 0.58 | 0.83 |
+
+Questions per type: direct 24, paraphrase 25, typo 9, kk 15, kk_plain 10, en 33, lesson_ref 6
+
+Out-of-scope gate (vector similarity < 0.81, same for every system): refused 5/10 out-of-scope questions, false refusals 8/122 answerable questions.
+
