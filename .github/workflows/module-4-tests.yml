@@ -1,0 +1,23 @@
+name: Module 4 tests
+
+on:
+  push:
+    paths: ["module-4-advanced-rag/**", ".github/workflows/module-4-tests.yml"]
+  pull_request:
+    paths: ["module-4-advanced-rag/**"]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: module-4-advanced-rag
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # offline tests: hashing embeddings + fake LLM, so no torch, model downloads or API keys
+      - run: pip install qdrant-client openai python-dotenv pypdfium2 pytest
+      - run: python -m pytest -q

@@ -1,5 +1,7 @@
 # Urpaq Assistant v2: Advanced RAG
 
+[![Module 4 tests](https://github.com/YerkegulAssaiyn/epam-genai-course/actions/workflows/module-4-tests.yml/badge.svg)](https://github.com/YerkegulAssaiyn/epam-genai-course/actions/workflows/module-4-tests.yml)
+
 Module 4 practical task: improvement of a RAG-based AI system
 (TechOrda · Generative AI for Software Development).
 
@@ -55,6 +57,26 @@ streamlit run app.py                            # chat UI; choose the system in 
 - With the LLM rewrite on, the first run makes about 250 calls to Groq, which takes about 11 minutes
   on the free plan. The answers are cached, so later runs make no LLM calls.
 - `RETRIEVAL_MODE` in `.env` sets the system the app uses by default.
+
+## Tests
+
+```bash
+pip install pytest
+python -m pytest -q        # 24 tests, ~3 s, offline: no internet, API keys or model downloads
+```
+
+- **What the tests run:** the real chunks of the guides, a hashing embedder instead of the neural model
+  and a fake LLM, in a temporary Qdrant. Your `.env`, vector database and results are never touched.
+- **What they cover:**
+  - Kazakh-letter normalisation and BM25;
+  - links from table-of-contents rows to lessons;
+  - parsing of the cross-lingual rewrite and of the judge's JSON;
+  - the metric formulas and the bootstrap;
+  - the consistency of the test sets (every expected lesson exists, ids are unique);
+  - every retrieval system end to end, including that the lesson graph puts a named lesson first.
+- **Known limitation:** one test is marked as an expected failure. It found a real limitation (Kazakh
+  «5-сабағында» is not recognised as a lesson number), described in REPORT section 8.
+- **CI:** GitHub Actions runs the tests on every push (badge above).
 
 ## Stack
 

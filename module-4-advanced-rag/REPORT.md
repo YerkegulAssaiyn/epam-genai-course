@@ -506,6 +506,9 @@ drop does not show up as worse answers: false refusals fell, and fact recall gre
      when unsure.
    - **Out-of-scope gate:** only 5/10 refused. Replace the fixed similarity threshold with LLM intent
      routing, which can share the existing rewrite call.
+   - **Kazakh lesson numbers in a declined form** («5-сабағында»: before a suffix «сабақ» becomes
+     «сабағ-») are not recognised. The unit tests found this, and it explains the only lesson-number
+     miss of v4 (b117). Fix: add the «сабағ» stem to the lesson-word pattern, then re-measure.
    - **Kazakh without special letters** is still the weakest type (0.50). Next: normalise the query
      before the vector search too, and add Kazakh queries to the rewrite.
    - **Evaluation:** grow the answer set beyond 32 questions. Before the next model change, put a
