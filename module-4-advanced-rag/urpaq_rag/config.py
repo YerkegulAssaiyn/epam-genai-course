@@ -92,7 +92,7 @@ def get_settings() -> Settings:
         top_k=int(_env("TOP_K", "5")),
         min_score=float(_env("MIN_SCORE", "0.81")),
         query_expansion=_env("QUERY_EXPANSION", "true").lower() == "true",
-        retrieval_mode=_env("RETRIEVAL_MODE", "v3_lesson_graph"),
+        retrieval_mode=_env("RETRIEVAL_MODE", "v4_graph_tuned"),
         rerank_model=_env("RERANK_MODEL", "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"),
         raw_data_dir=PROJECT_ROOT / "data" / "raw",
         processed_data_dir=PROJECT_ROOT / "data" / "processed",

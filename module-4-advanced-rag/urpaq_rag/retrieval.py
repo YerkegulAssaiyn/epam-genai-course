@@ -8,7 +8,13 @@ v2_crosslingual   + the query rewrite also gives a RUSSIAN search query (the gui
 v3_lesson_graph   + a small knowledge graph of the guides: chunk -> lesson (RU and KK versions are
                     one lesson node), table-of-contents row -> lesson. Lessons collect evidence from
                     all their chunks, the best lesson is chosen, and its chunks fill the context.
-v4_rerank         + a multilingual cross-encoder re-scores the candidates before the graph step.
+v4_graph_tuned    the lesson graph after the Run 1 error analysis: lesson evidence is weighted by RANK
+                    (1/rank), not by the flat RRF score, so "hub" lessons (final projects, AI-tools
+                    lessons) can no longer win only by having many weak matches; and the context is
+                    adaptive: when the best lesson clearly wins (score ratio >= R), all 5 chunks come
+                    from it, otherwise 3 + 2 from the two best lessons. R is tuned on the dev split
+                    (python -m urpaq_rag.tune -> data/eval/tuned_params.json).
+v5_rerank         + a multilingual cross-encoder re-scores the candidates before the graph step (optional).
 
 Every strategy returns hits plus a debug dict (shown in the app and saved by the benchmark).
 """
@@ -16,8 +22,10 @@ from __future__ import annotations
 
 import math
 import re
+import json
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from pathlib import Path
 
 from .lexical import BM25Index, normalize, tokenize
 from .vector_store import SearchHit
@@ -38,6 +46,8 @@ class RetrievalConfig:
     evidence_decay: float = 0.5  # lesson score = s1 + 0.5*s2 + 0.25*s3
     toc_weight: float = 0.6      # share of an overview row's score passed to its lesson
     confident_ratio: float | None = None  # best lesson >= ratio x second -> whole context from it
+    confident_slots: tuple[int, ...] = (5,)
+    aggregation: str = "flat"    # "flat": RRF score / top score; "rank": 1 / rank in the fused list
     description: str = ""
 
 
@@ -48,10 +58,28 @@ SYSTEMS: dict[str, RetrievalConfig] = {
                                        description="+ Russian search query from the rewrite"),
     "v3_lesson_graph": RetrievalConfig("v3_lesson_graph", hybrid=True, crosslingual=True, lesson_graph=True,
                                        description="+ lesson graph: evidence aggregation, TOC links"),
-    "v4_rerank": RetrievalConfig("v4_rerank", hybrid=True, crosslingual=True, lesson_graph=True, rerank=True,
-                                 description="+ cross-encoder re-ranking"),
 }
-DEFAULT_SYSTEM = "v3_lesson_graph"
+
+TUNED_PARAMS = Path(__file__).resolve().parents[1] / "data" / "eval" / "tuned_params.json"
+TUNABLE = ("aggregation", "confident_ratio", "lesson_slots", "confident_slots", "evidence_decay", "toc_weight")
+
+
+def _tuned_graph() -> RetrievalConfig:
+    """v4: defaults chosen before tuning, overridden by the dev-split tuning result if it exists."""
+    cfg = RetrievalConfig("v4_graph_tuned", hybrid=True, crosslingual=True, lesson_graph=True,
+                          aggregation="rank", confident_ratio=2.0,
+                          description="+ rank-weighted lesson evidence, adaptive context (tuned on dev)")
+    if TUNED_PARAMS.exists():
+        params = json.loads(TUNED_PARAMS.read_text(encoding="utf-8")).get("params", {})
+        params = {k: (tuple(v) if isinstance(v, list) else v) for k, v in params.items() if k in TUNABLE}
+        cfg = replace(cfg, **params)
+    return cfg
+
+
+SYSTEMS["v4_graph_tuned"] = _tuned_graph()
+SYSTEMS["v5_rerank"] = replace(SYSTEMS["v4_graph_tuned"], name="v5_rerank", rerank=True,
+                               description="+ cross-encoder re-ranking (optional)")
+DEFAULT_SYSTEM = "v4_graph_tuned"
 
 
 def lesson_key(hit: SearchHit) -> tuple[str, int]:
@@ -160,8 +188,14 @@ class Retriever:
 
         if not fused:
             return [], {}
-        top = fused[0][1] or 1.0
-        cands = [(hit, s / top) for hit, s in fused]
+        if self.cfg.aggregation == "rank":
+            # evidence of a chunk = 1 / its rank in the fused list (1, 0.5, 0.33, ...):
+            # RRF scores are almost flat (rank 1 and rank 10 differ by ~15%), so summing them
+            # rewarded lessons with MANY weak matches over the lesson with the best match
+            cands = [(hit, 1.0 / rank) for rank, (hit, _) in enumerate(fused, start=1)]
+        else:
+            top = fused[0][1] or 1.0
+            cands = [(hit, s / top) for hit, s in fused]
 
         # 2a. evidence per lesson node (track, lesson); RU and KK chunks fall into one node
         per_lesson: dict[tuple[str, int], list[tuple[SearchHit, float]]] = defaultdict(list)
@@ -223,7 +257,7 @@ class Retriever:
         slots = self.cfg.lesson_slots
         if (self.cfg.confident_ratio and len(ranked) > 1
                 and scores[ranked[0]] >= self.cfg.confident_ratio * scores[ranked[1]]):
-            slots = (top_k,)  # one lesson clearly wins: give the LLM that whole lesson
+            slots = self.cfg.confident_slots  # one lesson clearly wins: context from that lesson
         sections = extract_sections(question)  # "домашняя работа", "тест", "конспект"...
         for rank_i, (slot, key) in enumerate(zip(slots, ranked)):
             own = [h for h, _ in sorted(per_lesson.get(key, []), key=lambda x: -x[1])]
@@ -243,6 +277,7 @@ class Retriever:
             add(hit)
 
         debug = {
+            "confident": slots != self.cfg.lesson_slots,
             "lesson_scores": [{"lesson": f"{t}/{n}", "score": round(scores[(t, n)], 3)} for t, n in ranked[:5]],
             "toc_votes": toc_votes,
             "named": {"tracks": named_tracks, "lesson": lesson},

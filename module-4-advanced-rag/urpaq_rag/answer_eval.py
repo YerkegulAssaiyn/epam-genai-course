@@ -86,7 +86,7 @@ def parse_judgement(text: str, n_facts: int) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--systems", default="baseline,v3_lesson_graph")
+    parser.add_argument("--systems", default="baseline,v4_graph_tuned")
     parser.add_argument("--label", default="answer evaluation")
     parser.add_argument("--limit", type=int, default=0, help="only the first N questions (smoke test)")
     parser.add_argument("--no-report", action="store_true")
@@ -121,46 +121,56 @@ def main() -> None:
     systems = [s.strip() for s in args.systems.split(",") if s.strip()]
     prompt_hash = hashlib.sha1(json.dumps(rag.build_messages("x", [], "ru")).encode()).hexdigest()[:8]
 
-    results: dict[str, list[dict]] = {}
-    for name in systems:
-        rag.set_mode(name)
-        rows = []
-        print(f"- {name}")
-        for i, item in enumerate(items, 1):
-            key = f"{name}|{prompt_hash}|{item['id']}"
-            if key not in store:
-                t0 = time.time()
-                res = rag.answer(item["question"])
-                store[key] = {"answer": res.answer, "used_llm": res.used_llm,
-                              "top5": [f"{h.metadata.get('track')}/{h.metadata.get('lesson')}" for h in res.hits],
-                              "seconds": round(time.time() - t0, 1)}
-                save()
-            rec = store[key]
-            jkey = f"judge|{judge_model}|{key}"
-            if jkey not in store:
-                facts = "\n".join(f"{n}. {f}" for n, f in enumerate(item["key_facts"], 1))
-                raw = judge.ask(f"QUESTION: {item['question']}\n\nKEY FACTS:\n{facts}\n\nANSWER:\n{rec['answer']}",
-                                system=JUDGE_SYSTEM)
-                try:
-                    store[jkey] = parse_judgement(raw, len(item["key_facts"]))
-                except (ValueError, TypeError):
-                    store[jkey] = {"facts": [False] * len(item["key_facts"]), "score": 0, "noise": False,
-                                   "reason": "judge output was not JSON"}
-                save()
-            j = store[jkey]
-            refused = is_refusal(rec["answer"])
-            row = {"id": item["id"], "type": item["type"], "lang": item["lang"],
-                   "fact_recall": sum(j["facts"]) / len(j["facts"]), "score": j["score"],
-                   "acceptable": float(j["score"] >= 4), "noise": float(j["noise"]),
-                   "right_lang": float(refused or answer_language(rec["answer"]) == item["lang"]),
-                   "refused": float(refused), "reason": j["reason"]}
-            rows.append(row)
-            print(f"  {i:2}/{len(items)} {item['id']} score {j['score']}  facts {sum(j['facts'])}/{len(j['facts'])}"
-                  f"{'  REFUSED' if refused else ''}", flush=True)
-        results[name] = rows
+    results: dict[str, list[dict]] = {name: [] for name in systems}
+    stopped = None
+    # question by question, all systems for the same question: if the daily LLM limit stops the run,
+    # the finished part is still a fair paired comparison
+    for i, item in enumerate(items, 1):
+        try:
+            rows = {}
+            for name in systems:
+                rag.set_mode(name)
+                key = f"{name}|{prompt_hash}|{item['id']}"
+                if key not in store:
+                    t0 = time.time()
+                    res = rag.answer(item["question"])
+                    store[key] = {"answer": res.answer, "used_llm": res.used_llm,
+                                  "top5": [f"{h.metadata.get('track')}/{h.metadata.get('lesson')}" for h in res.hits],
+                                  "seconds": round(time.time() - t0, 1)}
+                    save()
+                rec = store[key]
+                jkey = f"judge|{judge_model}|{key}"
+                if jkey not in store:
+                    facts = "\n".join(f"{n}. {f}" for n, f in enumerate(item["key_facts"], 1))
+                    raw = judge.ask(f"QUESTION: {item['question']}\n\nKEY FACTS:\n{facts}\n\nANSWER:\n{rec['answer']}",
+                                    system=JUDGE_SYSTEM)
+                    try:
+                        store[jkey] = parse_judgement(raw, len(item["key_facts"]))
+                    except (ValueError, TypeError):
+                        store[jkey] = {"facts": [False] * len(item["key_facts"]), "score": 0, "noise": False,
+                                       "reason": "judge output was not JSON"}
+                    save()
+                j = store[jkey]
+                refused = is_refusal(rec["answer"])
+                rows[name] = {"id": item["id"], "type": item["type"], "lang": item["lang"],
+                              "fact_recall": sum(j["facts"]) / len(j["facts"]), "score": j["score"],
+                              "acceptable": float(j["score"] >= 4), "noise": float(j["noise"]),
+                              "right_lang": float(refused or answer_language(rec["answer"]) == item["lang"]),
+                              "refused": float(refused), "reason": j["reason"]}
+        except Exception as e:  # daily limit reached etc.: report what is finished
+            stopped = f"{type(e).__name__} at question {i}/{len(items)}"
+            print(f"\nStopped: {stopped}. Re-run the same command later to continue (cached).")
+            break
+        for name in systems:
+            results[name].append(rows[name])
+        print(f"  {i:2}/{len(items)} {item['id']} " + "  ".join(
+            f"{name}: {rows[name]['score']}/5" for name in systems), flush=True)
 
+    if not results[systems[0]]:
+        raise SystemExit("No question finished.")
     md = build_markdown(results, {"time": datetime.now().strftime("%Y-%m-%d %H:%M"), "label": args.label,
-                                  "commit": git_commit(), "model": model, "judge": judge_model, "n": len(items)})
+                                  "commit": git_commit(), "model": model, "judge": judge_model,
+                                  "n": len(results[systems[0]]), "stopped": stopped})
     print("\n" + md)
     out = settings.eval_dir / "results" / f"answers_{datetime.now():%Y%m%d_%H%M%S}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -182,7 +192,8 @@ def build_markdown(results: dict[str, list[dict]], meta: dict) -> str:
     systems = list(results)
     lines = [f"### Answer evaluation {meta['time']} — {meta['label']}", "",
              f"Commit `{meta['commit']}` · answers by `{meta['model']}` · judge `{meta['judge']}` · "
-             f"{meta['n']} test questions with SME key facts (`data/eval/answer_set.jsonl`).", "",
+             f"{meta['n']} test questions with SME key facts (`data/eval/answer_set.jsonl`)"
+             + (f" — run stopped early ({meta['stopped']}), partial but paired." if meta.get("stopped") else "."), "",
              "| Metric | " + " | ".join(systems) + " |", "|---" * (len(systems) + 1) + "|"]
     for key, label in METRICS:
         vals = [statistics.mean(r[key] for r in results[s]) for s in systems]

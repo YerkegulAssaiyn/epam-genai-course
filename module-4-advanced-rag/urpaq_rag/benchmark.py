@@ -246,7 +246,7 @@ def build_markdown(results: dict, meta: dict, gate: dict) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--systems", default="baseline,v1_hybrid,v2_crosslingual,v3_lesson_graph")
+    parser.add_argument("--systems", default="baseline,v1_hybrid,v2_crosslingual,v3_lesson_graph,v4_graph_tuned")
     parser.add_argument("--expand", choices=["on", "off", "both"], default="both")
     parser.add_argument("--label", default="benchmark run")
     parser.add_argument("--no-report", action="store_true", help="do not append to REPORT.md")
