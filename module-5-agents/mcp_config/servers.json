@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "weather": {
+      "description": "Open-Meteo weather data (free, no API key)",
+      "command": "python",
+      "args": ["mcp_servers/weather_server.py"],
+      "transport": "stdio",
+      "fallback": "mcp_servers.weather_server:fetch_weather",
+      "cache_ttl_seconds": 600
+    },
+    "news": {
+      "description": "News headlines via public RSS feeds (Google News, BBC, Bing) - no API key",
+      "command": "python",
+      "args": ["mcp_servers/news_server.py"],
+      "transport": "stdio",
+      "fallback": "mcp_servers.news_server:fetch_news",
+      "cache_ttl_seconds": 300
+    }
+  }
+}
