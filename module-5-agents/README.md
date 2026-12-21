@@ -202,4 +202,4 @@ weather_news_agent/
 
 ## 🎥 Demo video
 
-See `video_link.txt`.
+[Watch the demo video](https://drive.google.com/file/d/1M-y_AfGva_ORcZx7CLU6k9AK3a-JbRci/view?usp=sharing) (also in `video_link.txt`).
